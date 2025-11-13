@@ -1,0 +1,203 @@
+{
+  "request": "I need an expert markdown-governance rule: enforce single H1 per document, blank lines before headings, consistent heading numbering, fenced code blocks labeled with language, forbid duplicate titles, flag TODO stubs, and highlight standard glossary cross-links. Generate actionable guidance plus valid/invalid examples tailored to this repo.",
+  "mode": "create",
+  "provider": "mock",
+  "createdAt": "2025-11-12T02:34:18.986Z",
+  "promptDirectory": "rulefy_rules/run-2025-11-11T18-55-51-701Z/prompted/prompt-2025-11-12T02-34-18-978Z-i-need-an-expert-markdown-governance-rule-enforc",
+  "generatedRulePath": "rulefy_rules/run-2025-11-11T18-55-51-701Z/prompted/prompt-2025-11-12T02-34-18-978Z-i-need-an-expert-markdown-governance-rule-enforc/rule.rules.mdc",
+  "existingRulePath": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/quality/code-quality.rules.mdc",
+  "tokens": {
+    "input": 3576,
+    "output": 900,
+    "context": 1554
+  },
+  "costUsd": 0,
+  "autoConfirmed": true,
+  "options": {
+    "runId": "run-2025-11-11T18-55-51-701Z",
+    "outputDir": "/Users/tomtenuta/Code/rulefy/rulefy_rules",
+    "includeAggregated": true,
+    "includeCategorized": true,
+    "includeChunkSummaries": true,
+    "forceNew": false,
+    "forceUpdate": false,
+    "forceCreate": false,
+    "dryRun": false,
+    "planOnly": false
+  },
+  "contextSegments": [
+    {
+      "id": "category-documentation-standards",
+      "label": "Category quality/documentation-standards",
+      "type": "categorized-rule",
+      "score": 0.20909090909090908,
+      "tokens": 83,
+      "path": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+      "categoryId": "documentation-standards",
+      "categoryGroup": "quality"
+    },
+    {
+      "id": "category-code-quality",
+      "label": "Category quality/code-quality",
+      "type": "categorized-rule",
+      "score": 0.12954545454545455,
+      "tokens": 99,
+      "path": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+      "categoryId": "code-quality",
+      "categoryGroup": "quality"
+    },
+    {
+      "id": "category-repomix-integration",
+      "label": "Category infrastructure/repomix-integration",
+      "type": "categorized-rule",
+      "score": 0.0659090909090909,
+      "tokens": 93,
+      "path": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+      "categoryId": "repomix-integration",
+      "categoryGroup": "infrastructure"
+    },
+    {
+      "id": "category-cli-architecture",
+      "label": "Category core/cli-architecture",
+      "type": "categorized-rule",
+      "score": 0.0659090909090909,
+      "tokens": 94,
+      "path": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+      "categoryId": "cli-architecture",
+      "categoryGroup": "core"
+    },
+    {
+      "id": "category-contributing-guidelines",
+      "label": "Category quality/contributing-guidelines",
+      "type": "categorized-rule",
+      "score": 0.05909090909090908,
+      "tokens": 91,
+      "path": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+      "categoryId": "contributing-guidelines",
+      "categoryGroup": "quality"
+    },
+    {
+      "id": "category-repository-processing",
+      "label": "Category domain/repository-processing",
+      "type": "categorized-rule",
+      "score": 0.05909090909090908,
+      "tokens": 93,
+      "path": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+      "categoryId": "repository-processing",
+      "categoryGroup": "domain"
+    },
+    {
+      "id": "category-cursor-rules-format",
+      "label": "Category domain/cursor-rules-format",
+      "type": "categorized-rule",
+      "score": 0.05909090909090908,
+      "tokens": 105,
+      "path": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+      "categoryId": "cursor-rules-format",
+      "categoryGroup": "domain"
+    },
+    {
+      "id": "category-license-compliance",
+      "label": "Category cross_cutting/license-compliance",
+      "type": "categorized-rule",
+      "score": 0.02954545454545454,
+      "tokens": 71,
+      "path": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+      "categoryId": "license-compliance",
+      "categoryGroup": "cross_cutting"
+    },
+    {
+      "id": "category-progress-visualization",
+      "label": "Category cross_cutting/progress-visualization",
+      "type": "categorized-rule",
+      "score": 0.02954545454545454,
+      "tokens": 90,
+      "path": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+      "categoryId": "progress-visualization",
+      "categoryGroup": "cross_cutting"
+    },
+    {
+      "id": "category-llm-integration",
+      "label": "Category infrastructure/llm-integration",
+      "type": "categorized-rule",
+      "score": 0.02727272727272727,
+      "tokens": 102,
+      "path": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+      "categoryId": "llm-integration",
+      "categoryGroup": "infrastructure"
+    },
+    {
+      "id": "category-memory-optimization",
+      "label": "Category infrastructure/memory-optimization",
+      "type": "categorized-rule",
+      "score": 0.020454545454545454,
+      "tokens": 88,
+      "path": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+      "categoryId": "memory-optimization",
+      "categoryGroup": "infrastructure"
+    },
+    {
+      "id": "category-testing-infrastructure",
+      "label": "Category quality/testing-infrastructure",
+      "type": "categorized-rule",
+      "score": 0.020454545454545454,
+      "tokens": 94,
+      "path": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+      "categoryId": "testing-infrastructure",
+      "categoryGroup": "quality"
+    },
+    {
+      "id": "category-token-management",
+      "label": "Category domain/token-management",
+      "type": "categorized-rule",
+      "score": 0.013636363636363636,
+      "tokens": 92,
+      "path": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+      "categoryId": "token-management",
+      "categoryGroup": "domain"
+    },
+    {
+      "id": "category-output-management",
+      "label": "Category infrastructure/output-management",
+      "type": "categorized-rule",
+      "score": 0.013636363636363636,
+      "tokens": 92,
+      "path": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+      "categoryId": "output-management",
+      "categoryGroup": "infrastructure"
+    },
+    {
+      "id": "category-rate-limiting",
+      "label": "Category infrastructure/rate-limiting",
+      "type": "categorized-rule",
+      "score": 0.013636363636363636,
+      "tokens": 101,
+      "path": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+      "categoryId": "rate-limiting",
+      "categoryGroup": "infrastructure"
+    },
+    {
+      "id": "existing-rule-bplegi",
+      "label": "Existing Rule: Code Quality & Linting Standards",
+      "type": "existing-rule",
+      "score": 1.3906818181818181,
+      "tokens": 166,
+      "path": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/quality/code-quality.rules.mdc"
+    }
+  ],
+  "missingArtifacts": [
+    "aggregation/summary.md",
+    "aggregation/clusters.json"
+  ],
+  "primaryCategory": {
+    "id": "documentation-standards",
+    "title": "Documentation Standards & Markdown",
+    "group": "quality",
+    "score": 0.20909090909090908
+  },
+  "aggregationAvailable": false,
+  "validation": {
+    "status": "passed",
+    "issues": []
+  }
+}

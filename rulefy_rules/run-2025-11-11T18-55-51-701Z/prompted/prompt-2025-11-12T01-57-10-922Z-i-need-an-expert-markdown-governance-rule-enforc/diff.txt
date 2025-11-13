@@ -1,0 +1,384 @@
+--- /Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/quality/code-quality.rules.mdc
++++ /Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/prompted/prompt-2025-11-12T01-57-10-922Z-i-need-an-expert-markdown-governance-rule-enforc/rule.rules.mdc
+@@
+  ---
+- description: |
+-   Enforces comprehensive code quality standards, including:
+- 
+-   - ESLint configuration
+-   - TypeScript strict mode practices
+-   - Consistent formatting with 2-space indentation
+-   - Mandatory semicolons
+- 
+-   Ensures a uniform, maintainable, and professional codebase across all JavaScript
+-   and TypeScript files.
++ description: >
++   Mock targeted rule for request: I need an expert markdown-governance rule: enforce single H1 per document, blank lines before headings, consistent heading numbering, fenced code blocks labeled with language, forbid duplicate titles, flag TODO stubs, and highlight standard glossary cross-links. Generate actionable guidance plus valid/invalid examples tailored to this repo.
+  globs:
+-   - "**/.eslintrc*"
+-   - "**/tsconfig.json"
+-   - "**/lint/**/*.ts"
+-   - "**/*.ts"
+-   - "**/*.tsx"
+-   - "**/*.js"
+-   - "**/*.jsx"
+-   - ".prettierrc*"
+-   - "**/.editorconfig"
++   - docs/**/*.md
+  alwaysApply: false
+  ---
+- 
+- 
+- # Code Quality & Linting Standards
+- 
+- ## Core Principles
+- 
+- This codebase enforces strict code quality standards through automated tooling and consistent conventions. Every line of code must pass through multiple quality gates before integration, ensuring maintainability, readability, and type safety across the entire project.
+- 
+- The quality enforcement strategy operates on three levels: static analysis through ESLint, type checking via TypeScript's strict mode, and formatting consistency through explicit style rules. These layers work in concert to catch issues early in the development cycle, reducing cognitive load during code reviews and preventing entire classes of bugs from reaching production.
+- 
+- ## TypeScript Configuration
+- 
+- Configure TypeScript for maximum type safety and modern JavaScript features:
+- 
+- ```typescript
+- // tsconfig.json
+- {
+-   "compilerOptions": {
+-     "target": "ES2022",
+-     "module": "NodeNext",
+-     "moduleResolution": "NodeNext",
+-     "strict": true,
+-     "strictNullChecks": true,
+-     "strictFunctionTypes": true,
+-     "strictBindCallApply": true,
+-     "strictPropertyInitialization": true,
+-     "noImplicitAny": true,
+-     "noImplicitThis": true,
+-     "noImplicitReturns": true,
+-     "noFallthroughCasesInSwitch": true,
+-     "noUnusedLocals": true,
+-     "noUnusedParameters": true,
+-     "declaration": true,
+-     "declarationMap": true,
+-     "sourceMap": true,
+-     "esModuleInterop": true,
+-     "skipLibCheck": true,
+-     "forceConsistentCasingInFileNames": true
+-   }
+- }
+- ```
+- 
+- The ES2022 target ensures access to modern language features while maintaining broad compatibility. The NodeNext module system provides optimal Node.js integration with proper ESM/CommonJS interoperability. Every strict mode flag is enabled to catch type-related issues at compile time rather than runtime.
+- 
+- ## ESLint Configuration
+- 
+- Implement comprehensive linting rules that enforce both code quality and stylistic consistency:
+- 
+- ```javascript
+- // .eslintrc.js
+- module.exports = {
+-   parser: '@typescript-eslint/parser',
+-   extends: [
+-     'eslint:recommended',
+-     'plugin:@typescript-eslint/recommended',
+-     'plugin:@typescript-eslint/recommended-requiring-type-checking'
+-   ],
+-   parserOptions: {
+-     ecmaVersion: 2022,
+-     sourceType: 'module',
+-     project: './tsconfig.json'
+-   },
+-   rules: {
+-     // Formatting Rules - Non-negotiable
+-     'indent': ['error', 2, { 'SwitchCase': 1 }],
+-     'semi': ['error', 'always'],
+-     'quotes': ['error', 'single', { 'avoidEscape': true }],
+-     'comma-dangle': ['error', 'always-multiline'],
+-     'object-curly-spacing': ['error', 'always'],
+-     'array-bracket-spacing': ['error', 'never'],
+-     
+-     // TypeScript-specific Rules
+-     '@typescript-eslint/explicit-function-return-type': ['error', {
+-       allowExpressions: true,
+-       allowTypedFunctionExpressions: true
+-     }],
+-     '@typescript-eslint/no-explicit-any': 'error',
+-     '@typescript-eslint/no-unused-vars': ['error', {
+-       argsIgnorePattern: '^_',
+-       varsIgnorePattern: '^_'
+-     }],
+-     '@typescript-eslint/consistent-type-imports': ['error', {
+-       prefer: 'type-imports'
+-     }],
+-     
+-     // Code Quality Rules
+-     'no-console': ['warn', { allow: ['warn', 'error'] }],
+-     'no-debugger': 'error',
+-     'no-alert': 'error',
+-     'prefer-const': 'error',
+-     'no-var': 'error',
+-     'eqeqeq': ['error', 'always'],
+-     'curly': ['error', 'all']
+-   }
+- };
+- ```
+- 
+- ## Formatting Standards
+- 
+- ### Indentation & Spacing
+- 
+- All code uses 2-space indentation without exception. This standard applies to JavaScript, TypeScript, JSON, YAML, and Markdown code blocks:
+- 
+- ```typescript
+- // ✅ VALID: 2-space indentation with proper nesting
+- export class QualityChecker {
+-   private readonly rules: Rule[];
+-   
+-   constructor(rules: Rule[]) {
+-     this.rules = rules;
+-   }
+-   
+-   public validate(code: string): ValidationResult {
+-     const errors: Error[] = [];
+-     
+-     for (const rule of this.rules) {
+-       if (!rule.test(code)) {
+-         errors.push(new Error(rule.message));
+-       }
+-     }
+-     
+-     return {
+-       valid: errors.length === 0,
+-       errors,
+-     };
+-   }
+- }
+- 
+- // ❌ INVALID: 4-space or tab indentation
+- export class QualityChecker {
+-     private readonly rules: Rule[];  // Wrong indentation
+-     
+-     constructor(rules: Rule[]) {
+-         this.rules = rules;  // Wrong indentation
+-     }
+- }
+- ```
+- 
+- ### Semicolon Usage
+- 
+- Semicolons are mandatory at the end of all statements. This explicit approach prevents ASI (Automatic Semicolon Insertion) pitfalls and maintains consistency:
+- 
+- ```typescript
+- // ✅ VALID: All statements properly terminated
+- import type { Config } from './types';
+- import { validateConfig } from './validators';
+- 
+- const config: Config = loadConfig();
+- const result = validateConfig(config);
+- 
+- if (!result.valid) {
+-   throw new Error('Invalid configuration');
+- }
+- 
+- // ❌ INVALID: Missing semicolons
+- import type { Config } from './types'  // Missing semicolon
+- import { validateConfig } from './validators'  // Missing semicolon
+- 
+- const config: Config = loadConfig()  // Missing semicolon
+- const result = validateConfig(config)  // Missing semicolon
+- ```
+- 
+- ## Pre-commit Quality Gates
+- 
+- Every commit must pass through quality validation before integration. The workflow enforces both testing and linting as atomic operations:
+- 
+- ```bash
+- # Required pre-commit validation
+- npm test && npm run lint
+- 
+- # This command must succeed before any commit
+- # Tests run first to catch functional issues
+- # Linting follows to ensure code quality standards
+- ```
+- 
+- Configure Git hooks to automate this process:
+- 
+- ```json
+- // package.json
+- {
+-   "scripts": {
+-     "precommit": "npm test && npm run lint",
+-     "lint": "eslint . --ext .ts,.tsx,.js,.jsx",
+-     "lint:fix": "eslint . --ext .ts,.tsx,.js,.jsx --fix",
+-     "type-check": "tsc --noEmit"
+-   },
+-   "husky": {
+-     "hooks": {
+-       "pre-commit": "npm run precommit"
+-     }
+-   }
+- }
+- ```
+- 
+- ## Import Organization
+- 
+- Maintain consistent import ordering and grouping:
+- 
+- ```typescript
+- // 1. Node built-ins
+- import fs from 'node:fs';
+- import path from 'node:path';
+- 
+- // 2. External dependencies
+- import express from 'express';
+- import { z } from 'zod';
+- 
+- // 3. Internal modules (absolute paths)
+- import { Database } from '@/core/database';
+- import { Logger } from '@/utils/logger';
+- 
+- // 4. Relative imports
+- import { localHelper } from './helpers';
+- import type { LocalType } from './types';
+- 
+- // 5. Type imports should use explicit 'type' keyword
+- import type { Request, Response } from 'express';
+- ```
+- 
+- ## Error Handling Patterns
+- 
+- Implement consistent error handling with proper type narrowing:
+- 
+- ```typescript
+- // Define error types with discriminated unions
+- type Result<T> = 
+-   | { success: true; data: T }
+-   | { success: false; error: Error };
+- 
+- function processData(input: unknown): Result<ProcessedData> {
+-   try {
+-     // Validate input with type guards
+-     if (!isValidInput(input)) {
+-       return {
+-         success: false,
+-         error: new Error('Invalid input format'),
+-       };
+-     }
+-     
+-     const processed = transform(input);
+-     return {
+-       success: true,
+-       data: processed,
+-     };
+-   } catch (error) {
+-     // Proper error type narrowing
+-     if (error instanceof Error) {
+-       return {
+-         success: false,
+-         error,
+-       };
+-     }
+-     
+-     // Handle unknown errors
+-     return {
+-       success: false,
+-       error: new Error('An unknown error occurred'),
+-     };
+-   }
+- }
+- ```
+- 
+- ## Documentation Requirements
+- 
+- Every exported function, class, and interface requires JSDoc documentation:
+- 
+- ```typescript
+- /**
+-  * Validates configuration against schema and business rules.
+-  * 
+-  * @param config - The configuration object to validate
+-  * @param options - Optional validation parameters
+-  * @returns Validation result with errors if any
+-  * @throws {TypeError} If config is null or undefined
+-  * 
+-  * @example
+-  * ```typescript
+-  * const result = validateConfig(config, { strict: true });
+-  * if (!result.valid) {
+-  *   console.error('Validation errors:', result.errors);
+-  * }
+-  * ```
+-  */
+- export function validateConfig(
+-   config: Config,
+-   options: ValidationOptions = {},
+- ): ValidationResult {
+-   // Implementation
+- }
+- ```
+- 
+- ## Anti-patterns to Avoid
+- 
+- ### Avoid Any Type
+- 
+- Never use `any` type as it defeats TypeScript's type safety:
+- 
+- ```typescript
+- // ❌ WRONG: Using any type
+- function processData(data: any): any {
+-   return data.someProperty;  // No type checking
+- }
++ # Code Quality & Linting Standards (Updated)
+  
+- // ✅ CORRECT: Use proper types or generics
+- function processData<T extends { someProperty: string }>(
+-   data: T,
+- ): string {
+-   return data.someProperty;  // Type-safe access
+- }
+- ```
++ ## Purpose
++ Provide project-specific guidance generated in test mode.
+  
+- ### Avoid Nested Ternaries
++ ## Key Practices
++ - Follow markdown structure requirements.
++ - Apply spacing and formatting consistent with project standards.
+  
+- Complex conditional logic should use explicit if-else blocks:
++ ## Anti-Patterns
++ - Skipping heading spacing.
++ - Introducing duplicate headings.
+  
+- ```typescript
+- // ❌ WRONG: Nested ternary operators
+- const status = user.isActive 
+-   ? user.isPremium 
+-     ? 'premium-active' 
+-     : 'basic-active'
+-   : 'inactive';
++ ## Examples
++ ```markdown
++ # Heading 1
+  
+- // ✅ CORRECT: Clear conditional blocks
+- let status: string;
+- if (!user.isActive) {
+-   status = 'inactive';
+- } else if (user.isPremium) {
+-   status = 'premium-active';
+- } else {
+-   status = 'basic-active';
+- }
++ Content with proper spacing.
+  ```
+- 
+- ## Integration with Related Standards
+- 
+- This code quality framework integrates with [Testing Infrastructure](mdc:testing-infrastructure) through shared TypeScript configurations and linting rules for test files. The [Contributing Guidelines](mdc:contributing-guidelines) build upon these standards by defining the workflow for maintaining quality through the development lifecycle. [Documentation Standards](mdc:documentation-standards) extend the JSDoc requirements defined here with comprehensive Markdown documentation practices.
+- 
+- ## Continuous Improvement
+- 
+- Code quality standards evolve with the codebase. Regular audits of linting rules, TypeScript configurations, and formatting standards ensure they remain aligned with project needs while preventing configuration drift. New rules should be introduced gradually with auto-fix capabilities where possible to minimize disruption to ongoing development.
+- 

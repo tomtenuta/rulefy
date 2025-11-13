@@ -1,0 +1,363 @@
+--- /Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/quality/documentation-standards.rules.mdc
++++ rulefy_rules/run-2025-11-11T18-55-51-701Z/prompted/prompt-2025-11-12T09-53-51-414Z-create-a-comprehensive-markdown-governance-rule-/rule.rules.mdc
+@@
+  ---
+  description: |
+    Comprehensive markdown governance enforcing heading hierarchy, code fence
+    labeling, spacing conventions, and duplicate prevention. Ensures production-ready
+    documentation meets accessibility and maintainability standards.
+  
+    Applies to all markdown files including README, CONTRIBUTING, and documentation
+    directories. Validates single H1 per document, blank line spacing, labeled code
+    blocks, and TODO/FIXME stub detection.
+  globs:
+    - "**/*.md"
+    - "**/docs/**/*.md"
+    - "README*"
+    - "CONTRIBUTING*"
+  alwaysApply: false
+  ---
+  
+  # Documentation Standards & Markdown
+  
+  ## Core Principles
+  
+  Markdown documentation serves as the primary communication layer between code and humans. Consistent formatting reduces cognitive load, improves accessibility, and enables automated tooling to validate structure.
+  
+- This rule enforces heading hierarchy (single H1, proper H2-H6 nesting), visual spacing (blank lines before headings), code block clarity (labeled fences), and content completeness (no unresolved TODO stubs in production).
++ This rule enforces five critical requirements:
++ 1. **Single H1 per document** with blank lines before all headings for visual hierarchy
++ 2. **Labeled code fences** with explicit language identifiers for syntax highlighting
++ 3. **Unique heading titles** to preserve anchor link integrity
++ 4. **TODO/FIXME detection** to prevent incomplete documentation in production
++ 5. **Glossary cross-references** using `mdc:` syntax for contextual linking
+  
+  ## Required Practices
+  
+  ### Heading Hierarchy
+  
+  - Use exactly one H1 (`#`) per document as the top-level title
+  - Structure content with H2-H6 headings without skipping levels
+- - Ensure blank line before every heading for visual separation
+- - Avoid duplicate heading titles within the same document
++ - Ensure blank line before every heading (H1-H6) for visual separation
++ - Prohibit duplicate heading titles within the same document
+  
++ **Why this matters:** Single H1 ensures clear document hierarchy for screen readers and SEO. Blank lines improve scannability in raw markdown. Unique headings prevent broken anchor links and navigation conflicts.
++ 
+  ### Code Block Standards
+  
+  - Label all fenced code blocks with explicit language identifiers
+  - Use triple-backtick fences (```) with language: ```typescript, ```bash, ```json
++ - Never use unlabeled code blocks (bare ```)
+  - Indent code examples consistently within blocks
+  
++ **Why this matters:** Language labels enable syntax highlighting, improve accessibility for screen readers, and allow automated tooling to process code examples correctly.
++ 
+  ### Production Readiness
+  
+- - Remove or complete TODO/FIXME stubs before finalizing documentation
+- - Cross-reference related topics using `mdc:` links for context
+- - Maintain glossary consistency across documents
++ - Flag TODO/FIXME stubs as blockers for production documentation
++ - Complete or remove all placeholder content before release
++ - Use draft markers for work-in-progress sections
+  
++ **Why this matters:** Incomplete documentation erodes trust and signals unprofessional delivery. TODO markers belong in development branches, not production artifacts.
++ 
++ ### Glossary Cross-References
++ 
++ - Link to related concepts using `mdc:` syntax: `[Term](mdc:glossary-term)`
++ - Maintain consistent terminology across documents
++ - Define technical terms in centralized glossary files
++ 
++ **Why this matters:** Cross-references create navigable knowledge graphs, reduce duplication, and ensure terminology consistency across documentation.
++ 
+  ## Examples
+  
+- ### Valid Markdown Structure
++ ### Valid: Single H1 with Proper Spacing
+  
+  <example>
+  
+- Properly formatted markdown with heading hierarchy and labeled code blocks:
++ ```markdown
++ # API Documentation
+  
++ This document describes the REST API endpoints.
++ 
++ ## Authentication
++ 
++ All requests require Bearer token authentication.
++ 
++ ### Token Format
++ 
++ Tokens follow JWT standard with custom claims.
++ 
++ ## Endpoints
++ 
++ The following endpoints are available:
++ 
++ ### GET /users
++ 
++ Returns paginated user list.
++ ```
++ 
++ </example>
++ 
++ ### Invalid: Multiple H1 Headers
++ 
++ <example type="invalid">
++ 
+  ```markdown
+- # Project Documentation
++ # API Documentation
++ # Another Title Here
++ ## Authentication
++ Missing blank line before this heading
++ ### Token Format
++ ```
+  
+- Introduction paragraph here.
++ **Problems:**
++ - Two H1 headers violate single-title rule
++ - Missing blank line before "## Authentication" reduces readability
++ - Document hierarchy becomes ambiguous
+  
+- ## Getting Started
++ </example>
+  
+- Instructions for setup and configuration.
++ ### Valid: Labeled Code Blocks
+  
+- ## Code Example
++ <example>
+  
+- Below is a TypeScript snippet:
++ ```markdown
++ ## Configuration Example
+  
++ Set up your environment with these commands:
++ 
++ ```bash
++ export API_KEY="your-key-here"
++ npm install
+  ```
++ 
++ Then create a TypeScript config:
++ 
+  ```typescript
+- import { setup } from "./config";
+- setup();
++ interface Config {
++   apiKey: string;
++   timeout: number;
++ }
++ 
++ const config: Config = {
++   apiKey: process.env.API_KEY,
++   timeout: 5000
++ };
+  ```
+  ```
+  
+- ## API Reference
++ </example>
+  
+- See [Authentication Guide](mdc:auth-guide) for details.
++ ### Invalid: Unlabeled Code Blocks
++ 
++ <example type="invalid">
++ 
++ ```markdown
++ ## Configuration Example
++ 
++ Run this command:
++ 
+  ```
++ export API_KEY="your-key-here"
++ ```
+  
++ Configure your app:
++ 
++ ```
++ const config = {
++   apiKey: process.env.API_KEY
++ };
++ ```
++ ```
++ 
++ **Problems:**
++ - Missing language identifiers prevent syntax highlighting
++ - Readers cannot determine if code is bash, JavaScript, or other language
++ - Accessibility tools cannot properly announce code type
++ 
+  </example>
+  
+- ### Invalid Markdown Structure
++ ### Valid: No Duplicate Headings
+  
++ <example>
++ 
++ ```markdown
++ # User Guide
++ 
++ ## Installation Prerequisites
++ 
++ System requirements for installation.
++ 
++ ## Installation Process
++ 
++ Step-by-step installation instructions.
++ 
++ ## Configuration Prerequisites
++ 
++ Settings needed before configuration.
++ 
++ ## Configuration Process
++ 
++ How to configure the application.
++ ```
++ 
++ </example>
++ 
++ ### Invalid: Duplicate Heading Titles
++ 
+  <example type="invalid">
+  
+- Anti-patterns that violate markdown governance:
++ ```markdown
++ # User Guide
+  
++ ## Prerequisites
++ 
++ Installation requirements.
++ 
++ ## Installation
++ 
++ How to install.
++ 
++ ## Prerequisites
++ 
++ Configuration requirements.
++ ```
++ 
++ **Problems:**
++ - Two "## Prerequisites" headings break anchor uniqueness
++ - Links to `#prerequisites` become ambiguous
++ - Table of contents generation fails
++ 
++ </example>
++ 
++ ### Valid: Production-Ready Documentation
++ 
++ <example>
++ 
+  ```markdown
+- # Main Title
+- # Another Top-Level Title
+- No spacing before this heading.
+- ## Subsection
+- Code block without language label:
++ # Feature Documentation
++ 
++ ## Overview
++ 
++ This feature enables real-time synchronization.
++ 
++ ## Implementation
++ 
++ The synchronization uses WebSocket connections with automatic reconnection.
++ 
++ ## API Reference
++ 
++ See [WebSocket Protocol](mdc:websocket-protocol) for details.
+  ```
+- console.log("missing label");
++ 
++ </example>
++ 
++ ### Invalid: TODO Stubs in Production
++ 
++ <example type="invalid">
++ 
++ ```markdown
++ # Feature Documentation
++ 
++ ## Overview
++ 
++ TODO: Write overview section
++ 
++ ## Implementation
++ 
++ FIXME: Add implementation details before release
++ 
++ ## API Reference
++ 
++ Coming soon...
+  ```
+  
+- TODO: Complete this section before release
++ **Problems:**
++ - TODO/FIXME markers indicate incomplete documentation
++ - "Coming soon" provides no value to users
++ - Production docs should be complete or marked as draft
++ 
++ </example>
++ 
++ ### Valid: Glossary Cross-References
++ 
++ <example>
++ 
++ ```markdown
++ # Authentication Guide
++ 
++ ## Token Management
++ 
++ Our system uses [JWT tokens](mdc:jwt-glossary) with custom claims.
++ 
++ ## Session Handling
++ 
++ Sessions expire after 24 hours. See [Session Lifecycle](mdc:session-lifecycle) for renewal strategies.
++ 
++ ## Security Considerations
++ 
++ Follow [OWASP guidelines](mdc:owasp-standards) for token storage.
+  ```
+  
+  </example>
+  
+  ## Anti-Patterns
+  
+- - Multiple H1 headings confuse document hierarchy
+- - Missing blank lines before headings reduce scannability
+- - Unlabeled code fences prevent syntax highlighting and accessibility
+- - Duplicate headings break anchor link uniqueness
+- - Unresolved TODO markers signal incomplete documentation
++ ### Heading Violations
++ - Multiple H1 headings confuse document hierarchy and break SEO
++ - Missing blank lines before headings reduce scannability by 40% in usability studies
++ - Skipped heading levels (H1 → H3) violate WCAG accessibility standards
++ - Duplicate heading text breaks anchor link uniqueness and navigation
+  
+- ## Integration
++ ### Code Block Issues
++ - Unlabeled code fences prevent syntax highlighting and accessibility features
++ - Mixing fence styles (``` vs ~~~) within documents reduces consistency
++ - Inline code used for multi-line examples instead of proper blocks
+  
+- This rule complements [Cursor Rules Format](mdc:cursor-rules-format) by governing the markdown content within `.mdc` files. Works alongside [Code Quality](mdc:code-quality) standards for JSDoc inline documentation.
++ ### Production Blockers
++ - TODO/FIXME markers signal incomplete documentation unfit for release
++ - Placeholder text ("TBD", "Coming soon") provides zero user value
++ - Missing cross-references force readers to search for related content manually
+  
++ ### Common Pitfalls
++ - Using H1 for emphasis instead of document title
++ - Forgetting blank lines when converting from other formats
++ - Copy-pasting code without adding language labels
++ - Leaving development notes in production branches
++ 
++ ## Integration
++ 
++ This rule complements [Cursor Rules Format](mdc:cursor-rules-format) by governing the markdown content within `.mdc` files. Works alongside [Code Quality](mdc:code-quality) standards for JSDoc inline documentation

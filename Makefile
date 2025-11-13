@@ -6,7 +6,7 @@
 BINARY_NAME=rulefy
 MAIN_PATH=./cmd/rulefy
 BUILD_DIR=./bin
-GO=go
+GO=/opt/homebrew/bin/go
 GOLANGCI_LINT=golangci-lint
 
 # Build info

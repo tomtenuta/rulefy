@@ -16,8 +16,9 @@ export async function generateWithLLM(
   outputDir: string = '.',
   description?: string,
   ruleType?: string,
-  provider: string = 'claude-3-7-sonnet-latest',
+  provider: string = 'claude-opus-4-1-20250805',
   chunkSize: number = CHUNK_SIZE,
+  chunkDelay: number = 0,
 ): Promise<string> {
   // If this is a test run with dummy API key, just return a mock response
   const apiKey = process.env.ANTHROPIC_API_KEY;
@@ -26,7 +27,7 @@ export async function generateWithLLM(
     return generateMockResponse(repoContent);
   }
   
-  return await generateWithClaude(repoContent, guidelines, outputDir, description, ruleType, provider, chunkSize);
+  return await generateWithClaude(repoContent, guidelines, outputDir, description, ruleType, provider, chunkSize, chunkDelay);
 }
 
 /**
@@ -131,7 +132,22 @@ async function* chunkIterator(text: string, chunkSize?: number): AsyncGenerator<
   process.stdout.write('\n\n');
 }
 
-async function generateWithClaude(repoContent: string, guidelines: string, outputDir: string = '.', description?: string, ruleType?: string, provider: string = 'claude-3-7-sonnet-latest', chunkSize?: number): Promise<string> {
+/**
+ * Helper function to sleep with a visual countdown
+ */
+async function sleepWithCountdown(seconds: number): Promise<void> {
+  if (seconds <= 0) return;
+  
+  console.log(pc.cyan(`\n⏱️  Waiting ${seconds} seconds before next chunk (rate limit protection)...`));
+  
+  for (let i = seconds; i > 0; i--) {
+    process.stdout.write(pc.yellow(`\r   ${i} seconds remaining... `));
+    await new Promise(resolve => setTimeout(resolve, 1000));
+  }
+  process.stdout.write('\r' + ' '.repeat(50) + '\r'); // Clear the countdown line
+}
+
+async function generateWithClaude(repoContent: string, guidelines: string, outputDir: string = '.', description?: string, ruleType?: string, provider: string = 'claude-3-7-sonnet-latest', chunkSize?: number, chunkDelay: number = 0): Promise<string> {
   // Check for API key in environment
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) {
@@ -292,6 +308,11 @@ Be concise - the final cursorrules file text must be not more than one page long
       const intermediateFileName = path.join(outputDir, `cursorrules_chunk_${index+1}_of_${totalChunks}.md`);
       await fs.writeFile(intermediateFileName, currentSummary);
       console.log(`${pc.green('✓')} Saved intermediate output to ${pc.blue(intermediateFileName)} ${pc.gray(`(${processingTime}s)`)}\n`);
+      
+      // Add delay between chunks if specified (but not after the last chunk)
+      if (chunkDelay > 0 && index < totalChunks - 1) {
+        await sleepWithCountdown(chunkDelay);
+      }
     } catch (error) {
       process.stdout.write(pc.red('✗\n'));
       if (error instanceof Error) {

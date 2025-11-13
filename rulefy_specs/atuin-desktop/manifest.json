@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "id": "atuin-desktop",
+  "title": "Atuin Desktop Spec",
+  "description": "Executable runbook guidance",
+  "tags": [
+    "atuin",
+    "runbooks",
+    "automation"
+  ],
+  "docType": "docsearch-json",
+  "createdAt": "2025-11-13T11:51:34.831Z",
+  "updatedAt": "2025-11-13T11:51:34.831Z",
+  "segmentsPath": "segments",
+  "segmentsFile": "segments.json",
+  "stats": {
+    "segmentCount": 136,
+    "tokenEstimate": 6782
+  },
+  "source": {
+    "path": "/Users/tomtenuta/Code/rulefy/atuin_docs.json",
+    "uri": "file:///Users/tomtenuta/Code/rulefy/atuin_docs.json",
+    "checksum": "70abdeb5e4a53e3e752cb9b0e798f09a79a4316159a4e093187b7f3ef1851859",
+    "size": 54581,
+    "modifiedTime": "2025-11-13T10:52:10.244Z"
+  },
+  "metadata": {
+    "config": {
+      "lang": [
+        "en"
+      ],
+      "separator": "[\\s\\-]+",
+      "pipeline": [
+        "stopWordFilter"
+      ]
+    }
+  }
+}

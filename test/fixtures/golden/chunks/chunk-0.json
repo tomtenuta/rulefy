@@ -1,0 +1,25 @@
+{
+  "chunkId": 0,
+  "sourceFile": "internal/handler/auth.go",
+  "sourcePath": "internal/handler/auth.go",
+  "summary": "Authentication handler implementing JWT token validation and user session management. Uses custom middleware for request authentication and authorization checks.",
+  "bulletPoints": [
+    "JWT token validation with expiration checking",
+    "Session-based authentication fallback",
+    "Role-based authorization middleware",
+    "Token refresh endpoint implementation",
+    "Secure cookie handling for session tokens"
+  ],
+  "keywords": [
+    "authentication",
+    "jwt",
+    "authorization",
+    "security",
+    "middleware",
+    "session",
+    "tokens"
+  ],
+  "rawContent": "package handler\n\nimport (\n\t\"context\"\n\t\"net/http\"\n\t\"time\"\n)\n\n// AuthHandler handles authentication requests\ntype AuthHandler struct {\n\tjwtSecret []byte\n\tsessionStore SessionStore\n}\n\n// Login validates credentials and returns JWT token\nfunc (h *AuthHandler) Login(w http.ResponseWriter, r *http.Request) {\n\t// Implementation\n}\n",
+  "modifiedAt": "2025-01-15T10:30:00Z",
+  "importanceScore": 0.85
+}

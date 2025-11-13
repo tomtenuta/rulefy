@@ -1,0 +1,175 @@
+--- /Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/quality/documentation-standards.rules.mdc
++++ rulefy_rules/run-2025-11-11T18-55-51-701Z/prompted/prompt-2025-11-12T02-59-21-260Z-create-a-comprehensive-markdown-governance-rule-/rule.rules.mdc
+@@
+  ---
+- description: |
+-   Enforces comprehensive documentation standards with a Markdown-first approach,
+-   structured examples, and clear pattern communication for maintainable codebases.
+- 
+-   Ensures consistency, readability, and accessibility across all documentation
+-   and developer-facing materials.
+- globs:
+-   - "**/*.md"
+-   - "**/docs/**/*"
+-   - "**/examples/**/*"
+-   - "README*"
+-   - "CONTRIBUTING*"
+-   - "CHANGELOG*"
+- alwaysApply: false
+- ---
+- 
+- 
+- # Documentation Standards & Markdown
+- 
+- ## Core Documentation Philosophy
+- 
+- Documentation serves as the primary interface between the codebase and its users—whether external consumers or internal contributors. The Rulefy project embraces a Markdown-first approach that prioritizes clarity, structure, and comprehensive examples across all documentation artifacts.
+- 
+- Every rule file, README, and developer guide must provide context through structured sections that communicate both valid and invalid patterns. This dual-example methodology reduces ambiguity and accelerates onboarding while establishing clear boundaries for acceptable practices.
+- 
+- ## Markdown Formatting Requirements
+- 
+- ### Valid Pattern Examples
+- 
+- Document structure should demonstrate the desired outcome explicitly:
+- 
+- ```markdown
+- ## Valid Example Title
+- 
+- <example>
+- ```typescript
+- // ✅ CORRECT: Properly documented function
+- export function processData(input: string): Result {
+-   return transform(input);
+- }
+- ```
+- </example>
+- ```
+- 
+- ### Invalid Pattern Examples
+- 
+- Counterexamples clarify anti-patterns and common pitfalls:
+- 
+- ```markdown
+- ## Invalid Pattern Warning
+- 
+- <example type="invalid">
+- ```typescript
+- // ❌ WRONG: Undocumented function with unclear naming
+- export function proc(i: any) {
+-   return x(i);
+- }
+- ```
+- </example>
+- ```
+- 
+- ## Rule File Structure Standards
+- 
+- Every `.rules.mdc` file must include:
+- 
+- 1. **YAML Frontmatter** with `description`, `globs`, and `alwaysApply` keys
+- 2. **Context Section** explaining when and why the rule applies
+- 3. **Examples Section** demonstrating both valid and invalid patterns
+- 4. **Cross-references** to related rules using `mdc:` links where applicable
+- 
+- ```markdown
+- ---
+- description: Clear explanation of when this rule applies and what it governs.
++ description: >
++   Mock targeted rule for request: Create a comprehensive markdown governance rule that enforces: (1) single H1 per document with blank lines before all headings; (2) fenced code blocks labeled with explicit language identifiers; (3) no duplicate heading titles; (4) TODO/FIXME stubs flagged for production docs; (5) glossary cross-references using mdc: links. Include valid and invalid examples for each requirement with explanations of why patterns matter.
+  globs:
+-   - "**/*.ts"
+-   - "**/*.tsx"
++   - docs/**/*.md
+  alwaysApply: false
+  ---
++ # Documentation Standards & Markdown (Updated)
+  
+- # Rule Title
++ ## Purpose
++ Provide project-specific guidance generated in test mode.
+  
+- ## Core Principles
++ ## Key Practices
++ - Follow markdown structure requirements.
++ - Apply spacing and formatting consistent with project standards.
+  
+- High-level guidance explaining the rationale.
++ ## Anti-Patterns
++ - Skipping heading spacing.
++ - Introducing duplicate headings.
+  
+  ## Examples
+- 
+- <example>
+- Valid usage pattern
+- </example>
+- 
+- <example type="invalid">
+- Anti-pattern to avoid
+- </example>
+- 
+- ## Related Rules
+- 
+- See [Testing Infrastructure](mdc:testing-infrastructure) for complementary guidance.
+- ```
+- 
+- ## Documentation Anti-patterns
+- 
+- ### Missing Examples
+- 
+- Rules without concrete examples force users to infer behavior:
+- 
+  ```markdown
+- ❌ AVOID:
+- ## Best Practices
+- - Use consistent naming
+- - Follow project conventions
+- 
+- ✅ PREFER:
+- ## Best Practices
+- 
+- <example>
+- ```typescript
+- // ✅ CORRECT: Descriptive function name with context
+- export async function fetchUserProfileById(userId: string): Promise<UserProfile> {
+-   // Implementation
+- }
+- ```
+- </example>
+- 
+- <example type="invalid">
+- ```typescript
+- // ❌ WRONG: Vague function name without context
+- export async function get(id: string): Promise<any> {
+-   // Implementation
+- }
+- ```
+- </example>
+- ```
+- 
+- ### Ambiguous Descriptions
+- 
+- Frontmatter descriptions must provide actionable context:
+- 
+- ```markdown
+- ❌ AVOID:
+- description: "Good practices for the project"
++ # Heading 1
+  
+- ✅ PREFER:
+- description: |
+-   Enforces TypeScript type safety standards including strict mode configuration,
+-   explicit return types, and comprehensive error handling. Apply when working
+-   with core business logic, API integrations, or data transformation pipelines.
++ Content with proper spacing.
+  ```
+- 
+- ## Integration with Related Standards
+- 
+- Documentation standards integrate tightly with [Cursor Rules Format](mdc:cursor-rules-format) by defining the content expectations within the `.mdc` structure. The [Code Quality](mdc:code-quality) standards extend these requirements with JSDoc expectations for inline code documentation. [Contributing Guidelines](mdc:contributing-guidelines) leverage these practices to ensure PR descriptions and commit messages follow the same clarity principles.
+- 
+- ## Continuous Documentation Improvement
+- 
+- Documentation evolves alongside code. Regular audits ensure examples remain accurate, cross-references stay valid, and new patterns receive timely documentation. When introducing breaking changes, update affected rule files immediately to prevent divergence between documented and actual behavior.
+- 

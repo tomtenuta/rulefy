@@ -1,0 +1,1777 @@
+[
+  {
+    "id": "doc-0001",
+    "title": "Home",
+    "location": "",
+    "tags": [
+      "home"
+    ],
+    "content": "",
+    "tokenEstimate": 0
+  },
+  {
+    "id": "doc-0002",
+    "title": "Welcome to Atuin Desktop",
+    "location": "#welcome-to-atuin-desktop",
+    "tags": [
+      "welcome-to-atuin-desktop",
+      "welcome",
+      "to",
+      "atuin",
+      "desktop"
+    ],
+    "content": "Transform your operational workflows from scattered terminal commands into powerful, collaborative runbooks that actually execute.",
+    "tokenEstimate": 18
+  },
+  {
+    "id": "doc-0003",
+    "title": "What is Atuin Desktop?",
+    "location": "#what-is-atuin-desktop",
+    "tags": [
+      "what-is-atuin-desktop",
+      "what",
+      "is",
+      "atuin",
+      "desktop"
+    ],
+    "content": "Atuin Desktop bridges the gap between documentation and automation. Create executable runbooks that combine rich documentation with live database queries, API calls, scripts, and terminal sessions - all in a collaborative, block-based editor.\n\n Early Beta\n\n We're still in early beta and things are changing fast! Your feedback helps shape the future of operational documentation.",
+    "tokenEstimate": 67
+  },
+  {
+    "id": "doc-0004",
+    "title": "Why Atuin Desktop?",
+    "location": "#why-atuin-desktop",
+    "tags": [
+      "why-atuin-desktop",
+      "why",
+      "atuin",
+      "desktop"
+    ],
+    "content": "From Terminal to Team Workflow Stop copy-pasting commands from docs. Build runbooks that execute database queries, run scripts, make API calls, and manage infrastructure - then share them with your team.\n\n Intuitive Block-Based Editor Drag, drop, and rearrange content with a flexible editor designed specifically for operational workflows and automation.\n\n Real-time Collaboration Work together on incident response, deployment procedures, and maintenance tasks with live editing and execution.",
+    "tokenEstimate": 85
+  },
+  {
+    "id": "doc-0005",
+    "title": "Quick Start",
+    "location": "#quick-start",
+    "tags": [
+      "quick-start",
+      "quick",
+      "start"
+    ],
+    "content": "Ready to create your first runbook?\n\n  -   Getting Started Guide\n\n Learn the basics of runbooks, blocks, and creating your first automated workflow.\n\n  Get Started\n\n \n -   Explore Blocks\n\n Discover all the interactive components you can add to your runbooks.\n\n  Browse Blocks",
+    "tokenEstimate": 57
+  },
+  {
+    "id": "doc-0006",
+    "title": "Installation",
+    "location": "#installation",
+    "tags": [
+      "installation"
+    ],
+    "content": "",
+    "tokenEstimate": 0
+  },
+  {
+    "id": "doc-0007",
+    "title": "Desktop Application",
+    "location": "#desktop-application",
+    "tags": [
+      "desktop-application",
+      "desktop",
+      "application"
+    ],
+    "content": "Download Atuin Desktop from our releases page",
+    "tokenEstimate": 8
+  },
+  {
+    "id": "doc-0008",
+    "title": "CLI Integration",
+    "location": "#cli-integration",
+    "tags": [
+      "cli-integration",
+      "cli",
+      "integration"
+    ],
+    "content": "Atuin Desktop works best with the Atuin History CLI for enhanced terminal integration:\n\n curl --proto '=https' --tlsv1.2 -LsSf https://setup.atuin.sh | sh\n  Full CLI Documentation",
+    "tokenEstimate": 46
+  },
+  {
+    "id": "doc-0009",
+    "title": "Explore the Docs",
+    "location": "#explore-the-docs",
+    "tags": [
+      "explore-the-docs",
+      "explore",
+      "the",
+      "docs"
+    ],
+    "content": "-   Database Blocks\n\n Connect to MySQL, PostgreSQL, ClickHouse, and SQLite databases.\n\n  Database Blocks\n\n \n -   Executable Blocks\n\n Run scripts, execute commands, and automate workflows.\n\n  Executable Blocks\n\n \n -   Templating\n\n Create dynamic, reusable runbooks with variables.\n\n  Templating Guide\n\n \n -   Atuin Hub\n\n Share and collaborate on runbooks with your team.\n\n  Collaboration Features",
+    "tokenEstimate": 84
+  },
+  {
+    "id": "doc-0010",
+    "title": "Common Use Cases",
+    "location": "#common-use-cases",
+    "tags": [
+      "common-use-cases",
+      "common",
+      "use",
+      "cases"
+    ],
+    "content": "Whether you're documenting incident response procedures, onboarding new engineers, automating deployment workflows, or managing infrastructure maintenance, Atuin Desktop makes it easy to structure and execute operational knowledge.\n\n Ready to get started? Jump into our Getting Started Guide to create your first executable runbook!",
+    "tokenEstimate": 55
+  },
+  {
+    "id": "doc-0011",
+    "title": "Getting Started",
+    "location": "getting-started/",
+    "tags": [
+      "getting-started",
+      "getting",
+      "started"
+    ],
+    "content": "",
+    "tokenEstimate": 0
+  },
+  {
+    "id": "doc-0012",
+    "title": "Getting Started with Atuin Desktop",
+    "location": "getting-started/#getting-started-with-atuin-desktop",
+    "tags": [
+      "getting-started",
+      "getting-started-with-atuin-desktop",
+      "getting",
+      "started",
+      "with",
+      "atuin",
+      "desktop"
+    ],
+    "content": "Welcome to Atuin Desktop! This guide will help you understand runbooks and get you up and running quickly.",
+    "tokenEstimate": 22
+  },
+  {
+    "id": "doc-0013",
+    "title": "What are Runbooks?",
+    "location": "getting-started/#what-are-runbooks",
+    "tags": [
+      "getting-started",
+      "what-are-runbooks",
+      "what",
+      "are",
+      "runbooks"
+    ],
+    "content": "A runbook is a living document that combines documentation with executable automation. Think of it as your operations playbook that can actually do things, not just tell you what to do.\n\n Start with plain English and evolve your runbooks over time - from simple checklists and documentation, to workflows mixing manual steps with automated scripts, all the way to fully automated processes requiring minimal human intervention.\n\n Runbooks adapt to your workflow, not the other way around. Whether you're documenting incident response procedures, deployment workflows, or system maintenance tasks, Atuin Desktop scales with your needs.",
+    "tokenEstimate": 112
+  },
+  {
+    "id": "doc-0014",
+    "title": "Creating Your First Runbook",
+    "location": "getting-started/#creating-your-first-runbook",
+    "tags": [
+      "getting-started",
+      "creating-your-first-runbook",
+      "creating",
+      "your",
+      "first",
+      "runbook"
+    ],
+    "content": "",
+    "tokenEstimate": 0
+  },
+  {
+    "id": "doc-0015",
+    "title": "Runbook Structure",
+    "location": "getting-started/#runbook-structure",
+    "tags": [
+      "getting-started",
+      "runbook-structure",
+      "runbook",
+      "structure"
+    ],
+    "content": "Every runbook starts with a name - this is simply the first text in your document, whether it's a heading or paragraph:\n\n # Database Maintenance Workflow\n or\n\n This runbook handles our weekly database cleanup tasks.",
+    "tokenEstimate": 43
+  },
+  {
+    "id": "doc-0016",
+    "title": "Markdown Support",
+    "location": "getting-started/#markdown-support",
+    "tags": [
+      "getting-started",
+      "markdown-support",
+      "markdown",
+      "support"
+    ],
+    "content": "Our editor supports most standard Markdown syntax, so you can create rich documentation alongside your executable blocks:\n\n  - Headers for organization\n - Lists for checklists  \n - Code blocks for examples\n - Links for references\n - Tables for structured data",
+    "tokenEstimate": 47
+  },
+  {
+    "id": "doc-0017",
+    "title": "Working with Blocks",
+    "location": "getting-started/#working-with-blocks",
+    "tags": [
+      "getting-started",
+      "working-with-blocks",
+      "working",
+      "with",
+      "blocks"
+    ],
+    "content": "Blocks are the heart of Atuin Desktop - they're interactive components that can execute commands, query databases, make HTTP requests, and much more.",
+    "tokenEstimate": 29
+  },
+  {
+    "id": "doc-0018",
+    "title": "Creating Blocks",
+    "location": "getting-started/#creating-blocks",
+    "tags": [
+      "getting-started",
+      "creating-blocks",
+      "creating",
+      "blocks"
+    ],
+    "content": "To create a new block, simply type / anywhere in your runbook. This opens the block picker where you can choose from our extensive library of blocks organized into categories:\n\n  -  Executable: Scripts, terminals, and command execution\n -  Databases: Query MySQL, PostgreSQL, ClickHouse, SQLite\n -  Network: HTTP requests, SSH connections  \n -  Monitoring: Prometheus metrics and system monitoring",
+    "tokenEstimate": 82
+  },
+  {
+    "id": "doc-0019",
+    "title": "Template Variables",
+    "location": "getting-started/#template-variables",
+    "tags": [
+      "getting-started",
+      "template-variables",
+      "template",
+      "variables"
+    ],
+    "content": "Make your runbooks dynamic with template variables:\n\n {{var.environment}} - References a variable named \"environment\"\n{{env.DATABASE_URL}} - References an environment variable\n For example, you can create flexible database queries:\n\n SELECT * FROM users \nWHERE created_at > '{{var.start_date}}'\nAND status = '{{var.user_status}}';",
+    "tokenEstimate": 67
+  },
+  {
+    "id": "doc-0020",
+    "title": "Serial Execution",
+    "location": "getting-started/#serial-execution",
+    "tags": [
+      "getting-started",
+      "serial-execution",
+      "serial",
+      "execution"
+    ],
+    "content": "One of Atuin Desktop's most powerful features is serial execution - run your entire runbook automatically by clicking the play button in the top right.\n\n Terminal Block Caveat\n\n Terminal blocks must explicitly exit (include exit in your commands) for serial execution to continue automatically.",
+    "tokenEstimate": 53
+  },
+  {
+    "id": "doc-0021",
+    "title": "Next Steps",
+    "location": "getting-started/#next-steps",
+    "tags": [
+      "getting-started",
+      "next-steps",
+      "next",
+      "steps"
+    ],
+    "content": "Ready to dive deeper? Explore our comprehensive block documentation:\n\n  - All Blocks Overview - Understand how blocks work and fit together\n - Database Blocks - Connect to and query databases\n - Executable Blocks - Run scripts and commands  \n - Network Blocks - Make HTTP requests and SSH connections\n - Templating System - Create dynamic, reusable runbooks\n - Secrets Management - Handle credentials securely\n \n You now have everything you need to create your first runbook. Start simple with some documentation and a few blocks, then gradually add more automation as you become comfortable with the system.",
+    "tokenEstimate": 112
+  },
+  {
+    "id": "doc-0022",
+    "title": "Secrets",
+    "location": "secrets/",
+    "tags": [
+      "secrets"
+    ],
+    "content": "",
+    "tokenEstimate": 0
+  },
+  {
+    "id": "doc-0023",
+    "title": "Secrets",
+    "location": "secrets/#secrets",
+    "tags": [
+      "secrets"
+    ],
+    "content": "We don't currently have any native integration for secrets storage and management.\n\n Using an executable block, it is easy to integrate third party secrets management solutions or fetch secrets from the local filesystem. For example:",
+    "tokenEstimate": 40
+  },
+  {
+    "id": "doc-0024",
+    "title": "Templating",
+    "location": "templating/",
+    "tags": [
+      "templating"
+    ],
+    "content": "",
+    "tokenEstimate": 0
+  },
+  {
+    "id": "doc-0025",
+    "title": "Templating",
+    "location": "templating/#templating",
+    "tags": [
+      "templating"
+    ],
+    "content": "",
+    "tokenEstimate": 0
+  },
+  {
+    "id": "doc-0026",
+    "title": "Templates",
+    "location": "templating/#templates",
+    "tags": [
+      "templating",
+      "templates"
+    ],
+    "content": "Atuin uses MiniJinja for rendering templates, enabling flexible output customization.\n\n Basic Syntax\n\n  - Variables: {{ var.variable_name }}\n - Variables can be set by script.md blocks\n - Filters: {{ text | upper }}, {{ list | join(\", \") }}\n - Conditionals:\n \n {% if var.foo %}\necho \"foo is true\"\n{% else %}\necho \"foo is false\"\n{% endif %}\n  - Loops:\n \n {% for remote in [\"192.168.1.1\", \"192.168.1.2\"] %}\necho \"{{ remote }}\"\n{% endfor %}\n Built-in Functions\n\n  - range(n): Generates a sequence → {% for i in range(3) %}{{ i }}{% endfor %}\n - length(list): Gets list length → {{ length(users) }}\n - default(value, fallback): Uses fallback if None → {{ user.name | default(\"Guest\") }}\n \n Custom Filters\n\n  - shellquote: Escapes a string for safe use in shell commands → {{ var.text | shellquote }}\n - Uses POSIX single-quote escaping to handle special characters like quotes, backticks, dollar signs, etc.\n - Example: echo {{ var.message | shellquote }} safely handles any characters in the message variable\n - Particularly useful when passing variables that might contain user input or special characters\n \n Example Usage\n\n Before (verbose manual escaping): \n\necho \"{{ var.test | replace(\"\\\"\", \"\\\\\\\"\") }}\"\n\n After (using shellquote filter): \n\necho {{ var.test | shellquote }}\n\n The shellquote filter handles all special shell characters automatically, including: - Single quotes (') - Double quotes (\") - Backticks (`) - Dollar signs ($) - And other shell metacharacters",
+    "tokenEstimate": 343
+  },
+  {
+    "id": "doc-0027",
+    "title": "Document access",
+    "location": "templating/#document-access",
+    "tags": [
+      "templating",
+      "document-access",
+      "document",
+      "access"
+    ],
+    "content": "The template system has full access to the entire document - blocks, text, etc.\n\n Warning\n\n We are still iterating on this API, and it is likely to change in future releases\n\n First, give a block a name. Click the pencil icon next to the default name in the top left.\n\n Then, it can be referred to via the {{ doc.named }}map, within the template system\n\n An example using an editor block's content from another block, via the template system An example using an editor block's content from another block, via the template system",
+    "tokenEstimate": 111
+  },
+  {
+    "id": "doc-0028",
+    "title": "Workspaces",
+    "location": "workspaces/",
+    "tags": [
+      "workspaces"
+    ],
+    "content": "Workspaces are the highest level container for runbooks. They can be found in the left sidebar in the Desktop app.\n\n Operations, Internal Infra, and Meetings are all workspaces Operations, Internal Infra, and Meetings are all workspaces You can create a new workspace one of three ways:\n\n  - Choose File → Workspaces → New Workspace from the application menu\n - Choose \"New Workspace\" from the \"New Runbook\" dropdown arrow\n - Right-click in an empty area of the sidebar and choose \"New Workspace\"\n \n Each workspace is either online or offline.",
+    "tokenEstimate": 115
+  },
+  {
+    "id": "doc-0029",
+    "title": "Online Workspaces",
+    "location": "workspaces/#online-workspaces",
+    "tags": [
+      "workspaces",
+      "online-workspaces",
+      "online"
+    ],
+    "content": "Online workspaces are synced to Atuin Hub, and all runbooks added to them are automatically saved to the Hub. You must be online and logged in to the Hub to create or edit online workspaces, so check out the getting started guide for more information.\n\n Runbooks in online workspaces can be edited at the same time by multiple collaborators or team members; see the collaborative editing guide for more information.",
+    "tokenEstimate": 82
+  },
+  {
+    "id": "doc-0030",
+    "title": "Offline Workspaces",
+    "location": "workspaces/#offline-workspaces",
+    "tags": [
+      "workspaces",
+      "offline-workspaces",
+      "offline"
+    ],
+    "content": "Offline workspaces are not synced to the Hub, and all runbooks added to them are saved locally on your device. When you create an offline workspace, you will be prompted to choose a folder on your device in which to store the runbooks.\n\n While offline runbooks cannot be edited collaboratively inside the editor like online runbooks can be, the workspace folder can be managed by Git or another VCS for version control, VCS-based collaboration, and backup.",
+    "tokenEstimate": 93
+  },
+  {
+    "id": "doc-0031",
+    "title": "Blocks",
+    "location": "blocks/",
+    "tags": [
+      "blocks"
+    ],
+    "content": "",
+    "tokenEstimate": 0
+  },
+  {
+    "id": "doc-0032",
+    "title": "Blocks",
+    "location": "blocks/#blocks",
+    "tags": [
+      "blocks"
+    ],
+    "content": "Blocks are the interactive building components that make Atuin Desktop runbooks come alive. They're executable elements designed specifically for operations and automation workflows.",
+    "tokenEstimate": 28
+  },
+  {
+    "id": "doc-0033",
+    "title": "What are Blocks?",
+    "location": "blocks/#what-are-blocks",
+    "tags": [
+      "blocks",
+      "what-are-blocks",
+      "what",
+      "are"
+    ],
+    "content": "Just as document editors let you embed interactive elements, Atuin Desktop blocks let you embed executable components into your runbooks. The key difference? Our blocks execute real commands, query live databases, and automate workflows - built specifically for DevOps, SRE, and operations teams.\n\n From Static to Interactive\n\n Traditional documentation:\n\n 1. SSH to the server: ssh user@prod-server\n2. Check disk usage: df -h\n3. Query the database: SELECT COUNT(*) FROM users;\n Atuin Desktop runbook:\n\n  -  SSH Block - Actually connects to your server\n -  Terminal Block - Runs df -h and shows real output  \n -  PostgreSQL Block - Executes the query and displays results in a table",
+    "tokenEstimate": 145
+  },
+  {
+    "id": "doc-0034",
+    "title": "How Blocks Work Together",
+    "location": "blocks/#how-blocks-work-together",
+    "tags": [
+      "blocks",
+      "how-blocks-work-together",
+      "how",
+      "work",
+      "together"
+    ],
+    "content": "Blocks in a runbook share context and can pass data between each other, creating powerful automation workflows.",
+    "tokenEstimate": 20
+  },
+  {
+    "id": "doc-0035",
+    "title": "Contextual Blocks",
+    "location": "blocks/#contextual-blocks",
+    "tags": [
+      "blocks",
+      "contextual-blocks",
+      "contextual"
+    ],
+    "content": "These blocks set the environment and context for subsequent blocks:\n\n  -  Directory Block - Sets the working directory for all following blocks\n -  Environment Block - Defines environment variables\n -  Variable Block - Creates template variables for reuse\n \n Cascading Context\n\n When you set a directory with a Directory block, all subsequent Script, Terminal, and other executable blocks will run in that directory automatically.",
+    "tokenEstimate": 77
+  },
+  {
+    "id": "doc-0036",
+    "title": "Executable Blocks",
+    "location": "blocks/#executable-blocks",
+    "tags": [
+      "blocks",
+      "executable-blocks",
+      "executable"
+    ],
+    "content": "These blocks perform actions, run commands, or retrieve data:\n\n  -  Script Block - Executes code in various languages (bash, python, node)\n -  Terminal Block - Provides interactive terminal sessions\n -  Database Blocks - Query and manipulate databases\n -  HTTP Block - Make API requests and web calls",
+    "tokenEstimate": 61
+  },
+  {
+    "id": "doc-0037",
+    "title": "Template Variables",
+    "location": "blocks/#template-variables",
+    "tags": [
+      "blocks",
+      "template-variables",
+      "template",
+      "variables"
+    ],
+    "content": "Blocks can capture output as variables and share data:\n\n # A Script block captures server info\n{{var.server_status}} \n\n# An HTTP block uses that data  \nPOST /alerts with body: {\"server\": \"{{var.server_status}}\"}",
+    "tokenEstimate": 47
+  },
+  {
+    "id": "doc-0038",
+    "title": "Block Examples",
+    "location": "blocks/#block-examples",
+    "tags": [
+      "blocks",
+      "block-examples",
+      "block",
+      "examples"
+    ],
+    "content": "",
+    "tokenEstimate": 0
+  },
+  {
+    "id": "doc-0039",
+    "title": "Terminal Block",
+    "location": "blocks/#terminal-block",
+    "tags": [
+      "blocks",
+      "terminal-block",
+      "terminal",
+      "block"
+    ],
+    "content": "Perfect for interactive debugging and exploration:\n\n # Check system resources\ntop -n 1\nfree -h\ndf -h",
+    "tokenEstimate": 25
+  },
+  {
+    "id": "doc-0040",
+    "title": "Script Block",
+    "location": "blocks/#script-block",
+    "tags": [
+      "blocks",
+      "script-block",
+      "script",
+      "block"
+    ],
+    "content": "Non-interactive execution with output capture for automation:\n\n # Check system status and capture output as variable\necho \"System: $(uname -s)\"\necho \"Load: $(uptime | awk -F'load average:' '{print $2}')\"\necho \"Memory: $(free -m | awk 'NR==2{printf \"%.1f%%\", $3*100/$2}')\"\necho \"Disk: $(df -h / | awk 'NR==2{print $5}')\"\n Output gets saved to a variable and can be referenced in other blocks as {{var.system_status}}",
+    "tokenEstimate": 118
+  },
+  {
+    "id": "doc-0041",
+    "title": "PostgreSQL Block",
+    "location": "blocks/#postgresql-block",
+    "tags": [
+      "blocks",
+      "postgresql-block",
+      "postgresql",
+      "block"
+    ],
+    "content": "Query your databases directly in your runbooks:\n\n SELECT \n    table_name,\n    pg_size_pretty(pg_total_relation_size(table_name::regclass)) as size\nFROM information_schema.tables \nWHERE table_schema = 'public'\nORDER BY pg_total_relation_size(table_name::regclass) DESC;",
+    "tokenEstimate": 59
+  },
+  {
+    "id": "doc-0042",
+    "title": "Directory Block",
+    "location": "blocks/#directory-block",
+    "tags": [
+      "blocks",
+      "directory-block",
+      "directory",
+      "block"
+    ],
+    "content": "Set context for file operations:\n\n /var/log/myapp\n Then all subsequent blocks run in that directory automatically.",
+    "tokenEstimate": 22
+  },
+  {
+    "id": "doc-0043",
+    "title": "Block Categories",
+    "location": "blocks/#block-categories",
+    "tags": [
+      "blocks",
+      "block-categories",
+      "block",
+      "categories"
+    ],
+    "content": "-   Database Blocks\n\n Connect to and query MySQL, PostgreSQL, ClickHouse, and SQLite databases directly from your runbooks.\n\n  Explore Database Blocks\n\n \n -   Executable Blocks\n\n Run scripts, execute commands, manage environments, and automate workflows with powerful execution blocks.\n\n  Explore Executable Blocks\n\n \n -   Network Blocks\n\n Make HTTP requests, establish SSH connections, and interact with remote systems and APIs.\n\n  Explore Network Blocks\n\n \n -   Monitoring Blocks\n\n Query monitoring systems like Prometheus and integrate real-time metrics into your runbooks.\n\n  Explore Monitoring Blocks",
+    "tokenEstimate": 112
+  },
+  {
+    "id": "doc-0044",
+    "title": "Getting Started with Blocks",
+    "location": "blocks/#getting-started-with-blocks",
+    "tags": [
+      "blocks",
+      "getting-started-with-blocks",
+      "getting",
+      "started",
+      "with"
+    ],
+    "content": "- Create a block - Type / anywhere in your runbook to open the block picker\n - Configure the block - Fill in connection details, queries, or commands  \n - Use template variables - Make blocks dynamic with {{var.name}} syntax\n - Chain blocks together - Use output from one block as input to another\n - Run your workflow - Execute individual blocks or run the entire runbook",
+    "tokenEstimate": 77
+  },
+  {
+    "id": "doc-0045",
+    "title": "Database Blocks",
+    "location": "blocks/databases/",
+    "tags": [
+      "blocks",
+      "databases",
+      "database"
+    ],
+    "content": "",
+    "tokenEstimate": 0
+  },
+  {
+    "id": "doc-0046",
+    "title": "Database Blocks",
+    "location": "blocks/databases/#database-blocks",
+    "tags": [
+      "blocks",
+      "databases",
+      "database-blocks",
+      "database"
+    ],
+    "content": "Database blocks allow you to integrate database querying with your runbook. All input fields are first run through the templating system, making it easy to parameterize your database operations.",
+    "tokenEstimate": 35
+  },
+  {
+    "id": "doc-0047",
+    "title": "Available Database Blocks",
+    "location": "blocks/databases/#available-database-blocks",
+    "tags": [
+      "blocks",
+      "databases",
+      "available-database-blocks",
+      "available",
+      "database"
+    ],
+    "content": "-   ClickHouse\n\n Connect to ClickHouse databases for analytics and OLAP queries.\n\n  Learn more\n\n \n -   MySQL\n\n Connect to MySQL databases with full SQL query support.\n\n  Learn more\n\n \n -   PostgreSQL\n\n Connect to PostgreSQL databases with advanced features.\n\n  Learn more\n\n \n -   SQLite\n\n Work with local SQLite databases for lightweight operations.\n\n  Learn more",
+    "tokenEstimate": 74
+  },
+  {
+    "id": "doc-0048",
+    "title": "ClickHouse",
+    "location": "blocks/databases/clickhouse/",
+    "tags": [
+      "blocks",
+      "databases",
+      "clickhouse"
+    ],
+    "content": "",
+    "tokenEstimate": 0
+  },
+  {
+    "id": "doc-0049",
+    "title": "ClickHouse",
+    "location": "blocks/databases/clickhouse/#clickhouse",
+    "tags": [
+      "blocks",
+      "databases",
+      "clickhouse"
+    ],
+    "content": "The ClickHouse block allows you to connect to ClickHouse databases and execute queries directly within your runbook.",
+    "tokenEstimate": 21
+  },
+  {
+    "id": "doc-0050",
+    "title": "Connection",
+    "location": "blocks/databases/clickhouse/#connection",
+    "tags": [
+      "blocks",
+      "databases",
+      "clickhouse",
+      "connection"
+    ],
+    "content": "Configure your ClickHouse connection using a standard ClickHouse HTTP URL:\n\n http://username:password@host:8123/database\n HTTP Protocol Only\n\n Currently, Atuin Desktop uses the ClickHouse HTTP interface (typically port 8123) and only supports connection via URL format. Individual connection parameters and the native TCP protocol are not supported at this time.",
+    "tokenEstimate": 70
+  },
+  {
+    "id": "doc-0051",
+    "title": "Query Execution",
+    "location": "blocks/databases/clickhouse/#query-execution",
+    "tags": [
+      "blocks",
+      "databases",
+      "clickhouse",
+      "query-execution",
+      "query",
+      "execution"
+    ],
+    "content": "Write and execute SQL queries against your ClickHouse database. Results are displayed in a table format within the runbook. ClickHouse excels at:\n\n  - Real-time analytics queries\n - Time-series data analysis\n - Aggregation over large datasets\n - Column-oriented data processing\n - Complex analytical functions\n \n Performance\n\n ClickHouse is optimized for analytical workloads and can handle queries over billions of rows efficiently.",
+    "tokenEstimate": 80
+  },
+  {
+    "id": "doc-0052",
+    "title": "Template Usage",
+    "location": "blocks/databases/clickhouse/#template-usage",
+    "tags": [
+      "blocks",
+      "databases",
+      "clickhouse",
+      "template-usage",
+      "template",
+      "usage"
+    ],
+    "content": "All input fields are first rendered by the templating system, allowing you to use variables in your queries and connection parameters.\n\n SELECT \n    toStartOfDay(timestamp) as date,\n    count() as events\nFROM events \nWHERE timestamp >= '{{var.start_date}}'\n  AND event_type = '{{var.event_type}}'\nGROUP BY date\nORDER BY date;\n Time-Series Queries\n\n ClickHouse excels at time-series analysis. Use template variables to create flexible date ranges and filtering conditions.",
+    "tokenEstimate": 97
+  },
+  {
+    "id": "doc-0053",
+    "title": "Security",
+    "location": "blocks/databases/clickhouse/#security",
+    "tags": [
+      "blocks",
+      "databases",
+      "clickhouse",
+      "security"
+    ],
+    "content": "Consider using secrets for sensitive connection parameters like passwords to avoid storing credentials in plain text.\n\n Security Best Practices\n\n  - Never hardcode database passwords in runbooks\n - Use read-only users for analytics queries\n - Consider IP whitelisting for production ClickHouse instances\n - Be mindful of query resource usage on shared clusters",
+    "tokenEstimate": 63
+  },
+  {
+    "id": "doc-0054",
+    "title": "MySQL",
+    "location": "blocks/databases/mysql/",
+    "tags": [
+      "blocks",
+      "databases",
+      "mysql"
+    ],
+    "content": "",
+    "tokenEstimate": 0
+  },
+  {
+    "id": "doc-0055",
+    "title": "MySQL",
+    "location": "blocks/databases/mysql/#mysql",
+    "tags": [
+      "blocks",
+      "databases",
+      "mysql"
+    ],
+    "content": "The MySQL block allows you to connect to MySQL databases and execute queries directly within your runbook.",
+    "tokenEstimate": 19
+  },
+  {
+    "id": "doc-0056",
+    "title": "Connection",
+    "location": "blocks/databases/mysql/#connection",
+    "tags": [
+      "blocks",
+      "databases",
+      "mysql",
+      "connection"
+    ],
+    "content": "Configure your MySQL connection using a standard MySQL connection URI:\n\n mysql://username:password@host:port/database\n URI Only\n\n Currently, MySQL blocks only support connection URI format. Individual connection parameters (host, port, etc.) are not supported at this time.\n\n MySQL blocks support SSL connections for secure database communication. Use SSL parameters in your connection URI (e.g., ?ssl-mode=required).",
+    "tokenEstimate": 79
+  },
+  {
+    "id": "doc-0057",
+    "title": "Query Execution",
+    "location": "blocks/databases/mysql/#query-execution",
+    "tags": [
+      "blocks",
+      "databases",
+      "mysql",
+      "query-execution",
+      "query",
+      "execution"
+    ],
+    "content": "Write and execute SQL queries against your MySQL database. Results are displayed in a table format within the runbook. MySQL supports various SQL features including:\n\n  - Stored procedures and functions\n - Views and temporary tables\n - Joins and subqueries\n - Aggregate functions and GROUP BY\n - Full-text search with MATCH/AGAINST",
+    "tokenEstimate": 65
+  },
+  {
+    "id": "doc-0058",
+    "title": "Template Usage",
+    "location": "blocks/databases/mysql/#template-usage",
+    "tags": [
+      "blocks",
+      "databases",
+      "mysql",
+      "template-usage",
+      "template",
+      "usage"
+    ],
+    "content": "All input fields are first rendered by the templating system, allowing you to use variables in your queries and connection parameters.\n\n SELECT * FROM users WHERE status = '{{var.user_status}}' \nAND created_date > '{{var.start_date}}';\n Use template variables to make your queries flexible and reusable across different environments or conditions.",
+    "tokenEstimate": 64
+  },
+  {
+    "id": "doc-0059",
+    "title": "Security",
+    "location": "blocks/databases/mysql/#security",
+    "tags": [
+      "blocks",
+      "databases",
+      "mysql",
+      "security"
+    ],
+    "content": "Consider using secrets for sensitive connection parameters like passwords to avoid storing credentials in plain text.\n\n Security Best Practices\n\n  - Never hardcode database passwords in runbooks\n - Use read-only database users when possible\n - Enable SSL/TLS encryption for production connections\n - Be careful with data modification queries (UPDATE, DELETE, DROP)",
+    "tokenEstimate": 65
+  },
+  {
+    "id": "doc-0060",
+    "title": "PostgreSQL",
+    "location": "blocks/databases/postgresql/",
+    "tags": [
+      "blocks",
+      "databases",
+      "postgresql"
+    ],
+    "content": "",
+    "tokenEstimate": 0
+  },
+  {
+    "id": "doc-0061",
+    "title": "PostgreSQL",
+    "location": "blocks/databases/postgresql/#postgresql",
+    "tags": [
+      "blocks",
+      "databases",
+      "postgresql"
+    ],
+    "content": "The PostgreSQL block allows you to connect to PostgreSQL databases and execute queries directly within your runbook.",
+    "tokenEstimate": 19
+  },
+  {
+    "id": "doc-0062",
+    "title": "Connection",
+    "location": "blocks/databases/postgresql/#connection",
+    "tags": [
+      "blocks",
+      "databases",
+      "postgresql",
+      "connection"
+    ],
+    "content": "Configure your PostgreSQL connection using a standard PostgreSQL connection URI:\n\n postgresql://username:password@host:port/database\n URI Only\n\n Currently, PostgreSQL blocks only support connection URI format. Individual connection parameters (host, port, etc.) are not supported at this time.",
+    "tokenEstimate": 53
+  },
+  {
+    "id": "doc-0063",
+    "title": "Query Execution",
+    "location": "blocks/databases/postgresql/#query-execution",
+    "tags": [
+      "blocks",
+      "databases",
+      "postgresql",
+      "query-execution",
+      "query",
+      "execution"
+    ],
+    "content": "Write and execute SQL queries against your PostgreSQL database. Results are displayed in a table format within the runbook. PostgreSQL supports advanced SQL features like:\n\n  - Common Table Expressions (CTEs)\n - Window functions\n - JSON/JSONB operations\n - Array operations\n - Full-text search",
+    "tokenEstimate": 58
+  },
+  {
+    "id": "doc-0064",
+    "title": "Template Usage",
+    "location": "blocks/databases/postgresql/#template-usage",
+    "tags": [
+      "blocks",
+      "databases",
+      "postgresql",
+      "template-usage",
+      "template",
+      "usage"
+    ],
+    "content": "All input fields are first rendered by the templating system, allowing you to use variables in your queries and connection parameters.\n\n SELECT * FROM users WHERE created_at > '{{var.start_date}}' \nAND department = '{{var.department}}';\n Use template variables to create flexible queries that adapt based on runbook inputs or previous block outputs.",
+    "tokenEstimate": 66
+  },
+  {
+    "id": "doc-0065",
+    "title": "Security",
+    "location": "blocks/databases/postgresql/#security",
+    "tags": [
+      "blocks",
+      "databases",
+      "postgresql",
+      "security"
+    ],
+    "content": "Consider using secrets for sensitive connection parameters like passwords to avoid storing credentials in plain text.\n\n Security Best Practices\n\n  - Never hardcode credentials in your runbooks\n - Use environment variables or the secrets system\n - Consider using read-only database users for monitoring queries\n - Be cautious with queries that modify data (INSERT, UPDATE, DELETE)",
+    "tokenEstimate": 67
+  },
+  {
+    "id": "doc-0066",
+    "title": "SQLite",
+    "location": "blocks/databases/sqlite/",
+    "tags": [
+      "blocks",
+      "databases",
+      "sqlite"
+    ],
+    "content": "",
+    "tokenEstimate": 0
+  },
+  {
+    "id": "doc-0067",
+    "title": "SQLite",
+    "location": "blocks/databases/sqlite/#sqlite",
+    "tags": [
+      "blocks",
+      "databases",
+      "sqlite"
+    ],
+    "content": "The SQLite block allows you to connect to SQLite databases and execute queries directly within your runbook.",
+    "tokenEstimate": 19
+  },
+  {
+    "id": "doc-0068",
+    "title": "Connection",
+    "location": "blocks/databases/sqlite/#connection",
+    "tags": [
+      "blocks",
+      "databases",
+      "sqlite",
+      "connection"
+    ],
+    "content": "Configure your SQLite connection using the database file path:\n\n  - Database Path - Full path to your SQLite database file (e.g., /path/to/database.db)\n \n SQLite is perfect for local development, testing, and lightweight applications that don't require a separate database server. SQLite databases are stored as single files on your filesystem, making them easy to backup, share, and version control.",
+    "tokenEstimate": 77
+  },
+  {
+    "id": "doc-0069",
+    "title": "Query Execution",
+    "location": "blocks/databases/sqlite/#query-execution",
+    "tags": [
+      "blocks",
+      "databases",
+      "sqlite",
+      "query-execution",
+      "query",
+      "execution"
+    ],
+    "content": "Write and execute SQL queries against your SQLite database. Results are displayed in a table format within the runbook. SQLite supports most standard SQL features including:\n\n  - Transactions and ACID compliance\n - Indexes and views\n - Triggers and foreign keys\n - Common table expressions (CTEs)\n - JSON functions (in newer versions)\n - Full-text search with FTS extensions",
+    "tokenEstimate": 75
+  },
+  {
+    "id": "doc-0070",
+    "title": "Template Usage",
+    "location": "blocks/databases/sqlite/#template-usage",
+    "tags": [
+      "blocks",
+      "databases",
+      "sqlite",
+      "template-usage",
+      "template",
+      "usage"
+    ],
+    "content": "All input fields are first rendered by the templating system, allowing you to use variables in your queries and connection parameters.\n\n SELECT * FROM logs \nWHERE level = '{{var.log_level}}' \nAND timestamp > datetime('{{var.start_time}}');\n You can also use template variables for database paths to switch between different database files:\n\n Database Path: {{var.db_path}}/{{var.environment}}.db",
+    "tokenEstimate": 79
+  },
+  {
+    "id": "doc-0071",
+    "title": "Security",
+    "location": "blocks/databases/sqlite/#security",
+    "tags": [
+      "blocks",
+      "databases",
+      "sqlite",
+      "security"
+    ],
+    "content": "Consider using secrets for sensitive database file paths or if your SQLite database uses encryption.\n\n File Permissions\n\n  - Ensure proper file system permissions on your SQLite database files\n - Be careful with database files in version control (consider using .gitignore)\n - Use encrypted SQLite databases for sensitive data\n - Regular backups are important since SQLite databases are single files",
+    "tokenEstimate": 68
+  },
+  {
+    "id": "doc-0072",
+    "title": "Executable Blocks",
+    "location": "blocks/executable/",
+    "tags": [
+      "blocks",
+      "executable"
+    ],
+    "content": "",
+    "tokenEstimate": 0
+  },
+  {
+    "id": "doc-0073",
+    "title": "Executable Blocks",
+    "location": "blocks/executable/#executable-blocks",
+    "tags": [
+      "blocks",
+      "executable",
+      "executable-blocks"
+    ],
+    "content": "Runbooks support a number of executable blocks. These blocks allow you to run scripts on your local machine, and are the building blocks of most workflows.\n\n While the execution context + state of a script or terminal block is isolated and independent, state is pushed down from the runbook. For instance, using a directory block, you can set the directory that all subsequent blocks should execute within.",
+    "tokenEstimate": 77
+  },
+  {
+    "id": "doc-0074",
+    "title": "Serial Execution",
+    "location": "blocks/executable/#serial-execution",
+    "tags": [
+      "blocks",
+      "executable",
+      "serial-execution",
+      "serial",
+      "execution"
+    ],
+    "content": "Runbooks also support \"serial execution\". Click the play button in the top right, and runbooks will execute each block in sequence automatically.\n\n Terminal Block Completion\n\n There is one small caveat for terminal blocks - they must exit. We cannot automatically determine if a terminal block has completed. You must either click the stop button yourself, or include \"exit\" somewhere in your input.",
+    "tokenEstimate": 75
+  },
+  {
+    "id": "doc-0075",
+    "title": "Available Executable Blocks",
+    "location": "blocks/executable/#available-executable-blocks",
+    "tags": [
+      "blocks",
+      "executable",
+      "available-executable-blocks",
+      "available"
+    ],
+    "content": "-   Directory\n\n Set the working directory for subsequent blocks in your runbook.\n\n  Learn more\n\n \n -   Dropdown\n\n Create interactive dropdown selections for dynamic runbook execution.\n\n  Learn more\n\n \n -   Environment\n\n Set environment variables for use in other blocks.\n\n  Learn more\n\n \n -   Kubernetes\n\n Execute kubectl commands and manage Kubernetes resources.\n\n  Learn more\n\n \n -   Script\n\n Run custom scripts in various languages (bash, python, etc.).\n\n  Learn more\n\n \n -   Terminal\n\n Interactive terminal sessions for complex command sequences.\n\n  Learn more\n\n \n -   Variable\n\n Define and manage template variables throughout your runbook.\n\n  Learn more",
+    "tokenEstimate": 132
+  },
+  {
+    "id": "doc-0076",
+    "title": "Directory",
+    "location": "blocks/executable/directory/",
+    "tags": [
+      "blocks",
+      "executable",
+      "directory"
+    ],
+    "content": "",
+    "tokenEstimate": 0
+  },
+  {
+    "id": "doc-0077",
+    "title": "Directory",
+    "location": "blocks/executable/directory/#directory",
+    "tags": [
+      "blocks",
+      "executable",
+      "directory"
+    ],
+    "content": "This contextual block allows you to set the directory that all subsequent blocks should execute within.",
+    "tokenEstimate": 17
+  },
+  {
+    "id": "doc-0078",
+    "title": "Path Types",
+    "location": "blocks/executable/directory/#path-types",
+    "tags": [
+      "blocks",
+      "executable",
+      "directory",
+      "path-types",
+      "path",
+      "types"
+    ],
+    "content": "The directory block supports three types of paths:\n\n  - Absolute paths: Start with / (e.g., /Users/username/project)\n - Home-relative paths: Start with ~ (e.g., ~/Documents)\n - Relative paths: Any other path (e.g., ../sibling, subfolder)\n \n Relative paths are resolved relative to: - The previous directory block, if one exists - The home directory (~) if no previous directory block exists",
+    "tokenEstimate": 89
+  },
+  {
+    "id": "doc-0079",
+    "title": "Template Variables",
+    "location": "blocks/executable/directory/#template-variables",
+    "tags": [
+      "blocks",
+      "executable",
+      "directory",
+      "template-variables",
+      "template",
+      "variables"
+    ],
+    "content": "You can use template variables in directory paths:\n\n  - {{ workspace.root }}: The absolute path to the workspace root (where atuin.toml is located). This is automatically looked up from the runbook's workspace and resolves to an empty string in online workspaces.\n - Any custom variables defined in var blocks",
+    "tokenEstimate": 62
+  },
+  {
+    "id": "doc-0080",
+    "title": "Examples",
+    "location": "blocks/executable/directory/#examples",
+    "tags": [
+      "blocks",
+      "executable",
+      "directory",
+      "examples"
+    ],
+    "content": "# Absolute path\n/Users/username/my-project\n\n# Home-relative path\n~/projects/my-app\n\n# Relative to workspace root\n{{ workspace.root }}/src\n\n# Relative to previous directory\n../sibling-directory",
+    "tokenEstimate": 42
+  },
+  {
+    "id": "doc-0081",
+    "title": "Dropdown",
+    "location": "blocks/executable/dropdown/",
+    "tags": [
+      "blocks",
+      "executable",
+      "dropdown"
+    ],
+    "content": "",
+    "tokenEstimate": 0
+  },
+  {
+    "id": "doc-0082",
+    "title": "Dropdown",
+    "location": "blocks/executable/dropdown/#dropdown",
+    "tags": [
+      "blocks",
+      "executable",
+      "dropdown"
+    ],
+    "content": "The dropdown block allows you to select from a list of options, with three different ways to source the options: fixed values, variables, or command output.",
+    "tokenEstimate": 31
+  },
+  {
+    "id": "doc-0083",
+    "title": "Option Sources",
+    "location": "blocks/executable/dropdown/#option-sources",
+    "tags": [
+      "blocks",
+      "executable",
+      "dropdown",
+      "option-sources",
+      "option",
+      "sources"
+    ],
+    "content": "The dropdown supports three different option sources:\n\n  - Fixed Options - Manually defined static options\n - Variable Options - Options sourced from a template variable\n - Command Output - Options dynamically generated from shell command output",
+    "tokenEstimate": 41
+  },
+  {
+    "id": "doc-0084",
+    "title": "Fixed Options",
+    "location": "blocks/executable/dropdown/#fixed-options",
+    "tags": [
+      "blocks",
+      "executable",
+      "dropdown",
+      "fixed-options",
+      "fixed",
+      "options"
+    ],
+    "content": "Add options manually as simple values or label:value pairs for more user-friendly displays.\n\n Simple Option\nUser Friendly Name:horrible-uuid-value\n When using label:value pairs, users see the friendly label but the underlying value is stored and used in templates.",
+    "tokenEstimate": 51
+  },
+  {
+    "id": "doc-0085",
+    "title": "Variable Options",
+    "location": "blocks/executable/dropdown/#variable-options",
+    "tags": [
+      "blocks",
+      "executable",
+      "dropdown",
+      "variable-options",
+      "variable",
+      "options"
+    ],
+    "content": "Reference a template variable containing newline or comma-separated values. The variable should contain the options list.\n\n {{var.environment_list}}",
+    "tokenEstimate": 24
+  },
+  {
+    "id": "doc-0086",
+    "title": "Command Output",
+    "location": "blocks/executable/dropdown/#command-output",
+    "tags": [
+      "blocks",
+      "executable",
+      "dropdown",
+      "command-output",
+      "command",
+      "output"
+    ],
+    "content": "Execute a shell command that returns a list of options. Supports multiple interpreters (bash, python3, node) and can return label:value pairs.\n\n kubectl get pods --no-headers | awk '{print $1}'",
+    "tokenEstimate": 45
+  },
+  {
+    "id": "doc-0087",
+    "title": "Template Usage",
+    "location": "blocks/executable/dropdown/#template-usage",
+    "tags": [
+      "blocks",
+      "executable",
+      "dropdown",
+      "template-usage",
+      "template",
+      "usage"
+    ],
+    "content": "The selected value can be accessed in other blocks using the variable name:\n\n {{var.dropdown_name}}\n All input fields are first rendered by the templating system, allowing for flexible configuration.",
+    "tokenEstimate": 36
+  },
+  {
+    "id": "doc-0088",
+    "title": "Environment",
+    "location": "blocks/executable/env/",
+    "tags": [
+      "blocks",
+      "executable",
+      "env",
+      "environment"
+    ],
+    "content": "",
+    "tokenEstimate": 0
+  },
+  {
+    "id": "doc-0089",
+    "title": "Env",
+    "location": "blocks/executable/env/#env",
+    "tags": [
+      "blocks",
+      "executable",
+      "env"
+    ],
+    "content": "This contextual block allows you to set environment variables for all subsequent blocks",
+    "tokenEstimate": 13
+  },
+  {
+    "id": "doc-0090",
+    "title": "Kubernetes",
+    "location": "blocks/executable/kubernetes/",
+    "tags": [
+      "blocks",
+      "executable",
+      "kubernetes"
+    ],
+    "content": "",
+    "tokenEstimate": 0
+  },
+  {
+    "id": "doc-0091",
+    "title": "Kubernetes",
+    "location": "blocks/executable/kubernetes/#kubernetes",
+    "tags": [
+      "blocks",
+      "executable",
+      "kubernetes"
+    ],
+    "content": "The Kubernetes block allows you to execute kubectl get commands and display the results in a formatted table directly within your runbook.",
+    "tokenEstimate": 25
+  },
+  {
+    "id": "doc-0092",
+    "title": "Operating Modes",
+    "location": "blocks/executable/kubernetes/#operating-modes",
+    "tags": [
+      "blocks",
+      "executable",
+      "kubernetes",
+      "operating-modes",
+      "operating",
+      "modes"
+    ],
+    "content": "The Kubernetes block supports two different modes:\n\n  - Preset Mode - Select from common kubectl get commands\n - Custom Mode - Execute custom kubectl get commands",
+    "tokenEstimate": 32
+  },
+  {
+    "id": "doc-0093",
+    "title": "Preset Commands",
+    "location": "blocks/executable/kubernetes/#preset-commands",
+    "tags": [
+      "blocks",
+      "executable",
+      "kubernetes",
+      "preset-commands",
+      "preset",
+      "commands"
+    ],
+    "content": "Preset mode provides quick access to common kubectl get operations:\n\n  - Pods - List all pods in the namespace\n - Services - List all services\n - Deployments - List all deployments\n - ConfigMaps - List all config maps\n - Secrets - List all secrets\n - Nodes - List all cluster nodes\n - Namespaces - List all namespaces",
+    "tokenEstimate": 70
+  },
+  {
+    "id": "doc-0094",
+    "title": "Custom Commands",
+    "location": "blocks/executable/kubernetes/#custom-commands",
+    "tags": [
+      "blocks",
+      "executable",
+      "kubernetes",
+      "custom-commands",
+      "custom",
+      "commands"
+    ],
+    "content": "Custom mode allows you to execute kubectl get commands with custom parameters. Commands must return JSON output for proper parsing and table display.\n\n kubectl get pods -l app=nginx -o json",
+    "tokenEstimate": 38
+  },
+  {
+    "id": "doc-0095",
+    "title": "Context and Namespace",
+    "location": "blocks/executable/kubernetes/#context-and-namespace",
+    "tags": [
+      "blocks",
+      "executable",
+      "kubernetes",
+      "context-and-namespace",
+      "context",
+      "and",
+      "namespace"
+    ],
+    "content": "Configure the Kubernetes context and namespace for your commands:\n\n  - Context - Target Kubernetes cluster context\n - Namespace - Target namespace (if applicable)",
+    "tokenEstimate": 28
+  },
+  {
+    "id": "doc-0096",
+    "title": "Auto-refresh",
+    "location": "blocks/executable/kubernetes/#auto-refresh",
+    "tags": [
+      "blocks",
+      "executable",
+      "kubernetes",
+      "auto-refresh"
+    ],
+    "content": "Enable automatic command execution at configurable intervals to keep data current. Useful for monitoring resources that change frequently.",
+    "tokenEstimate": 20
+  },
+  {
+    "id": "doc-0097",
+    "title": "Template Usage",
+    "location": "blocks/executable/kubernetes/#template-usage",
+    "tags": [
+      "blocks",
+      "executable",
+      "kubernetes",
+      "template-usage",
+      "template",
+      "usage"
+    ],
+    "content": "All input fields support templating, allowing you to use variables in your commands:\n\n kubectl get pods -n {{var.target_namespace}}",
+    "tokenEstimate": 27
+  },
+  {
+    "id": "doc-0098",
+    "title": "Future Enhancements",
+    "location": "blocks/executable/kubernetes/#future-enhancements",
+    "tags": [
+      "blocks",
+      "executable",
+      "kubernetes",
+      "future-enhancements",
+      "future",
+      "enhancements"
+    ],
+    "content": "Currently, the Kubernetes block focuses on kubectl get operations for resource inspection and monitoring. We plan to expand Kubernetes functionality in future releases to include:\n\n  - Resource creation and modification operations\n - Advanced kubectl commands (apply, delete, patch, etc.)\n - Helm chart management\n - Additional output formats beyond JSON",
+    "tokenEstimate": 62
+  },
+  {
+    "id": "doc-0099",
+    "title": "Script",
+    "location": "blocks/executable/script/",
+    "tags": [
+      "blocks",
+      "executable",
+      "script"
+    ],
+    "content": "",
+    "tokenEstimate": 0
+  },
+  {
+    "id": "doc-0100",
+    "title": "Script",
+    "location": "blocks/executable/script/#script",
+    "tags": [
+      "blocks",
+      "executable",
+      "script"
+    ],
+    "content": "The script block is a lot like a terminal block, except non-interactive. This is essentially your normal bash script, with some superpowers. Script blocks run without user interaction, making them perfect for automation and batch processing.",
+    "tokenEstimate": 45
+  },
+  {
+    "id": "doc-0101",
+    "title": "Supported Interpreters",
+    "location": "blocks/executable/script/#supported-interpreters",
+    "tags": [
+      "blocks",
+      "executable",
+      "script",
+      "supported-interpreters",
+      "supported",
+      "interpreters"
+    ],
+    "content": "We support several different interpreters with the script block. While we default to zsh, we also support running code with the following:\n\n  - bash - Standard Unix shell scripting\n - python3 - Python scripts for data processing and automation  \n - node - JavaScript/Node.js for web API interactions\n \n The current in-use interpreter can be changed via the dropdown in the top right of the block.",
+    "tokenEstimate": 79
+  },
+  {
+    "id": "doc-0102",
+    "title": "Variables",
+    "location": "blocks/executable/script/#variables",
+    "tags": [
+      "blocks",
+      "executable",
+      "script",
+      "variables"
+    ],
+    "content": "The output of a script block can be captured as a variable, and reused as input for other blocks. All input fields in all blocks are templated.\n\n Set the \"output variable\" name in the header of the block. You can refer to the variable with the following syntax:\n\n {{var.variable_name}}\n See the templating section for full information on template variables.",
+    "tokenEstimate": 73
+  },
+  {
+    "id": "doc-0103",
+    "title": "Terminal",
+    "location": "blocks/executable/terminal/",
+    "tags": [
+      "blocks",
+      "executable",
+      "terminal"
+    ],
+    "content": "",
+    "tokenEstimate": 0
+  },
+  {
+    "id": "doc-0104",
+    "title": "Terminal",
+    "location": "blocks/executable/terminal/#terminal",
+    "tags": [
+      "blocks",
+      "executable",
+      "terminal"
+    ],
+    "content": "The Terminal block provides a fully functional, interactive shell directly within your Runbook. It behaves just like your local terminal, respecting your system configuration, environment variables, and shell preferences.\n\n To execute a command, simply type it into the code input field and hit the play button. \n\n The terminal processes your input just as if you had typed it directly into your shell. Everything runs in the background, so you can navigate away, continue editing your Runbook, or collaborate with others while your command executes.\n\n Everything within the input box is fed as input for the terminal, so interactive sessions can be nested as deep as you'd like. There is much more flexibility here than a normal bash script, with the following caveats\n\n  - We cannot detect when a command within a terminal ends - we hope to have this resolved soon, but there's an additional layer of complexity here\n - Output cannot be captured. As we are emulating a terminal, the output contains a multitude of control codes, prompt output, etc. If you'd like to work with the output of a shell command, we recommend using a script block.\n - Terminals are slower than scripts. Because we're spinning up a new pseudo-terminal in the background, startup time and resource usage will be a bit higher than a script\n - Interactive input can sometimes feel unnatural, and the scripting process is different than writing a bash script",
+    "tokenEstimate": 278
+  },
+  {
+    "id": "doc-0105",
+    "title": "Variable",
+    "location": "blocks/executable/variable/",
+    "tags": [
+      "blocks",
+      "executable",
+      "variable"
+    ],
+    "content": "",
+    "tokenEstimate": 0
+  },
+  {
+    "id": "doc-0106",
+    "title": "Variable",
+    "location": "blocks/executable/variable/#variable",
+    "tags": [
+      "blocks",
+      "executable",
+      "variable"
+    ],
+    "content": "The variable system supports three different types of variables, each with different scoping and synchronization behavior.",
+    "tokenEstimate": 19
+  },
+  {
+    "id": "doc-0107",
+    "title": "Template Variables (Var Block)",
+    "location": "blocks/executable/variable/#template-variables-var-block",
+    "tags": [
+      "blocks",
+      "executable",
+      "variable",
+      "template-variables-var-block",
+      "template",
+      "variables",
+      "var",
+      "block"
+    ],
+    "content": "Template variables are synced across all collaborators in real-time. These are the primary variable type for shared runbook state.\n\n  - Synchronization: Changes are immediately visible to all collaborators\n - Persistence: Stored with the runbook document  \n - Scope: Available throughout the entire runbook\n - Use case: Shared configuration, user inputs, persistent state\n \n Variables can be set with a name and value. The value field supports full templating syntax, allowing you to build variables from other variables or block outputs.",
+    "tokenEstimate": 100
+  },
+  {
+    "id": "doc-0108",
+    "title": "Local Variables (Local Var Block)",
+    "location": "blocks/executable/variable/#local-variables-local-var-block",
+    "tags": [
+      "blocks",
+      "executable",
+      "variable",
+      "local-variables-local-var-block",
+      "local",
+      "variables",
+      "var",
+      "block"
+    ],
+    "content": "Local variables are not synced and remain private to each user's session.\n\n  - Synchronization: Private to individual users, not shared\n - Persistence: Lost when the session ends\n - Scope: Available throughout the runbook for that user only\n - Use case: User-specific settings, temporary calculations, private credentials",
+    "tokenEstimate": 62
+  },
+  {
+    "id": "doc-0109",
+    "title": "Variable Display",
+    "location": "blocks/executable/variable/#variable-display",
+    "tags": [
+      "blocks",
+      "executable",
+      "variable",
+      "variable-display",
+      "display"
+    ],
+    "content": "Use the Variable Display block to view all currently set variables and their values. This shows both template (synced) and local (not synced) variables for debugging and state inspection.",
+    "tokenEstimate": 36
+  },
+  {
+    "id": "doc-0110",
+    "title": "Usage",
+    "location": "blocks/executable/variable/#usage",
+    "tags": [
+      "blocks",
+      "executable",
+      "variable",
+      "usage"
+    ],
+    "content": "Both variable types can be referenced using the same template syntax:\n\n {{var.variable_name}}",
+    "tokenEstimate": 17
+  },
+  {
+    "id": "doc-0111",
+    "title": "Template Integration",
+    "location": "blocks/executable/variable/#template-integration",
+    "tags": [
+      "blocks",
+      "executable",
+      "variable",
+      "template-integration",
+      "template",
+      "integration"
+    ],
+    "content": "All variable blocks integrate with the templating system, enabling complex variable manipulation and conditional logic.",
+    "tokenEstimate": 18
+  },
+  {
+    "id": "doc-0112",
+    "title": "Monitoring Blocks",
+    "location": "blocks/monitoring/",
+    "tags": [
+      "blocks",
+      "monitoring"
+    ],
+    "content": "",
+    "tokenEstimate": 0
+  },
+  {
+    "id": "doc-0113",
+    "title": "Monitoring Blocks",
+    "location": "blocks/monitoring/#monitoring-blocks",
+    "tags": [
+      "blocks",
+      "monitoring",
+      "monitoring-blocks"
+    ],
+    "content": "We're building out a catalogue of monitoring blocks. These enable you to keep an eye on what is happening with your systems, while you run queries and commands against them.\n\n Real-time Monitoring\n\n These blocks provide real-time insights into your systems' health and performance metrics.",
+    "tokenEstimate": 53
+  },
+  {
+    "id": "doc-0114",
+    "title": "Available Monitoring Blocks",
+    "location": "blocks/monitoring/#available-monitoring-blocks",
+    "tags": [
+      "blocks",
+      "monitoring",
+      "available-monitoring-blocks",
+      "available"
+    ],
+    "content": "-   Prometheus\n\n Query Prometheus metrics and create custom monitoring dashboards.\n\n  Learn more",
+    "tokenEstimate": 17
+  },
+  {
+    "id": "doc-0115",
+    "title": "Prometheus",
+    "location": "blocks/monitoring/prometheus/",
+    "tags": [
+      "blocks",
+      "monitoring",
+      "prometheus"
+    ],
+    "content": "",
+    "tokenEstimate": 0
+  },
+  {
+    "id": "doc-0116",
+    "title": "Prometheus",
+    "location": "blocks/monitoring/prometheus/#prometheus",
+    "tags": [
+      "blocks",
+      "monitoring",
+      "prometheus"
+    ],
+    "content": "Use the Prometheus block to display a time series from a remote Prometheus server.\n\n The server address can be configured in two ways\n\n  - From the block settings\n - From the Atuin Desktop settings\n \n This allows you to set a default endpoint, and then override it per-chart.",
+    "tokenEstimate": 56
+  },
+  {
+    "id": "doc-0117",
+    "title": "Network Blocks",
+    "location": "blocks/network/",
+    "tags": [
+      "blocks",
+      "network"
+    ],
+    "content": "",
+    "tokenEstimate": 0
+  },
+  {
+    "id": "doc-0118",
+    "title": "Network Blocks",
+    "location": "blocks/network/#network-blocks",
+    "tags": [
+      "blocks",
+      "network",
+      "network-blocks"
+    ],
+    "content": "Network blocks make exploring external systems and services easy. These blocks help you interact with remote services, APIs, and systems over the network.\n\n External Integrations\n\n Network blocks are perfect for API testing, system monitoring, and remote operations.",
+    "tokenEstimate": 46
+  },
+  {
+    "id": "doc-0119",
+    "title": "Available Network Blocks",
+    "location": "blocks/network/#available-network-blocks",
+    "tags": [
+      "blocks",
+      "network",
+      "available-network-blocks",
+      "available"
+    ],
+    "content": "-   HTTP\n\n Make HTTP requests to APIs and web services with full control over headers and methods.\n\n  Learn more\n\n \n -   SSH\n\n Execute commands on remote systems securely via SSH connections.\n\n  Learn more",
+    "tokenEstimate": 42
+  },
+  {
+    "id": "doc-0120",
+    "title": "HTTP",
+    "location": "blocks/network/http/",
+    "tags": [
+      "blocks",
+      "network",
+      "http"
+    ],
+    "content": "",
+    "tokenEstimate": 0
+  },
+  {
+    "id": "doc-0121",
+    "title": "HTTP",
+    "location": "blocks/network/http/#http",
+    "tags": [
+      "blocks",
+      "network",
+      "http"
+    ],
+    "content": "The HTTP block allows you to make HTTP requests to APIs, web services, and external systems. The HTTP block supports all standard HTTP methods: GET, POST, PUT, DELETE, PATCH, HEAD, and OPTIONS.",
+    "tokenEstimate": 43
+  },
+  {
+    "id": "doc-0122",
+    "title": "Template Usage",
+    "location": "blocks/network/http/#template-usage",
+    "tags": [
+      "blocks",
+      "network",
+      "http",
+      "template-usage",
+      "template",
+      "usage"
+    ],
+    "content": "All input fields are first rendered by the templating system, allowing for flexible configuration. When combined with the script block, we can access local credentials to interact with APIs securely.\n\n HTTP responses can be captured as variables and used in subsequent blocks for processing or display.\n\n Authentication\n\n For APIs requiring authentication, consider using environment variables or the secrets system to manage API keys and tokens securely.",
+    "tokenEstimate": 75
+  },
+  {
+    "id": "doc-0123",
+    "title": "SSH",
+    "location": "blocks/network/ssh/",
+    "tags": [
+      "blocks",
+      "network",
+      "ssh"
+    ],
+    "content": "",
+    "tokenEstimate": 0
+  },
+  {
+    "id": "doc-0124",
+    "title": "SSH",
+    "location": "blocks/network/ssh/#ssh",
+    "tags": [
+      "blocks",
+      "network",
+      "ssh"
+    ],
+    "content": "SSH is another \"contextual\" block - just like setting a directory or environment variable.\n\n Example SSH usage Example SSH usage Insert an SSH block, and fill in the host. All following terminal or script blocks will now execute on the remote machine. If the block is going to execute on a remote machine, it will be outlined in blue.",
+    "tokenEstimate": 68
+  },
+  {
+    "id": "doc-0125",
+    "title": "Authentication",
+    "location": "blocks/network/ssh/#authentication",
+    "tags": [
+      "blocks",
+      "network",
+      "ssh",
+      "authentication"
+    ],
+    "content": "SSH authentication works like the standard ssh command, trying methods in this order:\n\n  - SSH Agent - All keys loaded in your SSH agent\n - SSH Config - Identity files specified in ~/.ssh/config\n - Default Keys - Standard SSH keys in ~/.ssh/:\n - id_rsa\n - id_ecdsa\n - id_ecdsa_sk (FIDO/U2F security key)\n - id_ed25519\n - id_ed25519_sk (FIDO/U2F security key)\n - id_xmss\n - id_dsa\n \n Tailscale SSH works as expected. Password-protected keys must be added to your SSH agent with ssh-add, though soon we will support full config in the UI.\n\n Your SSH config is fully respected, including ProxyJump, ProxyCommand, IdentityAgent, and other options.",
+    "tokenEstimate": 162
+  },
+  {
+    "id": "doc-0126",
+    "title": "Running locally",
+    "location": "blocks/network/ssh/#running-locally",
+    "tags": [
+      "blocks",
+      "network",
+      "ssh",
+      "running-locally",
+      "running",
+      "locally"
+    ],
+    "content": "If you wish to revert back to local execution, insert a \"host\" block.\n\n Example SSH usage Example SSH usage In the future, the host block will support toggling between different connected machines. Right now, it only supports localhost",
+    "tokenEstimate": 46
+  },
+  {
+    "id": "doc-0127",
+    "title": "Connection pooling",
+    "location": "blocks/network/ssh/#connection-pooling",
+    "tags": [
+      "blocks",
+      "network",
+      "ssh",
+      "connection-pooling",
+      "connection",
+      "pooling"
+    ],
+    "content": "Our SSH integration will only open a single SSH connection, and multiplex multiple sessions through it. This means that once connected, block execution will feel fast + low latency",
+    "tokenEstimate": 33
+  },
+  {
+    "id": "doc-0128",
+    "title": "Collaborative Editing",
+    "location": "hub/collaborative-editing/",
+    "tags": [
+      "hub",
+      "collaborative-editing",
+      "collaborative",
+      "editing"
+    ],
+    "content": "",
+    "tokenEstimate": 0
+  },
+  {
+    "id": "doc-0129",
+    "title": "Collaborative Editing",
+    "location": "hub/collaborative-editing/#collaborative-editing",
+    "tags": [
+      "hub",
+      "collaborative-editing",
+      "collaborative",
+      "editing"
+    ],
+    "content": "The Desktop app supports real-time collaborative editing. Once you've created a Runbook in an online workspace, you can collaborate on it via one of two methods.",
+    "tokenEstimate": 32
+  },
+  {
+    "id": "doc-0130",
+    "title": "Single-User Collaboration",
+    "location": "hub/collaborative-editing/#single-user-collaboration",
+    "tags": [
+      "hub",
+      "collaborative-editing",
+      "single-user-collaboration",
+      "single-user",
+      "collaboration"
+    ],
+    "content": "You can invite individual users to collaborate on your runbook using the Runbook settings, accessible via the cog icon in the top-right corner.\n\n Collaborators can see and modify your Runbook, but they cannot change sharing settings, and they cannot add or remove published tags.",
+    "tokenEstimate": 54
+  },
+  {
+    "id": "doc-0131",
+    "title": "Team-Based Collaboration",
+    "location": "hub/collaborative-editing/#team-based-collaboration",
+    "tags": [
+      "hub",
+      "collaborative-editing",
+      "team-based-collaboration",
+      "team-based",
+      "collaboration"
+    ],
+    "content": "If you collaborate with a number of people regularly, you may want to create an organization on the Hub. Select the \"Organizations\" tab on your profile page to create an organization.\n\n Create an organization from the \"Organizations\" tab on your profile page Create an organization from the \"Organizations\" tab on your profile page Once you've created an organization, you can invite users to join. Every user will have the organization listed as an option in their organization selector at the top of the left sidebar in the Desktop app, and any online workspaces that exist within the org will automatically be available to other organization members.",
+    "tokenEstimate": 124
+  },
+  {
+    "id": "doc-0132",
+    "title": "Getting Started",
+    "location": "hub/getting-started/",
+    "tags": [
+      "hub",
+      "getting-started",
+      "getting",
+      "started"
+    ],
+    "content": "",
+    "tokenEstimate": 0
+  },
+  {
+    "id": "doc-0133",
+    "title": "Getting Started",
+    "location": "hub/getting-started/#getting-started",
+    "tags": [
+      "hub",
+      "getting-started",
+      "getting",
+      "started"
+    ],
+    "content": "Atuin Hub (also referred to as \"the Hub\") is the a website for sharing and collaborating on Runbooks. To get started, register at https://hub.atuin.sh using a username and password, or one of our third-party auth providers.",
+    "tokenEstimate": 51
+  },
+  {
+    "id": "doc-0134",
+    "title": "Logging into the Desktop app",
+    "location": "hub/getting-started/#logging-into-the-desktop-app",
+    "tags": [
+      "hub",
+      "getting-started",
+      "logging-into-the-desktop-app",
+      "logging",
+      "into",
+      "the",
+      "desktop",
+      "app"
+    ],
+    "content": "To log into your Hub account in the Desktop app, click the avatar icon in the lower-left corner of the app and choose the \"Log in\" option.\n\n The app will open your default browser to the Desktop Connect page, where you can click a button to open the app and log in, or copy your API key and log in manually via the settings menu in the app.",
+    "tokenEstimate": 76
+  },
+  {
+    "id": "doc-0135",
+    "title": "Sharing Runbooks",
+    "location": "hub/sharing-runbooks/",
+    "tags": [
+      "hub",
+      "sharing-runbooks",
+      "sharing",
+      "runbooks"
+    ],
+    "content": "",
+    "tokenEstimate": 0
+  },
+  {
+    "id": "doc-0136",
+    "title": "Sharing Runbooks",
+    "location": "hub/sharing-runbooks/#sharing-runbooks",
+    "tags": [
+      "hub",
+      "sharing-runbooks",
+      "sharing",
+      "runbooks"
+    ],
+    "content": "Once you're logged in in the Desktop app, you can create online workspaces. Any Runbook you create will automatically be synced to Atuin Hub with a visibility of \"private,\" meaning only you can access it.\n\n To change the slug (which determines the Runbook's URL) or visibility, click the settings gear in the top-right corner of the app.\n\n  - Public - anyone can see your Runbook\n - Unlisted - only people with the Runbook URL can see your Runbook\n - Private - only you and people you invite to collaborate can see your Runbook\n \n After you've shared your Runbook to Atuin Hub, it will appear on your profile page. You can update the sharing settings or invite other users to collaborate on your Runbook using the same UI (non-org Runbooks only).",
+    "tokenEstimate": 165
+  }
+]

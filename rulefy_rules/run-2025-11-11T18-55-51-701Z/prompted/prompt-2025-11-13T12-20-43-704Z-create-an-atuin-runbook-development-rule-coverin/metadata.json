@@ -1,0 +1,368 @@
+{
+  "request": "Create an Atuin runbook development rule covering core practices, block usage, templating, collaboration, and security",
+  "mode": "create",
+  "provider": "claude-opus-4-1-20250805",
+  "createdAt": "2025-11-13T12:20:43.717Z",
+  "promptDirectory": "rulefy_rules/run-2025-11-11T18-55-51-701Z/prompted/prompt-2025-11-13T12-20-43-704Z-create-an-atuin-runbook-development-rule-coverin",
+  "generatedRulePath": "rulefy_rules/run-2025-11-11T18-55-51-701Z/prompted/prompt-2025-11-13T12-20-43-704Z-create-an-atuin-runbook-development-rule-coverin/rule.rules.mdc",
+  "tokens": {
+    "input": 5393,
+    "output": 1800,
+    "context": 3172
+  },
+  "costUsd": 0.021579,
+  "autoConfirmed": true,
+  "planRendered": true,
+  "options": {
+    "runId": "run-2025-11-11T18-55-51-701Z",
+    "outputDir": "/Users/tomtenuta/Code/rulefy/rulefy_rules",
+    "includeAggregated": true,
+    "includeCategorized": true,
+    "includeChunkSummaries": true,
+    "forceNew": false,
+    "forceUpdate": false,
+    "forceCreate": false,
+    "dryRun": false,
+    "planOnly": false,
+    "withPlan": true,
+    "enableCritique": true,
+    "specId": "atuin-desktop",
+    "specOutputDir": "/Users/tomtenuta/Code/rulefy/rulefy_specs",
+    "specMaxSegments": 6
+  },
+  "contextSegments": [
+    {
+      "id": "spec-atuin-desktop-doc-0064",
+      "label": "Spec: Template Usage",
+      "type": "spec-segment",
+      "score": 0.9964285714285714,
+      "tokens": 66,
+      "path": "rulefy_specs/atuin-desktop/segments/doc-0064.md"
+    },
+    {
+      "id": "spec-atuin-desktop-doc-0003",
+      "label": "Spec: What is Atuin Desktop?",
+      "type": "spec-segment",
+      "score": 0.8535714285714286,
+      "tokens": 67,
+      "path": "rulefy_specs/atuin-desktop/segments/doc-0003.md"
+    },
+    {
+      "id": "spec-atuin-desktop-doc-0004",
+      "label": "Spec: Why Atuin Desktop?",
+      "type": "spec-segment",
+      "score": 0.8250000000000001,
+      "tokens": 85,
+      "path": "rulefy_specs/atuin-desktop/segments/doc-0004.md"
+    },
+    {
+      "id": "spec-atuin-desktop-doc-0053",
+      "label": "Spec: Security",
+      "type": "spec-segment",
+      "score": 0.825,
+      "tokens": 63,
+      "path": "rulefy_specs/atuin-desktop/segments/doc-0053.md"
+    },
+    {
+      "id": "spec-atuin-desktop-doc-0058",
+      "label": "Spec: Template Usage",
+      "type": "spec-segment",
+      "score": 0.7964285714285715,
+      "tokens": 64,
+      "path": "rulefy_specs/atuin-desktop/segments/doc-0058.md"
+    },
+    {
+      "id": "spec-atuin-desktop-doc-0122",
+      "label": "Spec: Template Usage",
+      "type": "spec-segment",
+      "score": 0.7964285714285715,
+      "tokens": 75,
+      "path": "rulefy_specs/atuin-desktop/segments/doc-0122.md"
+    },
+    {
+      "id": "aggregation-summary",
+      "label": "Aggregated Summary",
+      "type": "aggregated-summary",
+      "score": 0.2857142857142857,
+      "tokens": 862,
+      "path": "rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/summary.md"
+    },
+    {
+      "id": "cluster-cluster-doc-formatting",
+      "label": "Cluster cluster-doc-formatting: Documentation & Markdown Formatting",
+      "type": "cluster",
+      "score": 0.21428571428571427,
+      "tokens": 67,
+      "path": "rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json"
+    },
+    {
+      "id": "category-documentation-standards",
+      "label": "Category quality/documentation-standards",
+      "type": "categorized-rule",
+      "score": 0.19727891156462582,
+      "tokens": 83,
+      "path": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+      "categoryId": "documentation-standards",
+      "categoryGroup": "quality"
+    },
+    {
+      "id": "category-output-management",
+      "label": "Category infrastructure/output-management",
+      "type": "categorized-rule",
+      "score": 0.1972789115646258,
+      "tokens": 92,
+      "path": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+      "categoryId": "output-management",
+      "categoryGroup": "infrastructure"
+    },
+    {
+      "id": "chunk-cluster-doc-formatting-2",
+      "label": "Chunk 2: cursorrules_chunk_2_of_4.md",
+      "type": "chunk-insight",
+      "score": 0.19285714285714284,
+      "tokens": 80,
+      "path": "rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json"
+    },
+    {
+      "id": "chunk-cluster-doc-formatting-1",
+      "label": "Chunk 1: cursorrules_chunk_1_of_4.md",
+      "type": "chunk-insight",
+      "score": 0.19285714285714284,
+      "tokens": 94,
+      "path": "rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json"
+    },
+    {
+      "id": "chunk-cluster-llm-integration-4",
+      "label": "Chunk 4: cursorrules_chunk_4_of_4.md",
+      "type": "chunk-insight",
+      "score": 0.19285714285714284,
+      "tokens": 95,
+      "path": "rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json"
+    },
+    {
+      "id": "category-code-quality",
+      "label": "Category quality/code-quality",
+      "type": "categorized-rule",
+      "score": 0.1768707482993197,
+      "tokens": 99,
+      "path": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+      "categoryId": "code-quality",
+      "categoryGroup": "quality"
+    },
+    {
+      "id": "category-license-compliance",
+      "label": "Category cross_cutting/license-compliance",
+      "type": "categorized-rule",
+      "score": 0.16666666666666663,
+      "tokens": 71,
+      "path": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+      "categoryId": "license-compliance",
+      "categoryGroup": "cross_cutting"
+    },
+    {
+      "id": "category-contributing-guidelines",
+      "label": "Category quality/contributing-guidelines",
+      "type": "categorized-rule",
+      "score": 0.16666666666666663,
+      "tokens": 91,
+      "path": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+      "categoryId": "contributing-guidelines",
+      "categoryGroup": "quality"
+    },
+    {
+      "id": "category-token-management",
+      "label": "Category domain/token-management",
+      "type": "categorized-rule",
+      "score": 0.13945578231292516,
+      "tokens": 92,
+      "path": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+      "categoryId": "token-management",
+      "categoryGroup": "domain"
+    },
+    {
+      "id": "category-llm-integration",
+      "label": "Category infrastructure/llm-integration",
+      "type": "categorized-rule",
+      "score": 0.13605442176870747,
+      "tokens": 102,
+      "path": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+      "categoryId": "llm-integration",
+      "categoryGroup": "infrastructure"
+    },
+    {
+      "id": "category-cursor-rules-format",
+      "label": "Category domain/cursor-rules-format",
+      "type": "categorized-rule",
+      "score": 0.12925170068027209,
+      "tokens": 105,
+      "path": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+      "categoryId": "cursor-rules-format",
+      "categoryGroup": "domain"
+    },
+    {
+      "id": "category-progress-visualization",
+      "label": "Category cross_cutting/progress-visualization",
+      "type": "categorized-rule",
+      "score": 0.1258503401360544,
+      "tokens": 90,
+      "path": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+      "categoryId": "progress-visualization",
+      "categoryGroup": "cross_cutting"
+    },
+    {
+      "id": "chunk-cluster-cli-workflow-3",
+      "label": "Chunk 3: cursorrules_chunk_3_of_4.md",
+      "type": "chunk-insight",
+      "score": 0.12142857142857143,
+      "tokens": 66,
+      "path": "rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json"
+    },
+    {
+      "id": "category-memory-optimization",
+      "label": "Category infrastructure/memory-optimization",
+      "type": "categorized-rule",
+      "score": 0.10884353741496597,
+      "tokens": 88,
+      "path": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+      "categoryId": "memory-optimization",
+      "categoryGroup": "infrastructure"
+    },
+    {
+      "id": "category-repomix-integration",
+      "label": "Category infrastructure/repomix-integration",
+      "type": "categorized-rule",
+      "score": 0.08843537414965985,
+      "tokens": 93,
+      "path": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+      "categoryId": "repomix-integration",
+      "categoryGroup": "infrastructure"
+    },
+    {
+      "id": "category-testing-infrastructure",
+      "label": "Category quality/testing-infrastructure",
+      "type": "categorized-rule",
+      "score": 0.08843537414965985,
+      "tokens": 94,
+      "path": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+      "categoryId": "testing-infrastructure",
+      "categoryGroup": "quality"
+    },
+    {
+      "id": "category-repository-processing",
+      "label": "Category domain/repository-processing",
+      "type": "categorized-rule",
+      "score": 0.07823129251700679,
+      "tokens": 93,
+      "path": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+      "categoryId": "repository-processing",
+      "categoryGroup": "domain"
+    },
+    {
+      "id": "cluster-cluster-cli-workflow",
+      "label": "Cluster cluster-cli-workflow: CLI Architecture & Workflow",
+      "type": "cluster",
+      "score": 0.07142857142857142,
+      "tokens": 43,
+      "path": "rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json"
+    },
+    {
+      "id": "cluster-cluster-llm-integration",
+      "label": "Cluster cluster-llm-integration: LLM Integration & Token Management",
+      "type": "cluster",
+      "score": 0.07142857142857142,
+      "tokens": 57,
+      "path": "rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json"
+    },
+    {
+      "id": "category-rate-limiting",
+      "label": "Category infrastructure/rate-limiting",
+      "type": "categorized-rule",
+      "score": 0.06802721088435373,
+      "tokens": 101,
+      "path": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+      "categoryId": "rate-limiting",
+      "categoryGroup": "infrastructure"
+    },
+    {
+      "id": "category-cli-architecture",
+      "label": "Category core/cli-architecture",
+      "type": "categorized-rule",
+      "score": 0.04081632653061224,
+      "tokens": 94,
+      "path": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+      "categoryId": "cli-architecture",
+      "categoryGroup": "core"
+    }
+  ],
+  "missingArtifacts": [],
+  "primaryCategory": {
+    "id": "documentation-standards",
+    "title": "Documentation Standards & Markdown",
+    "group": "quality",
+    "score": 0.19727891156462582
+  },
+  "aggregationAvailable": true,
+  "seedGuidance": {
+    "id": "spec/atuin-desktop",
+    "toneHints": [
+      "Authoritative but approachable documentation coach tone.",
+      "Highlight accessibility and maintainability benefits of each requirement.",
+      "Speak as the canonical expert for the \"Atuin Desktop Spec\" specification.",
+      "Balance prescriptive guidance with operational rationale."
+    ],
+    "styleNotes": [
+      "Favor short, directive sentences with action verbs.",
+      "Use bold callouts for key constraints (e.g., heading counts, required spacing).",
+      "Lead with actionable directives, then reference supporting spec detail.",
+      "Call out prerequisites and dependencies before deep dives."
+    ],
+    "requiredSections": [
+      "Core Principles",
+      "Required Practices",
+      "Glossary Integration",
+      "Examples",
+      "Anti-patterns",
+      "Spec Overview"
+    ],
+    "crossReferences": [
+      "mdc:cursor-rules-format",
+      "mdc:documentation-style-guide"
+    ],
+    "admonitions": [
+      "Call out accessibility considerations for screen readers.",
+      "Explain why duplicate headings break navigation anchors.",
+      "Reference the governing specification when quoting directives or security requirements.",
+      "Explain how spec requirements translate into daily operational workflows."
+    ]
+  },
+  "spec": {
+    "id": "atuin-desktop",
+    "title": "Atuin Desktop Spec",
+    "guidanceId": "spec/atuin-desktop",
+    "segmentIds": [
+      "doc-0064",
+      "doc-0003",
+      "doc-0004",
+      "doc-0053",
+      "doc-0058",
+      "doc-0122"
+    ]
+  },
+  "critique": {
+    "outcome": "pass",
+    "notes": [
+      "Mock critique generated without external LLM call.",
+      "Validated against seed guidance \"spec/atuin-desktop\".",
+      "No specification context applied."
+    ],
+    "issues": [],
+    "model": "mock-critic"
+  },
+  "validation": {
+    "status": "passed",
+    "issues": [
+      "Warning: Missing required section heading \"Anti-patterns\" from seed guidance.",
+      "Warning: Missing required section heading \"Spec Overview\" from seed guidance."
+    ]
+  }
+}

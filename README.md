@@ -21,6 +21,7 @@
 - 📚 Handles large codebases that exceed the token limit for LLMs
 - 🤖 Generate tailored Cursor rules using Claude AI
 - 📝 Create production-ready .rules.mdc files for immediate use
+- 🧭 Produce a project-wide charter plus focused categorical rules in one run
 - 🔧 Customize analysis with flexible configuration options
 
 ## Installation
@@ -40,6 +41,12 @@ npx rulefy
 
 ```bash
 export ANTHROPIC_API_KEY='your-anthropic-api-key'
+```
+
+For spec-driven runs you can temporarily use the mock provider instead of setting a key:
+
+```bash
+node ./bin/rulefy.cjs prompt ... --provider mock
 ```
 
 ## Usage
@@ -78,11 +85,13 @@ This will:
 
 ```
 Options:
-  --provider <provider>    LLM model to use (default: "claude-sonnet-3.7-latest") (currently only claude models are supported)
+  --provider <provider>    LLM model to use (default: "claude-opus-4-1-20250805") (currently only claude models are supported)
   -o, --output <file>      Output file name (defaults to <repo-name>.rules.mdc)
   --guidelines <file>      Path to cursor rules guidelines file (default: "./cursorrules-guidelines.md")
   --description <text>     Description of what should be rulefied
   --rule-type <type>       Type of rule to generate (auto, manual, agent, always)
+  --chunk-size <size>      Chunk size for processing (default: 100000 tokens)
+  --chunk-delay <seconds>  Delay between chunks in seconds (default: 0, use 60 for rate-limited accounts)
   -h, --help               display help for command
 ```
 
@@ -91,6 +100,202 @@ Options:
 ```bash
 rulefy --include "src/**/*.ts" --compress
 ```
+
+### Generate Categorized Rules from Existing Chunks
+
+If you've already generated chunk summaries (for example, inside `my-project-output/`), you can produce a full suite of categorized rules using the new `categorize` command:
+
+```bash
+# Analyze existing chunks and produce multiple focused rule files
+rulefy categorize my-project-output \
+  --provider claude-opus-4-1-20250805 \
+  --synthesis-level 8 \
+  --min-category-size 4 \
+  --max-categories 12 \
+  --output categorized-rules
+```
+
+This command will:
+
+1. Parse every `cursorrules_chunk_*.md` file in the target directory
+2. Ask the LLM to discover natural categories that follow industry best practices
+3. Synthesize a dedicated `.rules.mdc` file for each category
+4. Automatically aggregate large chunk sets into a master summary before categorizing
+5. Save the results, manifests, and aggregation artifacts under `categorized-rules/`
+6. Generate a project-wide `charter/overarching.rules.mdc` that captures the high-level doctrine
+
+#### Categorize Command Options
+
+```
+Options:
+  --provider <provider>        LLM model to use for categorization (default: "claude-opus-4-1-20250805")
+  --synthesis-level <level>    Depth of cross-chunk synthesis (1-10) (default: "8")
+  --max-categories <num>       Maximum number of categories to generate
+  --min-category-size <num>    Minimum number of insights per category (default: "5")
+  --output <directory>         Directory to write categorized rules into
+  --aggregation-threshold <num> Minimum chunks to trigger aggregation (default: "10")
+  --max-aggregation-tokens <num> Maximum tokens for aggregated summary (default: "5000")
+  --cluster-similarity <num>   Similarity threshold for clustering (0-1) (default: "0.3")
+  --no-preserve-examples       Do not keep code examples during aggregation
+  --no-detect-conflicts        Do not highlight conflicting guidance
+  --summary-only               Categorize using aggregated summary only (skip raw excerpts)
+  --run-id <value>             Custom identifier for this run (default: timestamp)
+  --keep-runs <num>            Keep only the N most recent runs (older runs are pruned)
+  --no-latest                  Do not update the symlink at <output>/latest
+  --no-industry-standards      Disable industry standard category alignment hints
+  --no-charter                Skip generating the overarching charter (generate later with rulefy charter)
+```
+
+### Generate or Refresh the Overarching Charter
+
+Every categorization run now writes a top-level charter rule to `run-*/charter/overarching.rules.mdc`. This file captures cross-cutting guidance (project overview, tooling, release practices, security posture) without duplicating the category-specific rules. You can regenerate or tweak the charter at any time without rerunning categorization:
+
+```bash
+# Regenerate charter for the latest run
+rulefy charter latest \
+  --output autom8_rules_categorized
+
+# Target a specific run and trim the aggregation context
+rulefy charter run-2025-11-11T15-51-15-454Z \
+  --output autom8_rules_categorized \
+  --no-clusters \
+  --max-summary-chars 2500
+```
+
+Charter command options:
+
+```
+Options:
+  --output <directory>          Base directory containing the versioned runs (default: current working directory)
+  --provider <provider>         LLM model for charter synthesis (default: "claude-opus-4-1-20250805")
+  --max-summary-chars <num>     Maximum characters of aggregation markdown to include (default: 4000)
+  --max-cluster-highlights <num> Maximum highlight lines per cluster (default: 5)
+  --no-aggregated               Exclude the aggregated synthesis markdown from the prompt
+  --no-clusters                 Exclude the cluster digest from the prompt
+  --no-directory                Exclude the category directory listing from the prompt
+```
+
+### Aggregate-Only Workflow
+
+If you want to review the synthesized summary before generating rules, run the aggregation step by itself:
+
+```bash
+rulefy aggregate autom8_env-output \
+  --output autom8_rules_categorized \
+  --aggregation-threshold 10 \
+  --max-aggregation-tokens 6000 \
+  --cluster-similarity 0.3 \
+  --summary-only   # optional flag to skip raw excerpts
+```
+
+This produces a new run directory (with `summary.md`, `clusters.json`, etc.) so you can inspect or edit the aggregation artifacts. Later, invoke `rulefy categorize` with the same `--output` directory to generate the actual rules—each command creates its own run folder.
+
+`summary.md` contains a synthesized overview followed by per-cluster sections with collapsible “Source Excerpts” that link back to the original chunk summaries. `clusters.json` mirrors that structure programmatically (including importance scores, flags for critical/conflicting items, and raw bullet points) so downstream tooling—or a reviewer—can drill into the raw context before committing to rule generation.
+
+### Specification-Aware Targeted Prompts
+
+Author rules directly from your product or documentation specs:
+
+1. **Register a spec** (Markdown or docsearch JSON):
+   ```bash
+   rulefy specs register docs/atuin_docs.json \
+     --id atuin-desktop \
+     --title "Atuin Desktop Spec" \
+     --description "Executable runbook guidance"
+   ```
+   The registry lives under `rulefy_specs/<spec-id>/` with a manifest and per-section segments.
+
+2. **Generate a rule with spec context**:
+   ```bash
+   rulefy prompt \
+     --request "Create Atuin runbook development rule" \
+     --spec atuin-desktop \
+     --spec-max-segments 6 \
+     --auto-confirm
+   ```
+   Spec segments are fused into the prompt plan, merged with category seed guidance, and displayed in the plan preview.
+
+3. **Automatic validation & critique** – Generated rules must mention the source spec, include required sections/keywords from spec metadata, and cite required cross references. The optional critique pass audits the rule for spec alignment before you apply it.
+
+See [`docs/spec-prompts.md`](docs/spec-prompts.md) for metadata options and advanced usage.
+
+### Complete Rule Generation Workflow
+
+The categorization command automatically includes an aggregation pass once the number of chunks exceeds the configured threshold. The aggregation pass:
+
+- Clusters related chunks to remove redundancy
+- Synthesizes a master outline that captures cross-cutting themes
+- Highlights conflicting guidance and critical patterns
+- Persists artifacts under `<output>/aggregation/` (`summary.md`, `clusters.json`, `conflicts.md`, `examples.md`)
+
+Recommended end-to-end flows:
+
+```bash
+# Small projects (<10 chunks): direct categorization
+rulefy <repo> --chunk-size 30000
+rulefy categorize <repo-output> --output rules/
+
+# Medium projects (10-30 chunks): aggregation adds clarity
+rulefy <repo> --chunk-size 20000
+rulefy categorize <repo-output> --output rules/ \
+  --aggregation-threshold 10
+
+# Large projects (30+ chunks): full pipeline with clustering
+rulefy <repo> --chunk-size 15000 --compress
+rulefy categorize <repo-output> --output rules/ \
+  --aggregation-threshold 10 \
+  --cluster-similarity 0.35 \
+  --max-aggregation-tokens 8000
+```
+
+Review the aggregation artifacts before shipping rules to ensure the synthesized summary matches project intent.
+
+Each categorize run finishes by writing:
+
+- `charter/overarching.rules.mdc` — the project-wide charter rule to pair with any task-specific rules
+- `categorized/**` — the category-specific `.rules.mdc` files
+
+Load the charter alongside the relevant category file in Cursor to give the AI both the global doctrine and the focused implementation guidance.
+
+Every categorization run is stored under a versioned directory:
+
+```
+<output>/
+  ├── run-2025-11-11T18-40-03Z/
+  │   ├── aggregation/
+  │   │   ├── summary.md
+  │   │   ├── clusters.json
+  │   │   ├── conflicts.md
+  │   │   └── examples.md
+  │   ├── charter/
+  │   │   └── overarching.rules.mdc
+  │   └── categorized/
+  │       ├── core/...
+  │       └── manifest.json
+  ├── manifests/runs.json
+  └── latest -> run-2025-11-11T18-40-03Z
+```
+
+Use `--keep-runs` to control retention and `--run-id` to stamp runs with meaningful names when needed.
+
+### Reviewing Aggregation Runs
+
+Before categorizing, you can review the synthesized output (and attach review notes) with:
+
+```bash
+# List available runs
+rulefy review latest --output autom8_rules_categorized --list
+
+# Print the latest aggregation summary to the console
+rulefy review latest --output autom8_rules_categorized --show
+
+# Attach a note and mark a run as approved
+rulefy review run-2025-11-11T18-40-03Z --output autom8_rules_categorized \
+  --note "Reviewed by Tom; ready for categorize" \
+  --status approved
+```
+
+Each run’s manifest entry records raw source counts, critical/conflict totals, review status, and notes so you can track sign-off history.
 
 ## Installing Rules in Cursor
 
@@ -127,12 +332,25 @@ This project is a TypeScript application that...
 
 ### Minimize context length, cost and rate limits
 
-If you encounter rate limits or ihigh costs, try to minimize the context length using the following ways:
+If you encounter rate limits or high costs, try to minimize the context length using the following ways:
 
 - Use `rulefy --compress` to compress the context length
 - Use `rulefy --include` to include only the files you need with globs
 - Use `rulefy --exclude` to exclude the files you don't need with globs
 - Control the size of the chunk being processed by one go by using the `--chunk-size` option. (default is `--chunk-size 100000`)
+- **For rate-limited accounts**: Use `--chunk-delay 60` to add a 60-second delay between chunks, preventing rate limit errors
+
+#### Example for Rate-Limited Accounts
+
+```bash
+rulefy ./my-project \
+  --provider claude-3-haiku-20240307 \
+  --chunk-size 5000 \
+  --chunk-delay 60 \
+  --compress
+```
+
+This configuration will process your repository in smaller chunks with a 60-second delay between each chunk, ensuring you stay within rate limits.
 
 
 ## Contributing

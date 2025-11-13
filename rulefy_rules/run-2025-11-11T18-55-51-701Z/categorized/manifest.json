@@ -1,0 +1,395 @@
+{
+  "generatedAt": "2025-11-11T19:11:14.454Z",
+  "categories": [
+    {
+      "id": "cli-architecture",
+      "title": "CLI Architecture & Command Structure",
+      "description": "Defines the command-line interface architecture including command patterns, subcommands, and argument handling. Establishes the foundation for user interaction with the Rulefy tool through various command workflows.",
+      "group": "core",
+      "keyConcepts": [
+        "cli",
+        "commands",
+        "rulefy",
+        "aggregate",
+        "categorize",
+        "charter",
+        "review",
+        "workflow"
+      ],
+      "relatedCategories": [
+        "repository-processing",
+        "output-management"
+      ],
+      "recommendedGlobs": [
+        "**/cli/**/*.ts",
+        "**/commands/**/*.ts",
+        "**/bin/**/*"
+      ],
+      "rulePath": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/core/cli-architecture.rules.mdc"
+    },
+    {
+      "id": "llm-integration",
+      "title": "LLM Integration & Claude API",
+      "description": "Manages integration with Anthropic's Claude API including SDK usage, model selection, and API interaction patterns. Handles the core AI functionality that powers rule generation from repository insights.",
+      "group": "infrastructure",
+      "keyConcepts": [
+        "anthropic",
+        "claude",
+        "api",
+        "sdk",
+        "llm",
+        "models",
+        "integration"
+      ],
+      "relatedCategories": [
+        "rate-limiting",
+        "token-management",
+        "cost-optimization"
+      ],
+      "recommendedGlobs": [
+        "**/llm/**/*.ts",
+        "**/api/**/*.ts",
+        "**/claude/**/*.ts"
+      ],
+      "rulePath": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/infrastructure/llm-integration.rules.mdc"
+    },
+    {
+      "id": "rate-limiting",
+      "title": "Rate Limiting & API Throttling",
+      "description": "Implements sophisticated rate limiting strategies for API interactions including configurable delays, chunk processing, and visual feedback. Ensures compliance with API limits while maintaining optimal processing speed.",
+      "group": "infrastructure",
+      "keyConcepts": [
+        "rate",
+        "limit",
+        "throttling",
+        "delay",
+        "chunk",
+        "api",
+        "seconds"
+      ],
+      "relatedCategories": [
+        "llm-integration",
+        "progress-visualization",
+        "token-management"
+      ],
+      "recommendedGlobs": [
+        "**/rate-limit/**/*.ts",
+        "**/throttle/**/*.ts",
+        "**/api/middleware/**/*.ts"
+      ],
+      "rulePath": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/infrastructure/rate-limiting.rules.mdc"
+    },
+    {
+      "id": "token-management",
+      "title": "Token Management & Cost Calculation",
+      "description": "Handles token counting, chunk sizing, and cost estimation for LLM operations. Provides user-facing cost calculations and confirmation dialogs to manage API usage expenses.",
+      "group": "domain",
+      "keyConcepts": [
+        "tokens",
+        "chunk",
+        "size",
+        "cost",
+        "calculation",
+        "estimation",
+        "confirmation"
+      ],
+      "relatedCategories": [
+        "llm-integration",
+        "rate-limiting",
+        "progress-visualization"
+      ],
+      "recommendedGlobs": [
+        "**/token/**/*.ts",
+        "**/cost/**/*.ts",
+        "**/billing/**/*.ts"
+      ],
+      "rulePath": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/domain/token-management.rules.mdc"
+    },
+    {
+      "id": "repository-processing",
+      "title": "Repository Processing & Analysis",
+      "description": "Manages repository analysis workflows including local and remote repository handling, GitHub integration, and content extraction. Forms the input pipeline for rule generation from codebases.",
+      "group": "domain",
+      "keyConcepts": [
+        "repository",
+        "github",
+        "remote",
+        "local",
+        "extraction",
+        "analysis",
+        "processing"
+      ],
+      "relatedCategories": [
+        "cli-architecture",
+        "repomix-integration",
+        "output-management"
+      ],
+      "recommendedGlobs": [
+        "**/repository/**/*.ts",
+        "**/github/**/*.ts",
+        "**/analyzer/**/*.ts"
+      ],
+      "rulePath": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/domain/repository-processing.rules.mdc"
+    },
+    {
+      "id": "repomix-integration",
+      "title": "Repomix Tool Integration",
+      "description": "Integrates with Repomix for repository content packaging including dynamic command building, glob pattern management, and output directory handling. Bridges external tool capabilities with internal processing.",
+      "group": "infrastructure",
+      "keyConcepts": [
+        "repomix",
+        "command",
+        "building",
+        "glob",
+        "patterns",
+        "integration",
+        "dynamic"
+      ],
+      "relatedCategories": [
+        "repository-processing",
+        "output-management"
+      ],
+      "recommendedGlobs": [
+        "**/repomix/**/*.ts",
+        "**/external/**/*.ts",
+        "**/integrations/**/*.ts"
+      ],
+      "rulePath": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/infrastructure/repomix-integration.rules.mdc"
+    },
+    {
+      "id": "cursor-rules-format",
+      "title": "Cursor Rules Format & MDC Specification",
+      "description": "Defines the MDC file format specification for Cursor rules including FrontMatter YAML structure, rule types, and file reference syntax. Establishes the output format standards for generated rules.",
+      "group": "domain",
+      "keyConcepts": [
+        "cursor",
+        "rules",
+        "mdc",
+        "frontmatter",
+        "yaml",
+        "format",
+        "specification",
+        "types"
+      ],
+      "relatedCategories": [
+        "output-management",
+        "documentation-standards"
+      ],
+      "recommendedGlobs": [
+        "**/cursor/**/*.ts",
+        "**/rules/**/*.ts",
+        "**/mdc/**/*.ts",
+        "**/*.mdc"
+      ],
+      "rulePath": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/domain/cursor-rules-format.rules.mdc"
+    },
+    {
+      "id": "output-management",
+      "title": "Output Management & File Organization",
+      "description": "Handles output directory structure, file generation patterns, and temporary file management. Includes gitignore patterns and private cursor rules organization for clean project structure.",
+      "group": "infrastructure",
+      "keyConcepts": [
+        "output",
+        "directory",
+        "files",
+        "gitignore",
+        "temporary",
+        "management",
+        "organization"
+      ],
+      "relatedCategories": [
+        "cursor-rules-format",
+        "repository-processing",
+        "testing-infrastructure"
+      ],
+      "recommendedGlobs": [
+        "**/output/**/*.ts",
+        "**/io/**/*.ts",
+        "**/file-manager/**/*.ts"
+      ],
+      "rulePath": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/infrastructure/output-management.rules.mdc"
+    },
+    {
+      "id": "progress-visualization",
+      "title": "Progress Visualization & User Feedback",
+      "description": "Implements visual progress indicators including progress bars, countdown timers, and token count displays. Enhances user experience with real-time processing feedback and ETA calculations.",
+      "group": "cross_cutting",
+      "keyConcepts": [
+        "progress",
+        "visualization",
+        "bars",
+        "countdown",
+        "feedback",
+        "eta",
+        "display"
+      ],
+      "relatedCategories": [
+        "rate-limiting",
+        "token-management",
+        "cli-architecture"
+      ],
+      "recommendedGlobs": [
+        "**/progress/**/*.ts",
+        "**/ui/**/*.ts",
+        "**/display/**/*.ts"
+      ],
+      "rulePath": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/cross_cutting/progress-visualization.rules.mdc"
+    },
+    {
+      "id": "testing-infrastructure",
+      "title": "Testing Infrastructure & Mock Systems",
+      "description": "Provides comprehensive testing infrastructure including mock API responses, test mode operations, and file system preservation during tests. Ensures reliable testing without external dependencies.",
+      "group": "quality",
+      "keyConcepts": [
+        "testing",
+        "mock",
+        "test",
+        "mode",
+        "responses",
+        "infrastructure",
+        "preservation"
+      ],
+      "relatedCategories": [
+        "code-quality",
+        "output-management",
+        "llm-integration"
+      ],
+      "recommendedGlobs": [
+        "**/*.test.ts",
+        "**/*.spec.ts",
+        "**/test/**/*.ts",
+        "**/mocks/**/*.ts"
+      ],
+      "rulePath": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/quality/testing-infrastructure.rules.mdc"
+    },
+    {
+      "id": "code-quality",
+      "title": "Code Quality & Linting Standards",
+      "description": "Enforces code quality standards including ESLint configuration, TypeScript practices, and style requirements. Maintains consistent code formatting with specific indentation and semicolon rules.",
+      "group": "quality",
+      "keyConcepts": [
+        "eslint",
+        "linting",
+        "quality",
+        "standards",
+        "indentation",
+        "semicolon",
+        "typescript"
+      ],
+      "relatedCategories": [
+        "testing-infrastructure",
+        "contributing-guidelines",
+        "documentation-standards"
+      ],
+      "recommendedGlobs": [
+        "**/.eslintrc*",
+        "**/tsconfig.json",
+        "**/lint/**/*.ts"
+      ],
+      "rulePath": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/quality/code-quality.rules.mdc"
+    },
+    {
+      "id": "contributing-guidelines",
+      "title": "Contributing Guidelines & Git Workflow",
+      "description": "Establishes contribution standards including Git commit message formats, PR workflows, and development setup procedures. Ensures consistent collaboration practices across contributors.",
+      "group": "quality",
+      "keyConcepts": [
+        "contributing",
+        "git",
+        "commit",
+        "pr",
+        "workflow",
+        "fork",
+        "branch",
+        "guidelines"
+      ],
+      "relatedCategories": [
+        "code-quality",
+        "documentation-standards",
+        "license-compliance"
+      ],
+      "recommendedGlobs": [
+        "CONTRIBUTING.md",
+        ".github/**/*",
+        "**/docs/contributing/**/*"
+      ],
+      "rulePath": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/quality/contributing-guidelines.rules.mdc"
+    },
+    {
+      "id": "documentation-standards",
+      "title": "Documentation Standards & Markdown",
+      "description": "Defines documentation requirements emphasizing Markdown preference and comprehensive example sections. Ensures clear communication of valid and invalid patterns in rule documentation.",
+      "group": "quality",
+      "keyConcepts": [
+        "documentation",
+        "markdown",
+        "examples",
+        "valid",
+        "invalid",
+        "patterns",
+        "standards"
+      ],
+      "relatedCategories": [
+        "cursor-rules-format",
+        "contributing-guidelines",
+        "code-quality"
+      ],
+      "recommendedGlobs": [
+        "**/*.md",
+        "**/docs/**/*",
+        "**/examples/**/*"
+      ],
+      "rulePath": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/quality/documentation-standards.rules.mdc"
+    },
+    {
+      "id": "license-compliance",
+      "title": "License & Legal Requirements",
+      "description": "Manages MIT License compliance and copyright attribution requirements for contributions. Ensures proper legal framework for open-source collaboration and code usage.",
+      "group": "cross_cutting",
+      "keyConcepts": [
+        "license",
+        "mit",
+        "copyright",
+        "legal",
+        "attribution",
+        "compliance",
+        "requirements"
+      ],
+      "relatedCategories": [
+        "contributing-guidelines"
+      ],
+      "recommendedGlobs": [
+        "LICENSE*",
+        "**/legal/**/*",
+        "NOTICE*"
+      ],
+      "rulePath": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/cross_cutting/license-compliance.rules.mdc"
+    },
+    {
+      "id": "memory-optimization",
+      "title": "Memory Optimization & Iterator Patterns",
+      "description": "Implements memory-efficient processing through iterator patterns and chunk-by-chunk processing. Optimizes resource usage for handling large repositories and extensive rule generation.",
+      "group": "infrastructure",
+      "keyConcepts": [
+        "memory",
+        "optimization",
+        "iterators",
+        "chunk",
+        "processing",
+        "efficient",
+        "resources"
+      ],
+      "relatedCategories": [
+        "rate-limiting",
+        "token-management",
+        "repository-processing"
+      ],
+      "recommendedGlobs": [
+        "**/iterators/**/*.ts",
+        "**/stream/**/*.ts",
+        "**/memory/**/*.ts"
+      ],
+      "rulePath": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/infrastructure/memory-optimization.rules.mdc"
+    }
+  ]
+}

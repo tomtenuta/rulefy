@@ -1,0 +1,117 @@
+--- /Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/quality/documentation-standards.rules.mdc
++++ rulefy_rules/run-2025-11-11T18-55-51-701Z/prompted/prompt-2025-11-12T09-48-11-805Z-create-a-comprehensive-markdown-governance-rule-/rule.rules.mdc
+@@
+  ---
+  description: |
+    Comprehensive markdown governance enforcing heading hierarchy, code fence
+    labeling, spacing conventions, and duplicate prevention. Ensures production-ready
+    documentation meets accessibility and maintainability standards.
+  
+    Applies to all markdown files including README, CONTRIBUTING, and documentation
+    directories. Validates single H1 per document, blank line spacing, labeled code
+    blocks, and TODO/FIXME stub detection.
+  globs:
+    - "**/*.md"
+    - "**/docs/**/*.md"
+    - "README*"
+    - "CONTRIBUTING*"
+  alwaysApply: false
+  ---
+  
+  # Documentation Standards & Markdown
+  
+  ## Core Principles
+  
+  Markdown documentation serves as the primary communication layer between code and humans. Consistent formatting reduces cognitive load, improves accessibility, and enables automated tooling to validate structure.
+  
+  This rule enforces heading hierarchy (single H1, proper H2-H6 nesting), visual spacing (blank lines before headings), code block clarity (labeled fences), and content completeness (no unresolved TODO stubs in production).
+  
+  ## Required Practices
+  
+  ### Heading Hierarchy
+  
+  - Use exactly one H1 (`#`) per document as the top-level title
+  - Structure content with H2-H6 headings without skipping levels
+  - Ensure blank line before every heading for visual separation
+  - Avoid duplicate heading titles within the same document
+  
+  ### Code Block Standards
+  
+  - Label all fenced code blocks with explicit language identifiers
+  - Use triple-backtick fences (```) with language: ```typescript, ```bash, ```json
+  - Indent code examples consistently within blocks
+  
+  ### Production Readiness
+  
+  - Remove or complete TODO/FIXME stubs before finalizing documentation
+  - Cross-reference related topics using `mdc:` links for context
+  - Maintain glossary consistency across documents
+  
+  ## Examples
+  
+  ### Valid Markdown Structure
+  
+  <example>
+  
+  Properly formatted markdown with heading hierarchy and labeled code blocks:
+  
+  ```markdown
+  # Project Documentation
+  
+  Introduction paragraph here.
+  
+  ## Getting Started
+  
+  Instructions for setup and configuration.
+  
+  ## Code Example
+  
+  Below is a TypeScript snippet:
+  
+  ```
+  ```typescript
+  import { setup } from "./config";
+  setup();
+  ```
+  ```
+  
+  ## API Reference
+  
+  See [Authentication Guide](mdc:auth-guide) for details.
+  ```
+  
+  </example>
+  
+  ### Invalid Markdown Structure
+  
+  <example type="invalid">
+  
+  Anti-patterns that violate markdown governance:
+  
+  ```markdown
+  # Main Title
+  # Another Top-Level Title
+  No spacing before this heading.
+  ## Subsection
+  Code block without language label:
+  ```
+  console.log("missing label");
+  ```
+  
+  TODO: Complete this section before release
+  ```
+  
+  </example>
+  
+  ## Anti-Patterns
+  
+  - Multiple H1 headings confuse document hierarchy
+  - Missing blank lines before headings reduce scannability
+  - Unlabeled code fences prevent syntax highlighting and accessibility
+  - Duplicate headings break anchor link uniqueness
+  - Unresolved TODO markers signal incomplete documentation
+  
+  ## Integration
+  
+  This rule complements [Cursor Rules Format](mdc:cursor-rules-format) by governing the markdown content within `.mdc` files. Works alongside [Code Quality](mdc:code-quality) standards for JSDoc inline documentation.
+  

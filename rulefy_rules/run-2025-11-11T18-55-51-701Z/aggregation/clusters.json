@@ -1,0 +1,184 @@
+{
+  "generatedAt": "2025-11-12T02:35:00.000Z",
+  "stats": {
+    "totalChunks": 4,
+    "totalClusters": 3,
+    "rawSourceCount": 6,
+    "criticalCount": 2,
+    "conflictCount": 0
+  },
+  "clusters": [
+    {
+      "id": "cluster-doc-formatting",
+      "label": "Documentation & Markdown Formatting",
+      "keywords": [
+        "markdown",
+        "documentation",
+        "headings",
+        "code-blocks",
+        "spacing",
+        "examples"
+      ],
+      "chunkIds": [1, 2],
+      "synopsis": "Comprehensive markdown formatting rules including heading hierarchy, code fence labeling, and example patterns.",
+      "representativePoints": [
+        "Enforce blank lines before all headings",
+        "Single H1 per document with H2-H6 hierarchy",
+        "Label code fences with language identifiers",
+        "Use valid/invalid example pairs in rule documentation"
+      ],
+      "highlightedPoints": [
+        {
+          "text": "Blank lines required before headings for visual separation",
+          "importance": 4,
+          "flags": ["critical"]
+        },
+        {
+          "text": "Fenced code blocks must specify language label",
+          "importance": 4,
+          "flags": ["critical"]
+        },
+        {
+          "text": "Avoid duplicate heading titles within documents",
+          "importance": 3,
+          "flags": []
+        },
+        {
+          "text": "Include valid and invalid examples using <example> tags",
+          "importance": 3,
+          "flags": []
+        }
+      ],
+      "sources": [
+        {
+          "chunkId": 1,
+          "sourceFile": "cursorrules_chunk_1_of_4.md",
+          "sourcePath": "rulefy-output/cursorrules_chunk_1_of_4.md",
+          "summary": "Documentation practices emphasize Markdown-first approach with structured examples and YAML frontmatter",
+          "bulletPoints": [
+            "Use YAML frontmatter with description, globs, alwaysApply keys",
+            "Include both valid and invalid examples wrapped in <example> tags",
+            "Reference related files using mdc: link syntax for context",
+            "Maintain heading hierarchy without skipping levels"
+          ],
+          "keywords": [
+            "markdown",
+            "documentation",
+            "examples",
+            "frontmatter",
+            "yaml"
+          ],
+          "importance": 4,
+          "tags": ["critical"]
+        },
+        {
+          "chunkId": 2,
+          "sourceFile": "cursorrules_chunk_2_of_4.md",
+          "sourcePath": "rulefy-output/cursorrules_chunk_2_of_4.md",
+          "summary": "Formatting conventions for markdown content and code blocks",
+          "bulletPoints": [
+            "Add blank lines before headings for readability",
+            "Use language labels in code fences (typescript, bash, json, etc.)",
+            "Ensure consistent heading numbering within sections",
+            "Avoid TODO stubs in production documentation"
+          ],
+          "keywords": ["formatting", "headings", "code-blocks", "spacing"],
+          "importance": 3.5,
+          "tags": []
+        }
+      ],
+      "crossReferences": ["cursor-rules-format", "code-quality"],
+      "criticalCount": 1,
+      "conflictCount": 0
+    },
+    {
+      "id": "cluster-cli-workflow",
+      "label": "CLI Architecture & Workflow",
+      "keywords": ["cli", "commands", "workflow", "runs", "manifests"],
+      "chunkIds": [3],
+      "synopsis": "Command-driven architecture with versioned runs and manifest tracking.",
+      "representativePoints": [
+        "Hierarchical command pattern with specialized subcommands",
+        "Immutable run directories with timestamp identifiers",
+        "Manifest system tracks execution metadata"
+      ],
+      "highlightedPoints": [
+        {
+          "text": "Each command produces artifacts in predictable run directories",
+          "importance": 3,
+          "flags": []
+        }
+      ],
+      "sources": [
+        {
+          "chunkId": 3,
+          "sourceFile": "cursorrules_chunk_3_of_4.md",
+          "sourcePath": "rulefy-output/cursorrules_chunk_3_of_4.md",
+          "summary": "CLI command structure and workflow composition patterns",
+          "bulletPoints": [
+            "Commands operate independently through well-defined artifact formats",
+            "Run manifest tracks provenance and inter-run relationships",
+            "Commands support composition through artifact chaining"
+          ],
+          "keywords": ["cli", "commands", "runs", "workflow", "manifests"],
+          "importance": 3,
+          "tags": []
+        }
+      ],
+      "crossReferences": ["repository-processing"],
+      "criticalCount": 0,
+      "conflictCount": 0
+    },
+    {
+      "id": "cluster-llm-integration",
+      "label": "LLM Integration & Token Management",
+      "keywords": ["anthropic", "claude", "tokens", "cost", "rate-limiting"],
+      "chunkIds": [4],
+      "synopsis": "Anthropic Claude API integration with cost estimation and rate limiting.",
+      "representativePoints": [
+        "Token-aware chunking with cost estimation",
+        "User confirmation gates for expensive operations",
+        "Configurable rate limiting with visual feedback"
+      ],
+      "highlightedPoints": [
+        {
+          "text": "Pre-execution cost estimation with user confirmation",
+          "importance": 4,
+          "flags": ["critical"]
+        },
+        {
+          "text": "Countdown timers during rate-limited delays",
+          "importance": 2,
+          "flags": []
+        }
+      ],
+      "sources": [
+        {
+          "chunkId": 4,
+          "sourceFile": "cursorrules_chunk_4_of_4.md",
+          "sourcePath": "rulefy-output/cursorrules_chunk_4_of_4.md",
+          "summary": "LLM integration patterns with cost controls and rate limiting",
+          "bulletPoints": [
+            "Calculate token counts using js-tiktoken before API calls",
+            "Display cost estimates and request confirmation for operations >$0.50",
+            "Implement configurable delays between chunks with visual countdown",
+            "Support test mode with dummy API key for development"
+          ],
+          "keywords": [
+            "anthropic",
+            "claude",
+            "tokens",
+            "cost",
+            "rate-limiting",
+            "api"
+          ],
+          "importance": 3.5,
+          "tags": []
+        }
+      ],
+      "crossReferences": ["token-management", "progress-visualization"],
+      "criticalCount": 1,
+      "conflictCount": 0
+    }
+  ]
+}

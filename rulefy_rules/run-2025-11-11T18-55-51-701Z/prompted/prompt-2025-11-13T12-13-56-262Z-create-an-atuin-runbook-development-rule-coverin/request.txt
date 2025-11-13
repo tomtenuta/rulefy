@@ -1,0 +1,1 @@
+Create an Atuin runbook development rule covering core practices, block usage, templating, collaboration, and security

@@ -1,11 +1,9 @@
 package domain
 
-import "time"
-
-// TODO: Complete implementation in Phase 1 finalization
-// This file contains skeleton types for aggregation domain models.
-// Full validation logic and methods will be implemented when aggregation
-// service implementation begins.
+import (
+	"fmt"
+	"time"
+)
 
 // AggregatedCluster represents a group of related chunks that have been
 // clustered together based on semantic similarity.
@@ -24,14 +22,53 @@ type AggregatedCluster struct {
 }
 
 // Validate ensures the AggregatedCluster has all required fields and valid values.
-// TODO: Implement full validation logic
 func (a *AggregatedCluster) Validate() error {
-	// Placeholder - implement validation:
-	// - ID cannot be empty
-	// - Label cannot be empty
-	// - ChunkIDs must have at least one ID
-	// - ChunkIDs must be non-negative
-	// - Counts must be non-negative
+	if a.ID == "" {
+		return NewValidationError("ID", a.ID, ErrInvalidClusterID)
+	}
+
+	if a.Label == "" {
+		return NewValidationError("Label", a.Label, ErrMissingClusterLabel)
+	}
+
+	if len(a.ChunkIDs) == 0 {
+		return NewValidationError("ChunkIDs", a.ChunkIDs, ErrEmptyClusters)
+	}
+
+	// Validate ChunkIDs are non-negative
+	for i, chunkID := range a.ChunkIDs {
+		if chunkID < 0 {
+			return NewValidationError("ChunkIDs", chunkID,
+				fmt.Errorf("chunk ID at index %d must be non-negative", i))
+		}
+	}
+
+	if len(a.Keywords) == 0 {
+		return NewValidationError("Keywords", a.Keywords,
+			fmt.Errorf("cluster must have at least one keyword"))
+	}
+
+	if a.Synopsis == "" {
+		return NewValidationError("Synopsis", a.Synopsis,
+			fmt.Errorf("synopsis is required"))
+	}
+
+	if len(a.Sources) != len(a.ChunkIDs) {
+		return NewValidationError("Sources", a.Sources,
+			fmt.Errorf("sources count (%d) must match chunk IDs count (%d)",
+				len(a.Sources), len(a.ChunkIDs)))
+	}
+
+	if a.CriticalCount < 0 {
+		return NewValidationError("CriticalCount", a.CriticalCount,
+			fmt.Errorf("critical count cannot be negative"))
+	}
+
+	if a.ConflictCount < 0 {
+		return NewValidationError("ConflictCount", a.ConflictCount,
+			fmt.Errorf("conflict count cannot be negative"))
+	}
+
 	return nil
 }
 
@@ -59,13 +96,35 @@ type ConflictInsight struct {
 }
 
 // Validate ensures the ConflictInsight has all required fields.
-// TODO: Implement full validation logic
 func (c *ConflictInsight) Validate() error {
-	// Placeholder - implement validation:
-	// - ID cannot be empty
-	// - Description cannot be empty
-	// - ChunkIDs must have at least two IDs (conflict requires multiple sources)
-	// - Severity must be valid value
+	if c.ID == "" {
+		return NewValidationError("ID", c.ID,
+			fmt.Errorf("conflict ID is required"))
+	}
+
+	if c.Description == "" {
+		return NewValidationError("Description", c.Description,
+			fmt.Errorf("conflict description is required"))
+	}
+
+	if len(c.ChunkIDs) < 2 {
+		return NewValidationError("ChunkIDs", c.ChunkIDs,
+			fmt.Errorf("conflict must reference at least two chunks"))
+	}
+
+	// Validate severity is one of the allowed values
+	validSeverities := map[string]bool{
+		"critical": true,
+		"high":     true,
+		"medium":   true,
+		"low":      true,
+	}
+
+	if !validSeverities[c.Severity] {
+		return NewValidationError("Severity", c.Severity,
+			fmt.Errorf("severity must be one of: critical, high, medium, low"))
+	}
+
 	return nil
 }
 
@@ -78,6 +137,25 @@ type PreservedExample struct {
 	ChunkID     int    `json:"chunkId"`
 }
 
+// Validate ensures the PreservedExample has all required fields.
+func (p *PreservedExample) Validate() error {
+	if p.ID == "" {
+		return NewValidationError("ID", p.ID,
+			fmt.Errorf("example ID is required"))
+	}
+
+	if p.Title == "" {
+		return NewValidationError("Title", p.Title,
+			fmt.Errorf("example title is required"))
+	}
+
+	if p.ChunkID < 0 {
+		return NewValidationError("ChunkID", p.ChunkID, ErrInvalidChunkID)
+	}
+
+	return nil
+}
+
 // AggregationStats contains statistics about the aggregation process.
 type AggregationStats struct {
 	TotalChunks    int `json:"totalChunks"`
@@ -85,6 +163,36 @@ type AggregationStats struct {
 	RawSourceCount int `json:"rawSourceCount"`
 	CriticalCount  int `json:"criticalCount"`
 	ConflictCount  int `json:"conflictCount"`
+}
+
+// Validate ensures the AggregationStats has valid values.
+func (s *AggregationStats) Validate() error {
+	if s.TotalChunks < 0 {
+		return NewValidationError("TotalChunks", s.TotalChunks,
+			fmt.Errorf("total chunks cannot be negative"))
+	}
+
+	if s.TotalClusters < 0 {
+		return NewValidationError("TotalClusters", s.TotalClusters,
+			fmt.Errorf("total clusters cannot be negative"))
+	}
+
+	if s.RawSourceCount < 0 {
+		return NewValidationError("RawSourceCount", s.RawSourceCount,
+			fmt.Errorf("raw source count cannot be negative"))
+	}
+
+	if s.CriticalCount < 0 {
+		return NewValidationError("CriticalCount", s.CriticalCount,
+			fmt.Errorf("critical count cannot be negative"))
+	}
+
+	if s.ConflictCount < 0 {
+		return NewValidationError("ConflictCount", s.ConflictCount,
+			fmt.Errorf("conflict count cannot be negative"))
+	}
+
+	return nil
 }
 
 // AggregatedSummary represents the complete aggregation result.
@@ -99,13 +207,54 @@ type AggregatedSummary struct {
 }
 
 // Validate ensures the AggregatedSummary has valid structure and content.
-// TODO: Implement full validation logic
 func (a *AggregatedSummary) Validate() error {
-	// Placeholder - implement validation:
-	// - SummaryMarkdown cannot be empty
-	// - Clusters must have at least one cluster
-	// - Each cluster must be valid
-	// - Each conflict must be valid
-	// - Stats must match cluster/conflict counts
+	if a.SummaryMarkdown == "" {
+		return NewValidationError("SummaryMarkdown", a.SummaryMarkdown,
+			fmt.Errorf("summary markdown is required"))
+	}
+
+	if len(a.Clusters) == 0 {
+		return NewValidationError("Clusters", a.Clusters, ErrEmptyClusters)
+	}
+
+	// Validate each cluster
+	for i, cluster := range a.Clusters {
+		if err := cluster.Validate(); err != nil {
+			return fmt.Errorf("cluster %d validation failed: %w", i, err)
+		}
+	}
+
+	// Validate each conflict
+	for i, conflict := range a.Conflicts {
+		if err := conflict.Validate(); err != nil {
+			return fmt.Errorf("conflict %d validation failed: %w", i, err)
+		}
+	}
+
+	// Validate each example
+	for i, example := range a.Examples {
+		if err := example.Validate(); err != nil {
+			return fmt.Errorf("example %d validation failed: %w", i, err)
+		}
+	}
+
+	// Validate stats
+	if err := a.Stats.Validate(); err != nil {
+		return fmt.Errorf("stats validation failed: %w", err)
+	}
+
+	// Verify stats match actual counts
+	if a.Stats.TotalClusters != len(a.Clusters) {
+		return NewValidationError("Stats.TotalClusters", a.Stats.TotalClusters,
+			fmt.Errorf("stats total clusters (%d) does not match actual clusters count (%d)",
+				a.Stats.TotalClusters, len(a.Clusters)))
+	}
+
+	if a.Stats.ConflictCount != len(a.Conflicts) {
+		return NewValidationError("Stats.ConflictCount", a.Stats.ConflictCount,
+			fmt.Errorf("stats conflict count (%d) does not match actual conflicts count (%d)",
+				a.Stats.ConflictCount, len(a.Conflicts)))
+	}
+
 	return nil
 }

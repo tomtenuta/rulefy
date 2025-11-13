@@ -1,0 +1,24 @@
+{
+  "chunkId": 1,
+  "sourceFile": "internal/repository/user_repo.go",
+  "sourcePath": "internal/repository/user_repo.go",
+  "summary": "User repository implementation using PostgreSQL for persistence. Implements the repository pattern with connection pooling and prepared statements for security.",
+  "bulletPoints": [
+    "PostgreSQL connection pooling configuration",
+    "Prepared statements for all queries",
+    "Context-based query timeouts",
+    "Transaction support for multi-step operations",
+    "Error wrapping for better diagnostics"
+  ],
+  "keywords": [
+    "database",
+    "postgresql",
+    "repository",
+    "persistence",
+    "connection-pool",
+    "prepared-statements"
+  ],
+  "rawContent": "package repository\n\nimport (\n\t\"context\"\n\t\"database/sql\"\n\t\"fmt\"\n)\n\ntype UserRepository struct {\n\tdb *sql.DB\n}\n\nfunc (r *UserRepository) FindByID(ctx context.Context, id string) (*User, error) {\n\t// Implementation\n}\n",
+  "modifiedAt": "2025-01-15T11:00:00Z",
+  "importanceScore": 0.75
+}

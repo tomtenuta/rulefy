@@ -10,7 +10,8 @@ interface RulesGenerateOptions {
   ruleType?: string;
   provider?: string;
   chunkSize?: number;
-  additionalOptions?: Record<string, string>;
+  chunkDelay?: number;
+  additionalOptions?: Record<string, string | string[]>;
 }
 
 export async function rulesGenerate(
@@ -70,7 +71,8 @@ export async function rulesGenerate(
       options.description,
       options.ruleType,
       options.provider,
-      options.chunkSize
+      options.chunkSize,
+      options.chunkDelay
     );
     
     console.log(pc.cyan(`4. Writing rules to ${outputFile}...`));
@@ -120,7 +122,7 @@ function extractRepoName(repoPath: string): string {
   return repoPath.replace(/[^a-zA-Z0-9_-]/g, '-').replace(/^-+|-+$/g, '');
 }
 
-async function runRepomix(repoPath: string, outputDir: string, additionalOptions?: Record<string, string>): Promise<string> {
+async function runRepomix(repoPath: string, outputDir: string, additionalOptions?: Record<string, string | string[]>): Promise<string> {
   try {
     
     // Build repomix command based on whether it's a remote or local repository
@@ -131,6 +133,18 @@ async function runRepomix(repoPath: string, outputDir: string, additionalOptions
       for (const [key, value] of Object.entries(additionalOptions)) {
         if (value === 'true') {
           command += ` --${key}`;
+        } else if (Array.isArray(value)) {
+          if (key === 'include') {
+            // Combine multiple include patterns into a single glob pattern with brace expansion
+            // repomix handles {pattern1,pattern2,pattern3} better than multiple --include flags
+            const combinedPattern = `{${value.join(',')}}`;
+            command += ` --include "${combinedPattern}"`;
+          } else {
+            // For other options like --ignore, keep them as separate flags
+            for (const v of value) {
+              command += ` --${key} "${v}"`;
+            }
+          }
         } else {
           command += ` --${key} "${value}"`;
         }

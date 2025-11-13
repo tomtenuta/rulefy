@@ -1,0 +1,122 @@
+package config
+
+import (
+	"fmt"
+	"os"
+	"path/filepath"
+	"time"
+
+	"github.com/spf13/viper"
+)
+
+// Load reads configuration from files and environment variables.
+// It searches for config files in the following locations:
+//   - Current directory
+//   - ./configs
+//   - $HOME/.rulefy
+//
+// Environment variables override file values and should be prefixed with RULEFY_
+// (e.g., RULEFY_LOG_LEVEL, RULEFY_OUTPUT_DIR).
+//
+// Returns an error if the config file is found but cannot be parsed, or if
+// validation fails.
+func Load() (*Config, error) {
+	v := viper.New()
+
+	// Set defaults matching TypeScript version
+	setDefaults(v)
+
+	// Configure config file search
+	v.SetConfigName("config")
+	v.SetConfigType("yaml")
+	v.AddConfigPath(".")
+	v.AddConfigPath("./configs")
+
+	// Add user home directory config path
+	if homeDir, err := os.UserHomeDir(); err == nil {
+		v.AddConfigPath(filepath.Join(homeDir, ".rulefy"))
+	}
+
+	// Read config file (optional - defaults will be used if not found)
+	if err := v.ReadInConfig(); err != nil {
+		if _, ok := err.(viper.ConfigFileNotFoundError); !ok {
+			return nil, fmt.Errorf("reading config file: %w", err)
+		}
+		// Config file not found is OK, we'll use defaults
+	}
+
+	// Environment variables override file values
+	v.SetEnvPrefix("RULEFY")
+	v.AutomaticEnv()
+
+	// Unmarshal into struct
+	var cfg Config
+	if err := v.Unmarshal(&cfg); err != nil {
+		return nil, fmt.Errorf("unmarshaling config: %w", err)
+	}
+
+	// Validate configuration
+	if err := cfg.Validate(); err != nil {
+		return nil, fmt.Errorf("config validation failed: %w", err)
+	}
+
+	return &cfg, nil
+}
+
+// LoadFromFile loads configuration from a specific file path.
+// This is useful for testing or when you want to override the default search paths.
+func LoadFromFile(path string) (*Config, error) {
+	v := viper.New()
+
+	// Set defaults
+	setDefaults(v)
+
+	// Set specific config file
+	v.SetConfigFile(path)
+
+	// Read the config file
+	if err := v.ReadInConfig(); err != nil {
+		return nil, fmt.Errorf("reading config file %s: %w", path, err)
+	}
+
+	// Environment variables still override
+	v.SetEnvPrefix("RULEFY")
+	v.AutomaticEnv()
+
+	// Unmarshal into struct
+	var cfg Config
+	if err := v.Unmarshal(&cfg); err != nil {
+		return nil, fmt.Errorf("unmarshaling config: %w", err)
+	}
+
+	// Validate configuration
+	if err := cfg.Validate(); err != nil {
+		return nil, fmt.Errorf("config validation failed: %w", err)
+	}
+
+	return &cfg, nil
+}
+
+// setDefaults configures default values matching the TypeScript version.
+// These defaults ensure the application works out of the box with sensible settings.
+func setDefaults(v *viper.Viper) {
+	// General defaults
+	v.SetDefault("log_level", "info")
+	v.SetDefault("environment", "development")
+	v.SetDefault("output_dir", "./rulefy_rules")
+
+	// Provider defaults (matching TypeScript defaults)
+	v.SetDefault("providers.default_provider", "claude-opus-4-20250514")
+	v.SetDefault("providers.timeout", 300*time.Second)
+
+	// Pipeline defaults (matching TypeScript defaults)
+	v.SetDefault("pipeline.default_chunk_size", 100000)
+	v.SetDefault("pipeline.max_concurrency", 5)
+	v.SetDefault("pipeline.chunk_delay", 0)
+	v.SetDefault("pipeline.aggregation_enabled", true)
+
+	// Telemetry defaults
+	v.SetDefault("telemetry.enabled", false)
+	v.SetDefault("telemetry.otlp_endpoint", "localhost:4317")
+	v.SetDefault("telemetry.service_name", "rulefy")
+}

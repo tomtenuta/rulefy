@@ -1,0 +1,2020 @@
+{
+  "runs": [
+    {
+      "runId": "run-2025-11-11T18-55-51-701Z",
+      "createdAt": "2025-11-11T18:55:51.703Z",
+      "outputDir": "rulefy_rules/run-2025-11-11T18-55-51-701Z",
+      "aggregationEnabled": false,
+      "chunkCount": 4,
+      "categoriesCount": 15,
+      "rawSourceCount": 0,
+      "criticalCount": 0,
+      "conflictCount": 0,
+      "reviewStatus": "pending",
+      "charterGenerated": true,
+      "options": {
+        "provider": "claude-opus-4-1-20250805",
+        "synthesisLevel": 8,
+        "minCategorySize": 5,
+        "aggregationThreshold": 10,
+        "clusterSimilarity": 0.3,
+        "maxAggregationTokens": 5000,
+        "preserveExamples": true,
+        "detectConflicts": true,
+        "includeRawSources": true
+      },
+      "charterPath": "rulefy_rules/run-2025-11-11T18-55-51-701Z/charter/overarching.rules.mdc",
+      "charterProvider": "claude-opus-4-1-20250805",
+      "charterUpdatedAt": "2025-11-11T19:12:06.213Z",
+      "promptedRules": [
+        {
+          "request": "Ensure markdown documentation uses proper heading spacing, no duplicates, and labelled code fences",
+          "action": "updated",
+          "targetRulePath": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/quality/documentation-standards.rules.mdc",
+          "provider": "mock",
+          "createdAt": "2025-11-12T01:50:11.097Z",
+          "runId": "run-2025-11-11T18-55-51-701Z",
+          "baseOutputDir": "rulefy_rules",
+          "existingRulePath": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/quality/documentation-standards.rules.mdc",
+          "inputTokens": 8543,
+          "outputTokens": 900,
+          "costUsd": 0,
+          "contextSources": [
+            {
+              "type": "categorized-rule",
+              "identifier": "category-documentation-standards",
+              "score": 0.5,
+              "tokenCount": 83,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Documentation Standards & Markdown\nDescription: Defines documentation requirements emphasizing Markdown preference and comprehensive example sections. Ensures clear communication of valid and invalid patterns in rule documentation.\nKey Concepts: documentation, markdown,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-license-compliance",
+              "score": 0.3333333333333333,
+              "tokenCount": 71,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: License & Legal Requirements\nDescription: Manages MIT License compliance and copyright attribution requirements for contributions. Ensures proper legal framework for open-source collaboration and code usage.\nKey Concepts: license, mit, copyright, legal, attribution, com"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-contributing-guidelines",
+              "score": 0.16666666666666666,
+              "tokenCount": 91,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Contributing Guidelines & Git Workflow\nDescription: Establishes contribution standards including Git commit message formats, PR workflows, and development setup procedures. Ensures consistent collaboration practices across contributors.\nKey Concepts: contributing, git, "
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-repository-processing",
+              "score": 0.16666666666666666,
+              "tokenCount": 93,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Repository Processing & Analysis\nDescription: Manages repository analysis workflows including local and remote repository handling, GitHub integration, and content extraction. Forms the input pipeline for rule generation from codebases.\nKey Concepts: repository, github,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-testing-infrastructure",
+              "score": 0.16666666666666666,
+              "tokenCount": 94,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Testing Infrastructure & Mock Systems\nDescription: Provides comprehensive testing infrastructure including mock API responses, test mode operations, and file system preservation during tests. Ensures reliable testing without external dependencies.\nKey Concepts: testing,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-code-quality",
+              "score": 0.16666666666666666,
+              "tokenCount": 99,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Code Quality & Linting Standards\nDescription: Enforces code quality standards including ESLint configuration, TypeScript practices, and style requirements. Maintains consistent code formatting with specific indentation and semicolon rules.\nKey Concepts: eslint, linting,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-rate-limiting",
+              "score": 0.16666666666666666,
+              "tokenCount": 101,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Rate Limiting & API Throttling\nDescription: Implements sophisticated rate limiting strategies for API interactions including configurable delays, chunk processing, and visual feedback. Ensures compliance with API limits while maintaining optimal processing speed.\nKey Co"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-memory-optimization",
+              "score": 0.08333333333333333,
+              "tokenCount": 88,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Memory Optimization & Iterator Patterns\nDescription: Implements memory-efficient processing through iterator patterns and chunk-by-chunk processing. Optimizes resource usage for handling large repositories and extensive rule generation.\nKey Concepts: memory, optimizatio"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-progress-visualization",
+              "score": 0.08333333333333333,
+              "tokenCount": 90,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Progress Visualization & User Feedback\nDescription: Implements visual progress indicators including progress bars, countdown timers, and token count displays. Enhances user experience with real-time processing feedback and ETA calculations.\nKey Concepts: progress, visua"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-token-management",
+              "score": 0.08333333333333333,
+              "tokenCount": 92,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Token Management & Cost Calculation\nDescription: Handles token counting, chunk sizing, and cost estimation for LLM operations. Provides user-facing cost calculations and confirmation dialogs to manage API usage expenses.\nKey Concepts: tokens, chunk, size, cost, calculat"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-output-management",
+              "score": 0.08333333333333333,
+              "tokenCount": 92,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Output Management & File Organization\nDescription: Handles output directory structure, file generation patterns, and temporary file management. Includes gitignore patterns and private cursor rules organization for clean project structure.\nKey Concepts: output, directory"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-repomix-integration",
+              "score": 0.08333333333333333,
+              "tokenCount": 93,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Repomix Tool Integration\nDescription: Integrates with Repomix for repository content packaging including dynamic command building, glob pattern management, and output directory handling. Bridges external tool capabilities with internal processing.\nKey Concepts: repomix,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-cli-architecture",
+              "score": 0.08333333333333333,
+              "tokenCount": 94,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: CLI Architecture & Command Structure\nDescription: Defines the command-line interface architecture including command patterns, subcommands, and argument handling. Establishes the foundation for user interaction with the Rulefy tool through various command workflows.\nKey "
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-llm-integration",
+              "score": 0.08333333333333333,
+              "tokenCount": 102,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: LLM Integration & Claude API\nDescription: Manages integration with Anthropic's Claude API including SDK usage, model selection, and API interaction patterns. Handles the core AI functionality that powers rule generation from repository insights.\nKey Concepts: anthropic,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-cursor-rules-format",
+              "score": 0.08333333333333333,
+              "tokenCount": 105,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Cursor Rules Format & MDC Specification\nDescription: Defines the MDC file format specification for Cursor rules including FrontMatter YAML structure, rule types, and file reference syntax. Establishes the output format standards for generated rules.\nKey Concepts: cursor"
+            },
+            {
+              "type": "existing-rule",
+              "identifier": "existing-rule-2jo18e",
+              "score": 1.8333333333333333,
+              "tokenCount": 1763,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/quality/documentation-standards.rules.mdc",
+              "excerptSnippet": "---\ndescription: |\n  Enforces comprehensive documentation standards with a Markdown-first approach,\n  structured examples, and clear pattern communication for maintainable codebases.\n\n  Ensures consistency, readability, and accessibility across all documentation\n  and developer-f"
+            }
+          ]
+        },
+        {
+          "request": "I need an expert markdown-governance rule: enforce single H1 per document, blank lines before headings, consistent heading numbering, fenced code blocks labeled with language, forbid duplicate titles, flag TODO stubs, and highlight standard glossary cross-links. Generate actionable guidance plus valid/invalid examples tailored to this repo.",
+          "action": "updated",
+          "targetRulePath": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/quality/code-quality.rules.mdc",
+          "provider": "mock",
+          "createdAt": "2025-11-12T01:57:10.930Z",
+          "runId": "run-2025-11-11T18-55-51-701Z",
+          "baseOutputDir": "rulefy_rules",
+          "existingRulePath": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/quality/code-quality.rules.mdc",
+          "inputTokens": 10320,
+          "outputTokens": 900,
+          "costUsd": 0,
+          "contextSources": [
+            {
+              "type": "categorized-rule",
+              "identifier": "category-documentation-standards",
+              "score": 0.2727272727272727,
+              "tokenCount": 83,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Documentation Standards & Markdown\nDescription: Defines documentation requirements emphasizing Markdown preference and comprehensive example sections. Ensures clear communication of valid and invalid patterns in rule documentation.\nKey Concepts: documentation, markdown,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-code-quality",
+              "score": 0.1590909090909091,
+              "tokenCount": 99,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Code Quality & Linting Standards\nDescription: Enforces code quality standards including ESLint configuration, TypeScript practices, and style requirements. Maintains consistent code formatting with specific indentation and semicolon rules.\nKey Concepts: eslint, linting,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-contributing-guidelines",
+              "score": 0.11363636363636363,
+              "tokenCount": 91,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Contributing Guidelines & Git Workflow\nDescription: Establishes contribution standards including Git commit message formats, PR workflows, and development setup procedures. Ensures consistent collaboration practices across contributors.\nKey Concepts: contributing, git, "
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-repository-processing",
+              "score": 0.09090909090909091,
+              "tokenCount": 93,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Repository Processing & Analysis\nDescription: Manages repository analysis workflows including local and remote repository handling, GitHub integration, and content extraction. Forms the input pipeline for rule generation from codebases.\nKey Concepts: repository, github,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-llm-integration",
+              "score": 0.09090909090909091,
+              "tokenCount": 102,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: LLM Integration & Claude API\nDescription: Manages integration with Anthropic's Claude API including SDK usage, model selection, and API interaction patterns. Handles the core AI functionality that powers rule generation from repository insights.\nKey Concepts: anthropic,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-cursor-rules-format",
+              "score": 0.09090909090909091,
+              "tokenCount": 105,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Cursor Rules Format & MDC Specification\nDescription: Defines the MDC file format specification for Cursor rules including FrontMatter YAML structure, rule types, and file reference syntax. Establishes the output format standards for generated rules.\nKey Concepts: cursor"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-license-compliance",
+              "score": 0.06818181818181818,
+              "tokenCount": 71,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: License & Legal Requirements\nDescription: Manages MIT License compliance and copyright attribution requirements for contributions. Ensures proper legal framework for open-source collaboration and code usage.\nKey Concepts: license, mit, copyright, legal, attribution, com"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-memory-optimization",
+              "score": 0.06818181818181818,
+              "tokenCount": 88,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Memory Optimization & Iterator Patterns\nDescription: Implements memory-efficient processing through iterator patterns and chunk-by-chunk processing. Optimizes resource usage for handling large repositories and extensive rule generation.\nKey Concepts: memory, optimizatio"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-progress-visualization",
+              "score": 0.06818181818181818,
+              "tokenCount": 90,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Progress Visualization & User Feedback\nDescription: Implements visual progress indicators including progress bars, countdown timers, and token count displays. Enhances user experience with real-time processing feedback and ETA calculations.\nKey Concepts: progress, visua"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-repomix-integration",
+              "score": 0.06818181818181818,
+              "tokenCount": 93,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Repomix Tool Integration\nDescription: Integrates with Repomix for repository content packaging including dynamic command building, glob pattern management, and output directory handling. Bridges external tool capabilities with internal processing.\nKey Concepts: repomix,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-cli-architecture",
+              "score": 0.06818181818181818,
+              "tokenCount": 94,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: CLI Architecture & Command Structure\nDescription: Defines the command-line interface architecture including command patterns, subcommands, and argument handling. Establishes the foundation for user interaction with the Rulefy tool through various command workflows.\nKey "
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-testing-infrastructure",
+              "score": 0.06818181818181818,
+              "tokenCount": 94,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Testing Infrastructure & Mock Systems\nDescription: Provides comprehensive testing infrastructure including mock API responses, test mode operations, and file system preservation during tests. Ensures reliable testing without external dependencies.\nKey Concepts: testing,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-token-management",
+              "score": 0.045454545454545456,
+              "tokenCount": 92,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Token Management & Cost Calculation\nDescription: Handles token counting, chunk sizing, and cost estimation for LLM operations. Provides user-facing cost calculations and confirmation dialogs to manage API usage expenses.\nKey Concepts: tokens, chunk, size, cost, calculat"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-output-management",
+              "score": 0.045454545454545456,
+              "tokenCount": 92,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Output Management & File Organization\nDescription: Handles output directory structure, file generation patterns, and temporary file management. Includes gitignore patterns and private cursor rules organization for clean project structure.\nKey Concepts: output, directory"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-rate-limiting",
+              "score": 0.045454545454545456,
+              "tokenCount": 101,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Rate Limiting & API Throttling\nDescription: Implements sophisticated rate limiting strategies for API interactions including configurable delays, chunk processing, and visual feedback. Ensures compliance with API limits while maintaining optimal processing speed.\nKey Co"
+            },
+            {
+              "type": "existing-rule",
+              "identifier": "existing-rule-bplegi",
+              "score": 1.4772727272727273,
+              "tokenCount": 2340,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/quality/code-quality.rules.mdc",
+              "excerptSnippet": "---\ndescription: |\n  Enforces comprehensive code quality standards, including:\n\n  - ESLint configuration\n  - TypeScript strict mode practices\n  - Consistent formatting with 2-space indentation\n  - Mandatory semicolons\n\n  Ensures a uniform, maintainable, and professional codebase "
+            }
+          ]
+        },
+        {
+          "request": "I need an expert markdown-governance rule: enforce single H1 per document, blank lines before headings, consistent heading numbering, fenced code blocks labeled with language, forbid duplicate titles, flag TODO stubs, and highlight standard glossary cross-links.",
+          "action": "created",
+          "targetRulePath": "rulefy_rules/run-2025-11-11T18-55-51-701Z/prompted/prompt-2025-11-12T02-32-00-086Z-i-need-an-expert-markdown-governance-rule-enforc/rule.rules.mdc",
+          "provider": "mock",
+          "createdAt": "2025-11-12T02:32:00.089Z",
+          "runId": "run-2025-11-11T18-55-51-701Z",
+          "baseOutputDir": "rulefy_rules",
+          "existingRulePath": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/quality/code-quality.rules.mdc",
+          "inputTokens": 3563,
+          "outputTokens": 900,
+          "costUsd": 0,
+          "contextSources": [
+            {
+              "type": "categorized-rule",
+              "identifier": "category-documentation-standards",
+              "score": 0.2,
+              "tokenCount": 83,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Documentation Standards & Markdown\nDescription: Defines documentation requirements emphasizing Markdown preference and comprehensive example sections. Ensures clear communication of valid and invalid patterns in rule documentation.\nKey Concepts: documentation, markdown,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-code-quality",
+              "score": 0.16764705882352943,
+              "tokenCount": 99,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Code Quality & Linting Standards\nDescription: Enforces code quality standards including ESLint configuration, TypeScript practices, and style requirements. Maintains consistent code formatting with specific indentation and semicolon rules.\nKey Concepts: eslint, linting,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-cli-architecture",
+              "score": 0.08529411764705881,
+              "tokenCount": 94,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: CLI Architecture & Command Structure\nDescription: Defines the command-line interface architecture including command patterns, subcommands, and argument handling. Establishes the foundation for user interaction with the Rulefy tool through various command workflows.\nKey "
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-contributing-guidelines",
+              "score": 0.07647058823529411,
+              "tokenCount": 91,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Contributing Guidelines & Git Workflow\nDescription: Establishes contribution standards including Git commit message formats, PR workflows, and development setup procedures. Ensures consistent collaboration practices across contributors.\nKey Concepts: contributing, git, "
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-cursor-rules-format",
+              "score": 0.06764705882352942,
+              "tokenCount": 105,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Cursor Rules Format & MDC Specification\nDescription: Defines the MDC file format specification for Cursor rules including FrontMatter YAML structure, rule types, and file reference syntax. Establishes the output format standards for generated rules.\nKey Concepts: cursor"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-license-compliance",
+              "score": 0.038235294117647055,
+              "tokenCount": 71,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: License & Legal Requirements\nDescription: Manages MIT License compliance and copyright attribution requirements for contributions. Ensures proper legal framework for open-source collaboration and code usage.\nKey Concepts: license, mit, copyright, legal, attribution, com"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-progress-visualization",
+              "score": 0.038235294117647055,
+              "tokenCount": 90,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Progress Visualization & User Feedback\nDescription: Implements visual progress indicators including progress bars, countdown timers, and token count displays. Enhances user experience with real-time processing feedback and ETA calculations.\nKey Concepts: progress, visua"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-repomix-integration",
+              "score": 0.03529411764705882,
+              "tokenCount": 93,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Repomix Tool Integration\nDescription: Integrates with Repomix for repository content packaging including dynamic command building, glob pattern management, and output directory handling. Bridges external tool capabilities with internal processing.\nKey Concepts: repomix,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-repository-processing",
+              "score": 0.026470588235294117,
+              "tokenCount": 93,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Repository Processing & Analysis\nDescription: Manages repository analysis workflows including local and remote repository handling, GitHub integration, and content extraction. Forms the input pipeline for rule generation from codebases.\nKey Concepts: repository, github,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-testing-infrastructure",
+              "score": 0.026470588235294117,
+              "tokenCount": 94,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Testing Infrastructure & Mock Systems\nDescription: Provides comprehensive testing infrastructure including mock API responses, test mode operations, and file system preservation during tests. Ensures reliable testing without external dependencies.\nKey Concepts: testing,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-llm-integration",
+              "score": 0.026470588235294117,
+              "tokenCount": 102,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: LLM Integration & Claude API\nDescription: Manages integration with Anthropic's Claude API including SDK usage, model selection, and API interaction patterns. Handles the core AI functionality that powers rule generation from repository insights.\nKey Concepts: anthropic,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-memory-optimization",
+              "score": 0.01764705882352941,
+              "tokenCount": 88,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Memory Optimization & Iterator Patterns\nDescription: Implements memory-efficient processing through iterator patterns and chunk-by-chunk processing. Optimizes resource usage for handling large repositories and extensive rule generation.\nKey Concepts: memory, optimizatio"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-token-management",
+              "score": 0.01764705882352941,
+              "tokenCount": 92,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Token Management & Cost Calculation\nDescription: Handles token counting, chunk sizing, and cost estimation for LLM operations. Provides user-facing cost calculations and confirmation dialogs to manage API usage expenses.\nKey Concepts: tokens, chunk, size, cost, calculat"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-output-management",
+              "score": 0.01764705882352941,
+              "tokenCount": 92,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Output Management & File Organization\nDescription: Handles output directory structure, file generation patterns, and temporary file management. Includes gitignore patterns and private cursor rules organization for clean project structure.\nKey Concepts: output, directory"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-rate-limiting",
+              "score": 0.01764705882352941,
+              "tokenCount": 101,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Rate Limiting & API Throttling\nDescription: Implements sophisticated rate limiting strategies for API interactions including configurable delays, chunk processing, and visual feedback. Ensures compliance with API limits while maintaining optimal processing speed.\nKey Co"
+            },
+            {
+              "type": "existing-rule",
+              "identifier": "existing-rule-bplegi",
+              "score": 1.4173529411764707,
+              "tokenCount": 166,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/quality/code-quality.rules.mdc",
+              "excerptSnippet": "---\ndescription: >\n  Mock targeted rule for request: I need an expert markdown-governance rule: enforce single H1 per document, blank lines before headings, consistent heading numbering, fenced code blocks labeled with language, forbid duplicate titles, flag TODO stubs, and highl"
+            }
+          ],
+          "validationStatus": "passed"
+        },
+        {
+          "request": "I need an expert markdown-governance rule: enforce single H1 per document, blank lines before headings, consistent heading numbering, fenced code blocks labeled with language, forbid duplicate titles, flag TODO stubs, and highlight standard glossary cross-links. Generate actionable guidance plus valid/invalid examples tailored to this repo.",
+          "action": "created",
+          "targetRulePath": "rulefy_rules/run-2025-11-11T18-55-51-701Z/prompted/prompt-2025-11-12T02-34-18-978Z-i-need-an-expert-markdown-governance-rule-enforc/rule.rules.mdc",
+          "provider": "mock",
+          "createdAt": "2025-11-12T02:34:18.986Z",
+          "runId": "run-2025-11-11T18-55-51-701Z",
+          "baseOutputDir": "rulefy_rules",
+          "existingRulePath": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/quality/code-quality.rules.mdc",
+          "inputTokens": 3576,
+          "outputTokens": 900,
+          "costUsd": 0,
+          "contextSources": [
+            {
+              "type": "categorized-rule",
+              "identifier": "category-documentation-standards",
+              "score": 0.20909090909090908,
+              "tokenCount": 83,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Documentation Standards & Markdown\nDescription: Defines documentation requirements emphasizing Markdown preference and comprehensive example sections. Ensures clear communication of valid and invalid patterns in rule documentation.\nKey Concepts: documentation, markdown,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-code-quality",
+              "score": 0.12954545454545455,
+              "tokenCount": 99,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Code Quality & Linting Standards\nDescription: Enforces code quality standards including ESLint configuration, TypeScript practices, and style requirements. Maintains consistent code formatting with specific indentation and semicolon rules.\nKey Concepts: eslint, linting,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-repomix-integration",
+              "score": 0.0659090909090909,
+              "tokenCount": 93,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Repomix Tool Integration\nDescription: Integrates with Repomix for repository content packaging including dynamic command building, glob pattern management, and output directory handling. Bridges external tool capabilities with internal processing.\nKey Concepts: repomix,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-cli-architecture",
+              "score": 0.0659090909090909,
+              "tokenCount": 94,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: CLI Architecture & Command Structure\nDescription: Defines the command-line interface architecture including command patterns, subcommands, and argument handling. Establishes the foundation for user interaction with the Rulefy tool through various command workflows.\nKey "
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-contributing-guidelines",
+              "score": 0.05909090909090908,
+              "tokenCount": 91,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Contributing Guidelines & Git Workflow\nDescription: Establishes contribution standards including Git commit message formats, PR workflows, and development setup procedures. Ensures consistent collaboration practices across contributors.\nKey Concepts: contributing, git, "
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-repository-processing",
+              "score": 0.05909090909090908,
+              "tokenCount": 93,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Repository Processing & Analysis\nDescription: Manages repository analysis workflows including local and remote repository handling, GitHub integration, and content extraction. Forms the input pipeline for rule generation from codebases.\nKey Concepts: repository, github,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-cursor-rules-format",
+              "score": 0.05909090909090908,
+              "tokenCount": 105,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Cursor Rules Format & MDC Specification\nDescription: Defines the MDC file format specification for Cursor rules including FrontMatter YAML structure, rule types, and file reference syntax. Establishes the output format standards for generated rules.\nKey Concepts: cursor"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-license-compliance",
+              "score": 0.02954545454545454,
+              "tokenCount": 71,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: License & Legal Requirements\nDescription: Manages MIT License compliance and copyright attribution requirements for contributions. Ensures proper legal framework for open-source collaboration and code usage.\nKey Concepts: license, mit, copyright, legal, attribution, com"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-progress-visualization",
+              "score": 0.02954545454545454,
+              "tokenCount": 90,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Progress Visualization & User Feedback\nDescription: Implements visual progress indicators including progress bars, countdown timers, and token count displays. Enhances user experience with real-time processing feedback and ETA calculations.\nKey Concepts: progress, visua"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-llm-integration",
+              "score": 0.02727272727272727,
+              "tokenCount": 102,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: LLM Integration & Claude API\nDescription: Manages integration with Anthropic's Claude API including SDK usage, model selection, and API interaction patterns. Handles the core AI functionality that powers rule generation from repository insights.\nKey Concepts: anthropic,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-memory-optimization",
+              "score": 0.020454545454545454,
+              "tokenCount": 88,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Memory Optimization & Iterator Patterns\nDescription: Implements memory-efficient processing through iterator patterns and chunk-by-chunk processing. Optimizes resource usage for handling large repositories and extensive rule generation.\nKey Concepts: memory, optimizatio"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-testing-infrastructure",
+              "score": 0.020454545454545454,
+              "tokenCount": 94,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Testing Infrastructure & Mock Systems\nDescription: Provides comprehensive testing infrastructure including mock API responses, test mode operations, and file system preservation during tests. Ensures reliable testing without external dependencies.\nKey Concepts: testing,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-token-management",
+              "score": 0.013636363636363636,
+              "tokenCount": 92,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Token Management & Cost Calculation\nDescription: Handles token counting, chunk sizing, and cost estimation for LLM operations. Provides user-facing cost calculations and confirmation dialogs to manage API usage expenses.\nKey Concepts: tokens, chunk, size, cost, calculat"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-output-management",
+              "score": 0.013636363636363636,
+              "tokenCount": 92,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Output Management & File Organization\nDescription: Handles output directory structure, file generation patterns, and temporary file management. Includes gitignore patterns and private cursor rules organization for clean project structure.\nKey Concepts: output, directory"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-rate-limiting",
+              "score": 0.013636363636363636,
+              "tokenCount": 101,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Rate Limiting & API Throttling\nDescription: Implements sophisticated rate limiting strategies for API interactions including configurable delays, chunk processing, and visual feedback. Ensures compliance with API limits while maintaining optimal processing speed.\nKey Co"
+            },
+            {
+              "type": "existing-rule",
+              "identifier": "existing-rule-bplegi",
+              "score": 1.3906818181818181,
+              "tokenCount": 166,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/quality/code-quality.rules.mdc",
+              "excerptSnippet": "---\ndescription: >\n  Mock targeted rule for request: I need an expert markdown-governance rule: enforce single H1 per document, blank lines before headings, consistent heading numbering, fenced code blocks labeled with language, forbid duplicate titles, flag TODO stubs, and highl"
+            }
+          ],
+          "validationStatus": "passed"
+        },
+        {
+          "request": "Create a comprehensive markdown governance rule that enforces: (1) single H1 per document with blank lines before all headings; (2) fenced code blocks labeled with explicit language identifiers; (3) no duplicate heading titles; (4) TODO/FIXME stubs flagged for production docs; (5) glossary cross-references using mdc: links. Include valid and invalid examples for each requirement with explanations of why patterns matter.",
+          "action": "updated",
+          "targetRulePath": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/quality/documentation-standards.rules.mdc",
+          "provider": "mock",
+          "createdAt": "2025-11-12T03:01:09.055Z",
+          "runId": "run-2025-11-11T18-55-51-701Z",
+          "baseOutputDir": "rulefy_rules",
+          "existingRulePath": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/quality/documentation-standards.rules.mdc",
+          "inputTokens": 9023,
+          "outputTokens": 900,
+          "costUsd": 0,
+          "contextSources": [
+            {
+              "type": "categorized-rule",
+              "identifier": "category-documentation-standards",
+              "score": 1,
+              "tokenCount": 83,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Documentation Standards & Markdown\nDescription: Defines documentation requirements emphasizing Markdown preference and comprehensive example sections. Ensures clear communication of valid and invalid patterns in rule documentation.\nKey Concepts: documentation, markdown,"
+            },
+            {
+              "type": "aggregated-summary",
+              "identifier": "aggregation-summary",
+              "score": 0.660377358490566,
+              "tokenCount": 862,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/summary.md",
+              "excerptSnippet": "# Aggregated Repository Synthesis\n\nThis synthesis captures cross-cutting themes and architectural patterns from the Rulefy codebase analysis.\n\n## Documentation & Communication Standards\n\nThe project employs a documentation-first philosophy where Markdown serves as the primary med"
+            },
+            {
+              "type": "cluster",
+              "identifier": "cluster-cluster-doc-formatting",
+              "score": 0.4613207547169812,
+              "tokenCount": 67,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json",
+              "excerptSnippet": "Cluster cluster-doc-formatting: Documentation & Markdown Formatting\nSynopsis: Comprehensive markdown formatting rules including heading hierarchy, code fence labeling, and example patterns.\nKeywords: markdown, documentation, headings, code-blocks, spacing, examples\nHighlights:\n- "
+            },
+            {
+              "type": "chunk-insight",
+              "identifier": "chunk-cluster-doc-formatting-2",
+              "score": 0.380188679245283,
+              "tokenCount": 80,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json",
+              "excerptSnippet": "Chunk 2 (cursorrules_chunk_2_of_4.md)\nSummary: Formatting conventions for markdown content and code blocks\nDetails:\n- Add blank lines before headings for readability\n- Use language labels in code fences (typescript, bash, json, etc.)\n- Ensure consistent heading numbering within s"
+            },
+            {
+              "type": "chunk-insight",
+              "identifier": "chunk-cluster-doc-formatting-1",
+              "score": 0.35188679245283017,
+              "tokenCount": 94,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json",
+              "excerptSnippet": "Chunk 1 (cursorrules_chunk_1_of_4.md)\nSummary: Documentation practices emphasize Markdown-first approach with structured examples and YAML frontmatter\nDetails:\n- Use YAML frontmatter with description, globs, alwaysApply keys\n- Include both valid and invalid examples wrapped in <e"
+            },
+            {
+              "type": "chunk-insight",
+              "identifier": "chunk-cluster-llm-integration-4",
+              "score": 0.2009433962264151,
+              "tokenCount": 95,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json",
+              "excerptSnippet": "Chunk 4 (cursorrules_chunk_4_of_4.md)\nSummary: LLM integration patterns with cost controls and rate limiting\nDetails:\n- Calculate token counts using js-tiktoken before API calls\n- Display cost estimates and request confirmation for operations >$0.50\n- Implement configurable delay"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-cursor-rules-format",
+              "score": 0.19547169811320755,
+              "tokenCount": 105,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Cursor Rules Format & MDC Specification\nDescription: Defines the MDC file format specification for Cursor rules including FrontMatter YAML structure, rule types, and file reference syntax. Establishes the output format standards for generated rules.\nKey Concepts: cursor"
+            },
+            {
+              "type": "chunk-insight",
+              "identifier": "chunk-cluster-cli-workflow-3",
+              "score": 0.12547169811320755,
+              "tokenCount": 66,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json",
+              "excerptSnippet": "Chunk 3 (cursorrules_chunk_3_of_4.md)\nSummary: CLI command structure and workflow composition patterns\nDetails:\n- Commands operate independently through well-defined artifact formats\n- Run manifest tracks provenance and inter-run relationships\n- Commands support composition throu"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-code-quality",
+              "score": 0.10528301886792453,
+              "tokenCount": 99,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Code Quality & Linting Standards\nDescription: Enforces code quality standards including ESLint configuration, TypeScript practices, and style requirements. Maintains consistent code formatting with specific indentation and semicolon rules.\nKey Concepts: eslint, linting,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-cli-architecture",
+              "score": 0.07811320754716981,
+              "tokenCount": 94,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: CLI Architecture & Command Structure\nDescription: Defines the command-line interface architecture including command patterns, subcommands, and argument handling. Establishes the foundation for user interaction with the Rulefy tool through various command workflows.\nKey "
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-license-compliance",
+              "score": 0.07433962264150944,
+              "tokenCount": 71,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: License & Legal Requirements\nDescription: Manages MIT License compliance and copyright attribution requirements for contributions. Ensures proper legal framework for open-source collaboration and code usage.\nKey Concepts: license, mit, copyright, legal, attribution, com"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-repomix-integration",
+              "score": 0.0679245283018868,
+              "tokenCount": 93,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Repomix Tool Integration\nDescription: Integrates with Repomix for repository content packaging including dynamic command building, glob pattern management, and output directory handling. Bridges external tool capabilities with internal processing.\nKey Concepts: repomix,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-contributing-guidelines",
+              "score": 0.06679245283018868,
+              "tokenCount": 91,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Contributing Guidelines & Git Workflow\nDescription: Establishes contribution standards including Git commit message formats, PR workflows, and development setup procedures. Ensures consistent collaboration practices across contributors.\nKey Concepts: contributing, git, "
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-memory-optimization",
+              "score": 0.04981132075471698,
+              "tokenCount": 88,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Memory Optimization & Iterator Patterns\nDescription: Implements memory-efficient processing through iterator patterns and chunk-by-chunk processing. Optimizes resource usage for handling large repositories and extensive rule generation.\nKey Concepts: memory, optimizatio"
+            },
+            {
+              "type": "cluster",
+              "identifier": "cluster-cluster-cli-workflow",
+              "score": 0.03773584905660377,
+              "tokenCount": 43,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json",
+              "excerptSnippet": "Cluster cluster-cli-workflow: CLI Architecture & Workflow\nSynopsis: Command-driven architecture with versioned runs and manifest tracking.\nKeywords: cli, commands, workflow, runs, manifests\nHighlights:\n- [object Object]"
+            },
+            {
+              "type": "cluster",
+              "identifier": "cluster-cluster-llm-integration",
+              "score": 0.03773584905660377,
+              "tokenCount": 57,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json",
+              "excerptSnippet": "Cluster cluster-llm-integration: LLM Integration & Token Management\nSynopsis: Anthropic Claude API integration with cost estimation and rate limiting.\nKeywords: anthropic, claude, tokens, cost, rate-limiting\nHighlights:\n- [object Object]\n- [object Object]"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-output-management",
+              "score": 0.028301886792452834,
+              "tokenCount": 92,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Output Management & File Organization\nDescription: Handles output directory structure, file generation patterns, and temporary file management. Includes gitignore patterns and private cursor rules organization for clean project structure.\nKey Concepts: output, directory"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-llm-integration",
+              "score": 0.028301886792452834,
+              "tokenCount": 102,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: LLM Integration & Claude API\nDescription: Manages integration with Anthropic's Claude API including SDK usage, model selection, and API interaction patterns. Handles the core AI functionality that powers rule generation from repository insights.\nKey Concepts: anthropic,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-progress-visualization",
+              "score": 0.024528301886792454,
+              "tokenCount": 90,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Progress Visualization & User Feedback\nDescription: Implements visual progress indicators including progress bars, countdown timers, and token count displays. Enhances user experience with real-time processing feedback and ETA calculations.\nKey Concepts: progress, visua"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-repository-processing",
+              "score": 0.022641509433962266,
+              "tokenCount": 93,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Repository Processing & Analysis\nDescription: Manages repository analysis workflows including local and remote repository handling, GitHub integration, and content extraction. Forms the input pipeline for rule generation from codebases.\nKey Concepts: repository, github,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-testing-infrastructure",
+              "score": 0.022641509433962266,
+              "tokenCount": 94,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Testing Infrastructure & Mock Systems\nDescription: Provides comprehensive testing infrastructure including mock API responses, test mode operations, and file system preservation during tests. Ensures reliable testing without external dependencies.\nKey Concepts: testing,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-token-management",
+              "score": 0.0169811320754717,
+              "tokenCount": 92,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Token Management & Cost Calculation\nDescription: Handles token counting, chunk sizing, and cost estimation for LLM operations. Provides user-facing cost calculations and confirmation dialogs to manage API usage expenses.\nKey Concepts: tokens, chunk, size, cost, calculat"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-rate-limiting",
+              "score": 0.0169811320754717,
+              "tokenCount": 101,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Rate Limiting & API Throttling\nDescription: Implements sophisticated rate limiting strategies for API interactions including configurable delays, chunk processing, and visual feedback. Ensures compliance with API limits while maintaining optimal processing speed.\nKey Co"
+            },
+            {
+              "type": "existing-rule",
+              "identifier": "existing-rule-2jo18e",
+              "score": 2,
+              "tokenCount": 883,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/quality/documentation-standards.rules.mdc",
+              "excerptSnippet": "---\ndescription: |\n  Enforces comprehensive documentation standards with a Markdown-first approach,\n  structured examples, and clear pattern communication for maintainable codebases.\n\n  Ensures consistency, readability, and accessibility across all documentation\n  and developer-f"
+            }
+          ],
+          "validationStatus": "passed"
+        },
+        {
+          "request": "Create a comprehensive markdown governance rule that enforces: (1) single H1 per document with blank lines before all headings; (2) fenced code blocks labeled with explicit language identifiers; (3) no duplicate heading titles; (4) TODO/FIXME stubs flagged for production docs; (5) glossary cross-references using mdc: links. Include valid and invalid examples for each requirement with explanations of why patterns matter.",
+          "action": "updated",
+          "targetRulePath": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/quality/documentation-standards.rules.mdc",
+          "provider": "mock",
+          "createdAt": "2025-11-12T09:48:11.813Z",
+          "runId": "run-2025-11-11T18-55-51-701Z",
+          "baseOutputDir": "rulefy_rules",
+          "existingRulePath": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/quality/documentation-standards.rules.mdc",
+          "inputTokens": 8267,
+          "outputTokens": 900,
+          "costUsd": 0,
+          "contextSources": [
+            {
+              "type": "categorized-rule",
+              "identifier": "category-documentation-standards",
+              "score": 1,
+              "tokenCount": 83,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Documentation Standards & Markdown\nDescription: Defines documentation requirements emphasizing Markdown preference and comprehensive example sections. Ensures clear communication of valid and invalid patterns in rule documentation.\nKey Concepts: documentation, markdown,"
+            },
+            {
+              "type": "aggregated-summary",
+              "identifier": "aggregation-summary",
+              "score": 0.660377358490566,
+              "tokenCount": 862,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/summary.md",
+              "excerptSnippet": "# Aggregated Repository Synthesis\n\nThis synthesis captures cross-cutting themes and architectural patterns from the Rulefy codebase analysis.\n\n## Documentation & Communication Standards\n\nThe project employs a documentation-first philosophy where Markdown serves as the primary med"
+            },
+            {
+              "type": "cluster",
+              "identifier": "cluster-cluster-doc-formatting",
+              "score": 0.4613207547169812,
+              "tokenCount": 67,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json",
+              "excerptSnippet": "Cluster cluster-doc-formatting: Documentation & Markdown Formatting\nSynopsis: Comprehensive markdown formatting rules including heading hierarchy, code fence labeling, and example patterns.\nKeywords: markdown, documentation, headings, code-blocks, spacing, examples\nHighlights:\n- "
+            },
+            {
+              "type": "chunk-insight",
+              "identifier": "chunk-cluster-doc-formatting-2",
+              "score": 0.380188679245283,
+              "tokenCount": 80,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json",
+              "excerptSnippet": "Chunk 2 (cursorrules_chunk_2_of_4.md)\nSummary: Formatting conventions for markdown content and code blocks\nDetails:\n- Add blank lines before headings for readability\n- Use language labels in code fences (typescript, bash, json, etc.)\n- Ensure consistent heading numbering within s"
+            },
+            {
+              "type": "chunk-insight",
+              "identifier": "chunk-cluster-doc-formatting-1",
+              "score": 0.35188679245283017,
+              "tokenCount": 94,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json",
+              "excerptSnippet": "Chunk 1 (cursorrules_chunk_1_of_4.md)\nSummary: Documentation practices emphasize Markdown-first approach with structured examples and YAML frontmatter\nDetails:\n- Use YAML frontmatter with description, globs, alwaysApply keys\n- Include both valid and invalid examples wrapped in <e"
+            },
+            {
+              "type": "chunk-insight",
+              "identifier": "chunk-cluster-llm-integration-4",
+              "score": 0.2009433962264151,
+              "tokenCount": 95,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json",
+              "excerptSnippet": "Chunk 4 (cursorrules_chunk_4_of_4.md)\nSummary: LLM integration patterns with cost controls and rate limiting\nDetails:\n- Calculate token counts using js-tiktoken before API calls\n- Display cost estimates and request confirmation for operations >$0.50\n- Implement configurable delay"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-cursor-rules-format",
+              "score": 0.19547169811320755,
+              "tokenCount": 105,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Cursor Rules Format & MDC Specification\nDescription: Defines the MDC file format specification for Cursor rules including FrontMatter YAML structure, rule types, and file reference syntax. Establishes the output format standards for generated rules.\nKey Concepts: cursor"
+            },
+            {
+              "type": "chunk-insight",
+              "identifier": "chunk-cluster-cli-workflow-3",
+              "score": 0.12547169811320755,
+              "tokenCount": 66,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json",
+              "excerptSnippet": "Chunk 3 (cursorrules_chunk_3_of_4.md)\nSummary: CLI command structure and workflow composition patterns\nDetails:\n- Commands operate independently through well-defined artifact formats\n- Run manifest tracks provenance and inter-run relationships\n- Commands support composition throu"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-code-quality",
+              "score": 0.10528301886792453,
+              "tokenCount": 99,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Code Quality & Linting Standards\nDescription: Enforces code quality standards including ESLint configuration, TypeScript practices, and style requirements. Maintains consistent code formatting with specific indentation and semicolon rules.\nKey Concepts: eslint, linting,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-cli-architecture",
+              "score": 0.07811320754716981,
+              "tokenCount": 94,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: CLI Architecture & Command Structure\nDescription: Defines the command-line interface architecture including command patterns, subcommands, and argument handling. Establishes the foundation for user interaction with the Rulefy tool through various command workflows.\nKey "
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-license-compliance",
+              "score": 0.07433962264150944,
+              "tokenCount": 71,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: License & Legal Requirements\nDescription: Manages MIT License compliance and copyright attribution requirements for contributions. Ensures proper legal framework for open-source collaboration and code usage.\nKey Concepts: license, mit, copyright, legal, attribution, com"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-repomix-integration",
+              "score": 0.0679245283018868,
+              "tokenCount": 93,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Repomix Tool Integration\nDescription: Integrates with Repomix for repository content packaging including dynamic command building, glob pattern management, and output directory handling. Bridges external tool capabilities with internal processing.\nKey Concepts: repomix,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-contributing-guidelines",
+              "score": 0.06679245283018868,
+              "tokenCount": 91,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Contributing Guidelines & Git Workflow\nDescription: Establishes contribution standards including Git commit message formats, PR workflows, and development setup procedures. Ensures consistent collaboration practices across contributors.\nKey Concepts: contributing, git, "
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-memory-optimization",
+              "score": 0.04981132075471698,
+              "tokenCount": 88,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Memory Optimization & Iterator Patterns\nDescription: Implements memory-efficient processing through iterator patterns and chunk-by-chunk processing. Optimizes resource usage for handling large repositories and extensive rule generation.\nKey Concepts: memory, optimizatio"
+            },
+            {
+              "type": "cluster",
+              "identifier": "cluster-cluster-cli-workflow",
+              "score": 0.03773584905660377,
+              "tokenCount": 43,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json",
+              "excerptSnippet": "Cluster cluster-cli-workflow: CLI Architecture & Workflow\nSynopsis: Command-driven architecture with versioned runs and manifest tracking.\nKeywords: cli, commands, workflow, runs, manifests\nHighlights:\n- [object Object]"
+            },
+            {
+              "type": "cluster",
+              "identifier": "cluster-cluster-llm-integration",
+              "score": 0.03773584905660377,
+              "tokenCount": 57,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json",
+              "excerptSnippet": "Cluster cluster-llm-integration: LLM Integration & Token Management\nSynopsis: Anthropic Claude API integration with cost estimation and rate limiting.\nKeywords: anthropic, claude, tokens, cost, rate-limiting\nHighlights:\n- [object Object]\n- [object Object]"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-output-management",
+              "score": 0.028301886792452834,
+              "tokenCount": 92,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Output Management & File Organization\nDescription: Handles output directory structure, file generation patterns, and temporary file management. Includes gitignore patterns and private cursor rules organization for clean project structure.\nKey Concepts: output, directory"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-llm-integration",
+              "score": 0.028301886792452834,
+              "tokenCount": 102,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: LLM Integration & Claude API\nDescription: Manages integration with Anthropic's Claude API including SDK usage, model selection, and API interaction patterns. Handles the core AI functionality that powers rule generation from repository insights.\nKey Concepts: anthropic,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-progress-visualization",
+              "score": 0.024528301886792454,
+              "tokenCount": 90,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Progress Visualization & User Feedback\nDescription: Implements visual progress indicators including progress bars, countdown timers, and token count displays. Enhances user experience with real-time processing feedback and ETA calculations.\nKey Concepts: progress, visua"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-repository-processing",
+              "score": 0.022641509433962266,
+              "tokenCount": 93,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Repository Processing & Analysis\nDescription: Manages repository analysis workflows including local and remote repository handling, GitHub integration, and content extraction. Forms the input pipeline for rule generation from codebases.\nKey Concepts: repository, github,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-testing-infrastructure",
+              "score": 0.022641509433962266,
+              "tokenCount": 94,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Testing Infrastructure & Mock Systems\nDescription: Provides comprehensive testing infrastructure including mock API responses, test mode operations, and file system preservation during tests. Ensures reliable testing without external dependencies.\nKey Concepts: testing,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-token-management",
+              "score": 0.0169811320754717,
+              "tokenCount": 92,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Token Management & Cost Calculation\nDescription: Handles token counting, chunk sizing, and cost estimation for LLM operations. Provides user-facing cost calculations and confirmation dialogs to manage API usage expenses.\nKey Concepts: tokens, chunk, size, cost, calculat"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-rate-limiting",
+              "score": 0.0169811320754717,
+              "tokenCount": 101,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Rate Limiting & API Throttling\nDescription: Implements sophisticated rate limiting strategies for API interactions including configurable delays, chunk processing, and visual feedback. Ensures compliance with API limits while maintaining optimal processing speed.\nKey Co"
+            },
+            {
+              "type": "existing-rule",
+              "identifier": "existing-rule-2jo18e",
+              "score": 2,
+              "tokenCount": 631,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/quality/documentation-standards.rules.mdc",
+              "excerptSnippet": "---\ndescription: |\n  Comprehensive markdown governance enforcing heading hierarchy, code fence\n  labeling, spacing conventions, and duplicate prevention. Ensures production-ready\n  documentation meets accessibility and maintainability standards.\n\n  Applies to all markdown files i"
+            }
+          ],
+          "validationStatus": "passed"
+        },
+        {
+          "request": "Create a comprehensive markdown governance rule that enforces: (1) single H1 per document with blank lines before all headings; (2) fenced code blocks labeled with explicit language identifiers; (3) no duplicate heading titles; (4) TODO/FIXME stubs flagged for production docs; (5) glossary cross-references using mdc: links. Include valid and invalid examples for each requirement with explanations of why patterns matter.",
+          "action": "updated",
+          "targetRulePath": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/quality/documentation-standards.rules.mdc",
+          "provider": "claude-opus-4-1-20250805",
+          "createdAt": "2025-11-12T09:53:51.424Z",
+          "runId": "run-2025-11-11T18-55-51-701Z",
+          "baseOutputDir": "rulefy_rules",
+          "existingRulePath": "rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/quality/documentation-standards.rules.mdc",
+          "inputTokens": 5611,
+          "outputTokens": 1800,
+          "costUsd": 0.022233000000000003,
+          "contextSources": [
+            {
+              "type": "categorized-rule",
+              "identifier": "category-documentation-standards",
+              "score": 1,
+              "tokenCount": 83,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Documentation Standards & Markdown\nDescription: Defines documentation requirements emphasizing Markdown preference and comprehensive example sections. Ensures clear communication of valid and invalid patterns in rule documentation.\nKey Concepts: documentation, markdown,"
+            },
+            {
+              "type": "aggregated-summary",
+              "identifier": "aggregation-summary",
+              "score": 0.660377358490566,
+              "tokenCount": 862,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/summary.md",
+              "excerptSnippet": "# Aggregated Repository Synthesis\n\nThis synthesis captures cross-cutting themes and architectural patterns from the Rulefy codebase analysis.\n\n## Documentation & Communication Standards\n\nThe project employs a documentation-first philosophy where Markdown serves as the primary med"
+            },
+            {
+              "type": "cluster",
+              "identifier": "cluster-cluster-doc-formatting",
+              "score": 0.4613207547169812,
+              "tokenCount": 67,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json",
+              "excerptSnippet": "Cluster cluster-doc-formatting: Documentation & Markdown Formatting\nSynopsis: Comprehensive markdown formatting rules including heading hierarchy, code fence labeling, and example patterns.\nKeywords: markdown, documentation, headings, code-blocks, spacing, examples\nHighlights:\n- "
+            },
+            {
+              "type": "chunk-insight",
+              "identifier": "chunk-cluster-doc-formatting-2",
+              "score": 0.380188679245283,
+              "tokenCount": 80,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json",
+              "excerptSnippet": "Chunk 2 (cursorrules_chunk_2_of_4.md)\nSummary: Formatting conventions for markdown content and code blocks\nDetails:\n- Add blank lines before headings for readability\n- Use language labels in code fences (typescript, bash, json, etc.)\n- Ensure consistent heading numbering within s"
+            },
+            {
+              "type": "chunk-insight",
+              "identifier": "chunk-cluster-doc-formatting-1",
+              "score": 0.35188679245283017,
+              "tokenCount": 94,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json",
+              "excerptSnippet": "Chunk 1 (cursorrules_chunk_1_of_4.md)\nSummary: Documentation practices emphasize Markdown-first approach with structured examples and YAML frontmatter\nDetails:\n- Use YAML frontmatter with description, globs, alwaysApply keys\n- Include both valid and invalid examples wrapped in <e"
+            },
+            {
+              "type": "chunk-insight",
+              "identifier": "chunk-cluster-llm-integration-4",
+              "score": 0.2009433962264151,
+              "tokenCount": 95,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json",
+              "excerptSnippet": "Chunk 4 (cursorrules_chunk_4_of_4.md)\nSummary: LLM integration patterns with cost controls and rate limiting\nDetails:\n- Calculate token counts using js-tiktoken before API calls\n- Display cost estimates and request confirmation for operations >$0.50\n- Implement configurable delay"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-cursor-rules-format",
+              "score": 0.19547169811320755,
+              "tokenCount": 105,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Cursor Rules Format & MDC Specification\nDescription: Defines the MDC file format specification for Cursor rules including FrontMatter YAML structure, rule types, and file reference syntax. Establishes the output format standards for generated rules.\nKey Concepts: cursor"
+            },
+            {
+              "type": "chunk-insight",
+              "identifier": "chunk-cluster-cli-workflow-3",
+              "score": 0.12547169811320755,
+              "tokenCount": 66,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json",
+              "excerptSnippet": "Chunk 3 (cursorrules_chunk_3_of_4.md)\nSummary: CLI command structure and workflow composition patterns\nDetails:\n- Commands operate independently through well-defined artifact formats\n- Run manifest tracks provenance and inter-run relationships\n- Commands support composition throu"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-code-quality",
+              "score": 0.10528301886792453,
+              "tokenCount": 99,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Code Quality & Linting Standards\nDescription: Enforces code quality standards including ESLint configuration, TypeScript practices, and style requirements. Maintains consistent code formatting with specific indentation and semicolon rules.\nKey Concepts: eslint, linting,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-cli-architecture",
+              "score": 0.07811320754716981,
+              "tokenCount": 94,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: CLI Architecture & Command Structure\nDescription: Defines the command-line interface architecture including command patterns, subcommands, and argument handling. Establishes the foundation for user interaction with the Rulefy tool through various command workflows.\nKey "
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-license-compliance",
+              "score": 0.07433962264150944,
+              "tokenCount": 71,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: License & Legal Requirements\nDescription: Manages MIT License compliance and copyright attribution requirements for contributions. Ensures proper legal framework for open-source collaboration and code usage.\nKey Concepts: license, mit, copyright, legal, attribution, com"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-repomix-integration",
+              "score": 0.0679245283018868,
+              "tokenCount": 93,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Repomix Tool Integration\nDescription: Integrates with Repomix for repository content packaging including dynamic command building, glob pattern management, and output directory handling. Bridges external tool capabilities with internal processing.\nKey Concepts: repomix,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-contributing-guidelines",
+              "score": 0.06679245283018868,
+              "tokenCount": 91,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Contributing Guidelines & Git Workflow\nDescription: Establishes contribution standards including Git commit message formats, PR workflows, and development setup procedures. Ensures consistent collaboration practices across contributors.\nKey Concepts: contributing, git, "
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-memory-optimization",
+              "score": 0.04981132075471698,
+              "tokenCount": 88,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Memory Optimization & Iterator Patterns\nDescription: Implements memory-efficient processing through iterator patterns and chunk-by-chunk processing. Optimizes resource usage for handling large repositories and extensive rule generation.\nKey Concepts: memory, optimizatio"
+            },
+            {
+              "type": "cluster",
+              "identifier": "cluster-cluster-cli-workflow",
+              "score": 0.03773584905660377,
+              "tokenCount": 43,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json",
+              "excerptSnippet": "Cluster cluster-cli-workflow: CLI Architecture & Workflow\nSynopsis: Command-driven architecture with versioned runs and manifest tracking.\nKeywords: cli, commands, workflow, runs, manifests\nHighlights:\n- [object Object]"
+            },
+            {
+              "type": "cluster",
+              "identifier": "cluster-cluster-llm-integration",
+              "score": 0.03773584905660377,
+              "tokenCount": 57,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json",
+              "excerptSnippet": "Cluster cluster-llm-integration: LLM Integration & Token Management\nSynopsis: Anthropic Claude API integration with cost estimation and rate limiting.\nKeywords: anthropic, claude, tokens, cost, rate-limiting\nHighlights:\n- [object Object]\n- [object Object]"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-output-management",
+              "score": 0.028301886792452834,
+              "tokenCount": 92,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Output Management & File Organization\nDescription: Handles output directory structure, file generation patterns, and temporary file management. Includes gitignore patterns and private cursor rules organization for clean project structure.\nKey Concepts: output, directory"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-llm-integration",
+              "score": 0.028301886792452834,
+              "tokenCount": 102,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: LLM Integration & Claude API\nDescription: Manages integration with Anthropic's Claude API including SDK usage, model selection, and API interaction patterns. Handles the core AI functionality that powers rule generation from repository insights.\nKey Concepts: anthropic,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-progress-visualization",
+              "score": 0.024528301886792454,
+              "tokenCount": 90,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Progress Visualization & User Feedback\nDescription: Implements visual progress indicators including progress bars, countdown timers, and token count displays. Enhances user experience with real-time processing feedback and ETA calculations.\nKey Concepts: progress, visua"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-repository-processing",
+              "score": 0.022641509433962266,
+              "tokenCount": 93,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Repository Processing & Analysis\nDescription: Manages repository analysis workflows including local and remote repository handling, GitHub integration, and content extraction. Forms the input pipeline for rule generation from codebases.\nKey Concepts: repository, github,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-testing-infrastructure",
+              "score": 0.022641509433962266,
+              "tokenCount": 94,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Testing Infrastructure & Mock Systems\nDescription: Provides comprehensive testing infrastructure including mock API responses, test mode operations, and file system preservation during tests. Ensures reliable testing without external dependencies.\nKey Concepts: testing,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-token-management",
+              "score": 0.0169811320754717,
+              "tokenCount": 92,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Token Management & Cost Calculation\nDescription: Handles token counting, chunk sizing, and cost estimation for LLM operations. Provides user-facing cost calculations and confirmation dialogs to manage API usage expenses.\nKey Concepts: tokens, chunk, size, cost, calculat"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-rate-limiting",
+              "score": 0.0169811320754717,
+              "tokenCount": 101,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Rate Limiting & API Throttling\nDescription: Implements sophisticated rate limiting strategies for API interactions including configurable delays, chunk processing, and visual feedback. Ensures compliance with API limits while maintaining optimal processing speed.\nKey Co"
+            },
+            {
+              "type": "existing-rule",
+              "identifier": "existing-rule-2jo18e",
+              "score": 2,
+              "tokenCount": 631,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/quality/documentation-standards.rules.mdc",
+              "excerptSnippet": "---\ndescription: |\n  Comprehensive markdown governance enforcing heading hierarchy, code fence\n  labeling, spacing conventions, and duplicate prevention. Ensures production-ready\n  documentation meets accessibility and maintainability standards.\n\n  Applies to all markdown files i"
+            }
+          ],
+          "validationStatus": "passed"
+        },
+        {
+          "request": "Create an Atuin runbook development rule covering core practices, block usage, templating, collaboration, and security",
+          "action": "created",
+          "targetRulePath": "rulefy_rules/run-2025-11-11T18-55-51-701Z/prompted/prompt-2025-11-13T12-20-43-704Z-create-an-atuin-runbook-development-rule-coverin/rule.rules.mdc",
+          "provider": "claude-opus-4-1-20250805",
+          "createdAt": "2025-11-13T12:20:43.720Z",
+          "runId": "run-2025-11-11T18-55-51-701Z",
+          "baseOutputDir": "rulefy_rules",
+          "inputTokens": 5393,
+          "outputTokens": 1800,
+          "costUsd": 0.021579,
+          "contextSources": [
+            {
+              "type": "spec-segment",
+              "identifier": "spec-atuin-desktop-doc-0064",
+              "score": 0.9964285714285714,
+              "tokenCount": 66,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_specs/atuin-desktop/segments/doc-0064.md",
+              "excerptSnippet": "All input fields are first rendered by the templating system, allowing you to use variables in your queries and connection parameters.\n\n SELECT * FROM users WHERE created_at > '{{var.start_date}}' \nAND department = '{{var.department}}';\n Use template variables to create flexible "
+            },
+            {
+              "type": "spec-segment",
+              "identifier": "spec-atuin-desktop-doc-0003",
+              "score": 0.8535714285714286,
+              "tokenCount": 67,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_specs/atuin-desktop/segments/doc-0003.md",
+              "excerptSnippet": "Atuin Desktop bridges the gap between documentation and automation. Create executable runbooks that combine rich documentation with live database queries, API calls, scripts, and terminal sessions - all in a collaborative, block-based editor.\n\n Early Beta\n\n We're still in early b"
+            },
+            {
+              "type": "spec-segment",
+              "identifier": "spec-atuin-desktop-doc-0004",
+              "score": 0.8250000000000001,
+              "tokenCount": 85,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_specs/atuin-desktop/segments/doc-0004.md",
+              "excerptSnippet": "From Terminal to Team Workflow Stop copy-pasting commands from docs. Build runbooks that execute database queries, run scripts, make API calls, and manage infrastructure - then share them with your team.\n\n Intuitive Block-Based Editor Drag, drop, and rearrange content with a flex"
+            },
+            {
+              "type": "spec-segment",
+              "identifier": "spec-atuin-desktop-doc-0053",
+              "score": 0.825,
+              "tokenCount": 63,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_specs/atuin-desktop/segments/doc-0053.md",
+              "excerptSnippet": "Consider using secrets for sensitive connection parameters like passwords to avoid storing credentials in plain text.\n\n Security Best Practices\n\n  - Never hardcode database passwords in runbooks\n - Use read-only users for analytics queries\n - Consider IP whitelisting for producti"
+            },
+            {
+              "type": "spec-segment",
+              "identifier": "spec-atuin-desktop-doc-0058",
+              "score": 0.7964285714285715,
+              "tokenCount": 64,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_specs/atuin-desktop/segments/doc-0058.md",
+              "excerptSnippet": "All input fields are first rendered by the templating system, allowing you to use variables in your queries and connection parameters.\n\n SELECT * FROM users WHERE status = '{{var.user_status}}' \nAND created_date > '{{var.start_date}}';\n Use template variables to make your queries"
+            },
+            {
+              "type": "spec-segment",
+              "identifier": "spec-atuin-desktop-doc-0122",
+              "score": 0.7964285714285715,
+              "tokenCount": 75,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_specs/atuin-desktop/segments/doc-0122.md",
+              "excerptSnippet": "All input fields are first rendered by the templating system, allowing for flexible configuration. When combined with the script block, we can access local credentials to interact with APIs securely.\n\n HTTP responses can be captured as variables and used in subsequent blocks for "
+            },
+            {
+              "type": "aggregated-summary",
+              "identifier": "aggregation-summary",
+              "score": 0.2857142857142857,
+              "tokenCount": 862,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/summary.md",
+              "excerptSnippet": "# Aggregated Repository Synthesis\n\nThis synthesis captures cross-cutting themes and architectural patterns from the Rulefy codebase analysis.\n\n## Documentation & Communication Standards\n\nThe project employs a documentation-first philosophy where Markdown serves as the primary med"
+            },
+            {
+              "type": "cluster",
+              "identifier": "cluster-cluster-doc-formatting",
+              "score": 0.21428571428571427,
+              "tokenCount": 67,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json",
+              "excerptSnippet": "Cluster cluster-doc-formatting: Documentation & Markdown Formatting\nSynopsis: Comprehensive markdown formatting rules including heading hierarchy, code fence labeling, and example patterns.\nKeywords: markdown, documentation, headings, code-blocks, spacing, examples\nHighlights:\n- "
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-documentation-standards",
+              "score": 0.19727891156462582,
+              "tokenCount": 83,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Documentation Standards & Markdown\nDescription: Defines documentation requirements emphasizing Markdown preference and comprehensive example sections. Ensures clear communication of valid and invalid patterns in rule documentation.\nKey Concepts: documentation, markdown,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-output-management",
+              "score": 0.1972789115646258,
+              "tokenCount": 92,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Output Management & File Organization\nDescription: Handles output directory structure, file generation patterns, and temporary file management. Includes gitignore patterns and private cursor rules organization for clean project structure.\nKey Concepts: output, directory"
+            },
+            {
+              "type": "chunk-insight",
+              "identifier": "chunk-cluster-doc-formatting-2",
+              "score": 0.19285714285714284,
+              "tokenCount": 80,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json",
+              "excerptSnippet": "Chunk 2 (cursorrules_chunk_2_of_4.md)\nSummary: Formatting conventions for markdown content and code blocks\nDetails:\n- Add blank lines before headings for readability\n- Use language labels in code fences (typescript, bash, json, etc.)\n- Ensure consistent heading numbering within s"
+            },
+            {
+              "type": "chunk-insight",
+              "identifier": "chunk-cluster-doc-formatting-1",
+              "score": 0.19285714285714284,
+              "tokenCount": 94,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json",
+              "excerptSnippet": "Chunk 1 (cursorrules_chunk_1_of_4.md)\nSummary: Documentation practices emphasize Markdown-first approach with structured examples and YAML frontmatter\nDetails:\n- Use YAML frontmatter with description, globs, alwaysApply keys\n- Include both valid and invalid examples wrapped in <e"
+            },
+            {
+              "type": "chunk-insight",
+              "identifier": "chunk-cluster-llm-integration-4",
+              "score": 0.19285714285714284,
+              "tokenCount": 95,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json",
+              "excerptSnippet": "Chunk 4 (cursorrules_chunk_4_of_4.md)\nSummary: LLM integration patterns with cost controls and rate limiting\nDetails:\n- Calculate token counts using js-tiktoken before API calls\n- Display cost estimates and request confirmation for operations >$0.50\n- Implement configurable delay"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-code-quality",
+              "score": 0.1768707482993197,
+              "tokenCount": 99,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Code Quality & Linting Standards\nDescription: Enforces code quality standards including ESLint configuration, TypeScript practices, and style requirements. Maintains consistent code formatting with specific indentation and semicolon rules.\nKey Concepts: eslint, linting,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-license-compliance",
+              "score": 0.16666666666666663,
+              "tokenCount": 71,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: License & Legal Requirements\nDescription: Manages MIT License compliance and copyright attribution requirements for contributions. Ensures proper legal framework for open-source collaboration and code usage.\nKey Concepts: license, mit, copyright, legal, attribution, com"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-contributing-guidelines",
+              "score": 0.16666666666666663,
+              "tokenCount": 91,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Contributing Guidelines & Git Workflow\nDescription: Establishes contribution standards including Git commit message formats, PR workflows, and development setup procedures. Ensures consistent collaboration practices across contributors.\nKey Concepts: contributing, git, "
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-token-management",
+              "score": 0.13945578231292516,
+              "tokenCount": 92,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Token Management & Cost Calculation\nDescription: Handles token counting, chunk sizing, and cost estimation for LLM operations. Provides user-facing cost calculations and confirmation dialogs to manage API usage expenses.\nKey Concepts: tokens, chunk, size, cost, calculat"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-llm-integration",
+              "score": 0.13605442176870747,
+              "tokenCount": 102,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: LLM Integration & Claude API\nDescription: Manages integration with Anthropic's Claude API including SDK usage, model selection, and API interaction patterns. Handles the core AI functionality that powers rule generation from repository insights.\nKey Concepts: anthropic,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-cursor-rules-format",
+              "score": 0.12925170068027209,
+              "tokenCount": 105,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Cursor Rules Format & MDC Specification\nDescription: Defines the MDC file format specification for Cursor rules including FrontMatter YAML structure, rule types, and file reference syntax. Establishes the output format standards for generated rules.\nKey Concepts: cursor"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-progress-visualization",
+              "score": 0.1258503401360544,
+              "tokenCount": 90,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Progress Visualization & User Feedback\nDescription: Implements visual progress indicators including progress bars, countdown timers, and token count displays. Enhances user experience with real-time processing feedback and ETA calculations.\nKey Concepts: progress, visua"
+            },
+            {
+              "type": "chunk-insight",
+              "identifier": "chunk-cluster-cli-workflow-3",
+              "score": 0.12142857142857143,
+              "tokenCount": 66,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json",
+              "excerptSnippet": "Chunk 3 (cursorrules_chunk_3_of_4.md)\nSummary: CLI command structure and workflow composition patterns\nDetails:\n- Commands operate independently through well-defined artifact formats\n- Run manifest tracks provenance and inter-run relationships\n- Commands support composition throu"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-memory-optimization",
+              "score": 0.10884353741496597,
+              "tokenCount": 88,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Memory Optimization & Iterator Patterns\nDescription: Implements memory-efficient processing through iterator patterns and chunk-by-chunk processing. Optimizes resource usage for handling large repositories and extensive rule generation.\nKey Concepts: memory, optimizatio"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-repomix-integration",
+              "score": 0.08843537414965985,
+              "tokenCount": 93,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Repomix Tool Integration\nDescription: Integrates with Repomix for repository content packaging including dynamic command building, glob pattern management, and output directory handling. Bridges external tool capabilities with internal processing.\nKey Concepts: repomix,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-testing-infrastructure",
+              "score": 0.08843537414965985,
+              "tokenCount": 94,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Testing Infrastructure & Mock Systems\nDescription: Provides comprehensive testing infrastructure including mock API responses, test mode operations, and file system preservation during tests. Ensures reliable testing without external dependencies.\nKey Concepts: testing,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-repository-processing",
+              "score": 0.07823129251700679,
+              "tokenCount": 93,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Repository Processing & Analysis\nDescription: Manages repository analysis workflows including local and remote repository handling, GitHub integration, and content extraction. Forms the input pipeline for rule generation from codebases.\nKey Concepts: repository, github,"
+            },
+            {
+              "type": "cluster",
+              "identifier": "cluster-cluster-cli-workflow",
+              "score": 0.07142857142857142,
+              "tokenCount": 43,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json",
+              "excerptSnippet": "Cluster cluster-cli-workflow: CLI Architecture & Workflow\nSynopsis: Command-driven architecture with versioned runs and manifest tracking.\nKeywords: cli, commands, workflow, runs, manifests\nHighlights:\n- [object Object]"
+            },
+            {
+              "type": "cluster",
+              "identifier": "cluster-cluster-llm-integration",
+              "score": 0.07142857142857142,
+              "tokenCount": 57,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json",
+              "excerptSnippet": "Cluster cluster-llm-integration: LLM Integration & Token Management\nSynopsis: Anthropic Claude API integration with cost estimation and rate limiting.\nKeywords: anthropic, claude, tokens, cost, rate-limiting\nHighlights:\n- [object Object]\n- [object Object]"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-rate-limiting",
+              "score": 0.06802721088435373,
+              "tokenCount": 101,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Rate Limiting & API Throttling\nDescription: Implements sophisticated rate limiting strategies for API interactions including configurable delays, chunk processing, and visual feedback. Ensures compliance with API limits while maintaining optimal processing speed.\nKey Co"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-cli-architecture",
+              "score": 0.04081632653061224,
+              "tokenCount": 94,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: CLI Architecture & Command Structure\nDescription: Defines the command-line interface architecture including command patterns, subcommands, and argument handling. Establishes the foundation for user interaction with the Rulefy tool through various command workflows.\nKey "
+            }
+          ],
+          "validationStatus": "passed",
+          "validationIssues": [
+            "Warning: Missing required section heading \"Anti-patterns\" from seed guidance.",
+            "Warning: Missing required section heading \"Spec Overview\" from seed guidance."
+          ],
+          "seedGuidanceId": "spec/atuin-desktop",
+          "critiqueOutcome": "pass",
+          "specId": "atuin-desktop",
+          "specSegments": [
+            "doc-0064",
+            "doc-0003",
+            "doc-0004",
+            "doc-0053",
+            "doc-0058",
+            "doc-0122"
+          ],
+          "specGuidanceId": "spec/atuin-desktop"
+        },
+        {
+          "request": "Create an Atuin runbook development rule covering core practices, block usage, templating, collaboration, and security",
+          "action": "created",
+          "targetRulePath": "rulefy_rules/run-2025-11-11T18-55-51-701Z/prompted/prompt-2025-11-13T12-32-16-464Z-create-an-atuin-runbook-development-rule-coverin/rule.rules.mdc",
+          "provider": "claude-opus-4-1-20250805",
+          "createdAt": "2025-11-13T12:32:16.473Z",
+          "runId": "run-2025-11-11T18-55-51-701Z",
+          "baseOutputDir": "rulefy_rules",
+          "inputTokens": 5393,
+          "outputTokens": 2400,
+          "costUsd": 0.023378999999999997,
+          "contextSources": [
+            {
+              "type": "spec-segment",
+              "identifier": "spec-atuin-desktop-doc-0064",
+              "score": 0.9964285714285714,
+              "tokenCount": 66,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_specs/atuin-desktop/segments/doc-0064.md",
+              "excerptSnippet": "All input fields are first rendered by the templating system, allowing you to use variables in your queries and connection parameters.\n\n SELECT * FROM users WHERE created_at > '{{var.start_date}}' \nAND department = '{{var.department}}';\n Use template variables to create flexible "
+            },
+            {
+              "type": "spec-segment",
+              "identifier": "spec-atuin-desktop-doc-0003",
+              "score": 0.8535714285714286,
+              "tokenCount": 67,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_specs/atuin-desktop/segments/doc-0003.md",
+              "excerptSnippet": "Atuin Desktop bridges the gap between documentation and automation. Create executable runbooks that combine rich documentation with live database queries, API calls, scripts, and terminal sessions - all in a collaborative, block-based editor.\n\n Early Beta\n\n We're still in early b"
+            },
+            {
+              "type": "spec-segment",
+              "identifier": "spec-atuin-desktop-doc-0004",
+              "score": 0.8250000000000001,
+              "tokenCount": 85,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_specs/atuin-desktop/segments/doc-0004.md",
+              "excerptSnippet": "From Terminal to Team Workflow Stop copy-pasting commands from docs. Build runbooks that execute database queries, run scripts, make API calls, and manage infrastructure - then share them with your team.\n\n Intuitive Block-Based Editor Drag, drop, and rearrange content with a flex"
+            },
+            {
+              "type": "spec-segment",
+              "identifier": "spec-atuin-desktop-doc-0053",
+              "score": 0.825,
+              "tokenCount": 63,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_specs/atuin-desktop/segments/doc-0053.md",
+              "excerptSnippet": "Consider using secrets for sensitive connection parameters like passwords to avoid storing credentials in plain text.\n\n Security Best Practices\n\n  - Never hardcode database passwords in runbooks\n - Use read-only users for analytics queries\n - Consider IP whitelisting for producti"
+            },
+            {
+              "type": "spec-segment",
+              "identifier": "spec-atuin-desktop-doc-0058",
+              "score": 0.7964285714285715,
+              "tokenCount": 64,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_specs/atuin-desktop/segments/doc-0058.md",
+              "excerptSnippet": "All input fields are first rendered by the templating system, allowing you to use variables in your queries and connection parameters.\n\n SELECT * FROM users WHERE status = '{{var.user_status}}' \nAND created_date > '{{var.start_date}}';\n Use template variables to make your queries"
+            },
+            {
+              "type": "spec-segment",
+              "identifier": "spec-atuin-desktop-doc-0122",
+              "score": 0.7964285714285715,
+              "tokenCount": 75,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_specs/atuin-desktop/segments/doc-0122.md",
+              "excerptSnippet": "All input fields are first rendered by the templating system, allowing for flexible configuration. When combined with the script block, we can access local credentials to interact with APIs securely.\n\n HTTP responses can be captured as variables and used in subsequent blocks for "
+            },
+            {
+              "type": "aggregated-summary",
+              "identifier": "aggregation-summary",
+              "score": 0.2857142857142857,
+              "tokenCount": 862,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/summary.md",
+              "excerptSnippet": "# Aggregated Repository Synthesis\n\nThis synthesis captures cross-cutting themes and architectural patterns from the Rulefy codebase analysis.\n\n## Documentation & Communication Standards\n\nThe project employs a documentation-first philosophy where Markdown serves as the primary med"
+            },
+            {
+              "type": "cluster",
+              "identifier": "cluster-cluster-doc-formatting",
+              "score": 0.21428571428571427,
+              "tokenCount": 67,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json",
+              "excerptSnippet": "Cluster cluster-doc-formatting: Documentation & Markdown Formatting\nSynopsis: Comprehensive markdown formatting rules including heading hierarchy, code fence labeling, and example patterns.\nKeywords: markdown, documentation, headings, code-blocks, spacing, examples\nHighlights:\n- "
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-documentation-standards",
+              "score": 0.19727891156462582,
+              "tokenCount": 83,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Documentation Standards & Markdown\nDescription: Defines documentation requirements emphasizing Markdown preference and comprehensive example sections. Ensures clear communication of valid and invalid patterns in rule documentation.\nKey Concepts: documentation, markdown,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-output-management",
+              "score": 0.1972789115646258,
+              "tokenCount": 92,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Output Management & File Organization\nDescription: Handles output directory structure, file generation patterns, and temporary file management. Includes gitignore patterns and private cursor rules organization for clean project structure.\nKey Concepts: output, directory"
+            },
+            {
+              "type": "chunk-insight",
+              "identifier": "chunk-cluster-doc-formatting-2",
+              "score": 0.19285714285714284,
+              "tokenCount": 80,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json",
+              "excerptSnippet": "Chunk 2 (cursorrules_chunk_2_of_4.md)\nSummary: Formatting conventions for markdown content and code blocks\nDetails:\n- Add blank lines before headings for readability\n- Use language labels in code fences (typescript, bash, json, etc.)\n- Ensure consistent heading numbering within s"
+            },
+            {
+              "type": "chunk-insight",
+              "identifier": "chunk-cluster-doc-formatting-1",
+              "score": 0.19285714285714284,
+              "tokenCount": 94,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json",
+              "excerptSnippet": "Chunk 1 (cursorrules_chunk_1_of_4.md)\nSummary: Documentation practices emphasize Markdown-first approach with structured examples and YAML frontmatter\nDetails:\n- Use YAML frontmatter with description, globs, alwaysApply keys\n- Include both valid and invalid examples wrapped in <e"
+            },
+            {
+              "type": "chunk-insight",
+              "identifier": "chunk-cluster-llm-integration-4",
+              "score": 0.19285714285714284,
+              "tokenCount": 95,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json",
+              "excerptSnippet": "Chunk 4 (cursorrules_chunk_4_of_4.md)\nSummary: LLM integration patterns with cost controls and rate limiting\nDetails:\n- Calculate token counts using js-tiktoken before API calls\n- Display cost estimates and request confirmation for operations >$0.50\n- Implement configurable delay"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-code-quality",
+              "score": 0.1768707482993197,
+              "tokenCount": 99,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Code Quality & Linting Standards\nDescription: Enforces code quality standards including ESLint configuration, TypeScript practices, and style requirements. Maintains consistent code formatting with specific indentation and semicolon rules.\nKey Concepts: eslint, linting,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-license-compliance",
+              "score": 0.16666666666666663,
+              "tokenCount": 71,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: License & Legal Requirements\nDescription: Manages MIT License compliance and copyright attribution requirements for contributions. Ensures proper legal framework for open-source collaboration and code usage.\nKey Concepts: license, mit, copyright, legal, attribution, com"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-contributing-guidelines",
+              "score": 0.16666666666666663,
+              "tokenCount": 91,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Contributing Guidelines & Git Workflow\nDescription: Establishes contribution standards including Git commit message formats, PR workflows, and development setup procedures. Ensures consistent collaboration practices across contributors.\nKey Concepts: contributing, git, "
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-token-management",
+              "score": 0.13945578231292516,
+              "tokenCount": 92,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Token Management & Cost Calculation\nDescription: Handles token counting, chunk sizing, and cost estimation for LLM operations. Provides user-facing cost calculations and confirmation dialogs to manage API usage expenses.\nKey Concepts: tokens, chunk, size, cost, calculat"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-llm-integration",
+              "score": 0.13605442176870747,
+              "tokenCount": 102,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: LLM Integration & Claude API\nDescription: Manages integration with Anthropic's Claude API including SDK usage, model selection, and API interaction patterns. Handles the core AI functionality that powers rule generation from repository insights.\nKey Concepts: anthropic,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-cursor-rules-format",
+              "score": 0.12925170068027209,
+              "tokenCount": 105,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Cursor Rules Format & MDC Specification\nDescription: Defines the MDC file format specification for Cursor rules including FrontMatter YAML structure, rule types, and file reference syntax. Establishes the output format standards for generated rules.\nKey Concepts: cursor"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-progress-visualization",
+              "score": 0.1258503401360544,
+              "tokenCount": 90,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Progress Visualization & User Feedback\nDescription: Implements visual progress indicators including progress bars, countdown timers, and token count displays. Enhances user experience with real-time processing feedback and ETA calculations.\nKey Concepts: progress, visua"
+            },
+            {
+              "type": "chunk-insight",
+              "identifier": "chunk-cluster-cli-workflow-3",
+              "score": 0.12142857142857143,
+              "tokenCount": 66,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json",
+              "excerptSnippet": "Chunk 3 (cursorrules_chunk_3_of_4.md)\nSummary: CLI command structure and workflow composition patterns\nDetails:\n- Commands operate independently through well-defined artifact formats\n- Run manifest tracks provenance and inter-run relationships\n- Commands support composition throu"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-memory-optimization",
+              "score": 0.10884353741496597,
+              "tokenCount": 88,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Memory Optimization & Iterator Patterns\nDescription: Implements memory-efficient processing through iterator patterns and chunk-by-chunk processing. Optimizes resource usage for handling large repositories and extensive rule generation.\nKey Concepts: memory, optimizatio"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-repomix-integration",
+              "score": 0.08843537414965985,
+              "tokenCount": 93,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Repomix Tool Integration\nDescription: Integrates with Repomix for repository content packaging including dynamic command building, glob pattern management, and output directory handling. Bridges external tool capabilities with internal processing.\nKey Concepts: repomix,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-testing-infrastructure",
+              "score": 0.08843537414965985,
+              "tokenCount": 94,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Testing Infrastructure & Mock Systems\nDescription: Provides comprehensive testing infrastructure including mock API responses, test mode operations, and file system preservation during tests. Ensures reliable testing without external dependencies.\nKey Concepts: testing,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-repository-processing",
+              "score": 0.07823129251700679,
+              "tokenCount": 93,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Repository Processing & Analysis\nDescription: Manages repository analysis workflows including local and remote repository handling, GitHub integration, and content extraction. Forms the input pipeline for rule generation from codebases.\nKey Concepts: repository, github,"
+            },
+            {
+              "type": "cluster",
+              "identifier": "cluster-cluster-cli-workflow",
+              "score": 0.07142857142857142,
+              "tokenCount": 43,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json",
+              "excerptSnippet": "Cluster cluster-cli-workflow: CLI Architecture & Workflow\nSynopsis: Command-driven architecture with versioned runs and manifest tracking.\nKeywords: cli, commands, workflow, runs, manifests\nHighlights:\n- [object Object]"
+            },
+            {
+              "type": "cluster",
+              "identifier": "cluster-cluster-llm-integration",
+              "score": 0.07142857142857142,
+              "tokenCount": 57,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json",
+              "excerptSnippet": "Cluster cluster-llm-integration: LLM Integration & Token Management\nSynopsis: Anthropic Claude API integration with cost estimation and rate limiting.\nKeywords: anthropic, claude, tokens, cost, rate-limiting\nHighlights:\n- [object Object]\n- [object Object]"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-rate-limiting",
+              "score": 0.06802721088435373,
+              "tokenCount": 101,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Rate Limiting & API Throttling\nDescription: Implements sophisticated rate limiting strategies for API interactions including configurable delays, chunk processing, and visual feedback. Ensures compliance with API limits while maintaining optimal processing speed.\nKey Co"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-cli-architecture",
+              "score": 0.04081632653061224,
+              "tokenCount": 94,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: CLI Architecture & Command Structure\nDescription: Defines the command-line interface architecture including command patterns, subcommands, and argument handling. Establishes the foundation for user interaction with the Rulefy tool through various command workflows.\nKey "
+            }
+          ],
+          "validationStatus": "passed",
+          "validationIssues": [
+            "Warning: Rule output appears truncated (mismatched code fences). Consider increasing --max-output-tokens or reducing context.",
+            "Warning: Missing required section heading \"Spec Overview\" from seed guidance.",
+            "Warning: Rule should reference the source specification \"Atuin Desktop Spec\"."
+          ],
+          "seedGuidanceId": "spec/atuin-desktop",
+          "critiqueOutcome": "pass",
+          "specId": "atuin-desktop",
+          "specSegments": [
+            "doc-0064",
+            "doc-0003",
+            "doc-0004",
+            "doc-0053",
+            "doc-0058",
+            "doc-0122"
+          ],
+          "specGuidanceId": "spec/atuin-desktop"
+        },
+        {
+          "request": "Create an Atuin runbook development rule covering core practices, block usage, templating, collaboration, and security",
+          "action": "created",
+          "targetRulePath": "rulefy_rules/run-2025-11-11T18-55-51-701Z/prompted/prompt-2025-11-13T12-37-40-756Z-create-an-atuin-runbook-development-rule-coverin/rule.rules.mdc",
+          "provider": "claude-opus-4-1-20250805",
+          "createdAt": "2025-11-13T12:37:40.762Z",
+          "runId": "run-2025-11-11T18-55-51-701Z",
+          "baseOutputDir": "rulefy_rules",
+          "inputTokens": 5393,
+          "outputTokens": 2140,
+          "costUsd": 0.022599,
+          "contextSources": [
+            {
+              "type": "spec-segment",
+              "identifier": "spec-atuin-desktop-doc-0064",
+              "score": 0.9964285714285714,
+              "tokenCount": 66,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_specs/atuin-desktop/segments/doc-0064.md",
+              "excerptSnippet": "All input fields are first rendered by the templating system, allowing you to use variables in your queries and connection parameters.\n\n SELECT * FROM users WHERE created_at > '{{var.start_date}}' \nAND department = '{{var.department}}';\n Use template variables to create flexible "
+            },
+            {
+              "type": "spec-segment",
+              "identifier": "spec-atuin-desktop-doc-0003",
+              "score": 0.8535714285714286,
+              "tokenCount": 67,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_specs/atuin-desktop/segments/doc-0003.md",
+              "excerptSnippet": "Atuin Desktop bridges the gap between documentation and automation. Create executable runbooks that combine rich documentation with live database queries, API calls, scripts, and terminal sessions - all in a collaborative, block-based editor.\n\n Early Beta\n\n We're still in early b"
+            },
+            {
+              "type": "spec-segment",
+              "identifier": "spec-atuin-desktop-doc-0004",
+              "score": 0.8250000000000001,
+              "tokenCount": 85,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_specs/atuin-desktop/segments/doc-0004.md",
+              "excerptSnippet": "From Terminal to Team Workflow Stop copy-pasting commands from docs. Build runbooks that execute database queries, run scripts, make API calls, and manage infrastructure - then share them with your team.\n\n Intuitive Block-Based Editor Drag, drop, and rearrange content with a flex"
+            },
+            {
+              "type": "spec-segment",
+              "identifier": "spec-atuin-desktop-doc-0053",
+              "score": 0.825,
+              "tokenCount": 63,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_specs/atuin-desktop/segments/doc-0053.md",
+              "excerptSnippet": "Consider using secrets for sensitive connection parameters like passwords to avoid storing credentials in plain text.\n\n Security Best Practices\n\n  - Never hardcode database passwords in runbooks\n - Use read-only users for analytics queries\n - Consider IP whitelisting for producti"
+            },
+            {
+              "type": "spec-segment",
+              "identifier": "spec-atuin-desktop-doc-0058",
+              "score": 0.7964285714285715,
+              "tokenCount": 64,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_specs/atuin-desktop/segments/doc-0058.md",
+              "excerptSnippet": "All input fields are first rendered by the templating system, allowing you to use variables in your queries and connection parameters.\n\n SELECT * FROM users WHERE status = '{{var.user_status}}' \nAND created_date > '{{var.start_date}}';\n Use template variables to make your queries"
+            },
+            {
+              "type": "spec-segment",
+              "identifier": "spec-atuin-desktop-doc-0122",
+              "score": 0.7964285714285715,
+              "tokenCount": 75,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_specs/atuin-desktop/segments/doc-0122.md",
+              "excerptSnippet": "All input fields are first rendered by the templating system, allowing for flexible configuration. When combined with the script block, we can access local credentials to interact with APIs securely.\n\n HTTP responses can be captured as variables and used in subsequent blocks for "
+            },
+            {
+              "type": "aggregated-summary",
+              "identifier": "aggregation-summary",
+              "score": 0.2857142857142857,
+              "tokenCount": 862,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/summary.md",
+              "excerptSnippet": "# Aggregated Repository Synthesis\n\nThis synthesis captures cross-cutting themes and architectural patterns from the Rulefy codebase analysis.\n\n## Documentation & Communication Standards\n\nThe project employs a documentation-first philosophy where Markdown serves as the primary med"
+            },
+            {
+              "type": "cluster",
+              "identifier": "cluster-cluster-doc-formatting",
+              "score": 0.21428571428571427,
+              "tokenCount": 67,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json",
+              "excerptSnippet": "Cluster cluster-doc-formatting: Documentation & Markdown Formatting\nSynopsis: Comprehensive markdown formatting rules including heading hierarchy, code fence labeling, and example patterns.\nKeywords: markdown, documentation, headings, code-blocks, spacing, examples\nHighlights:\n- "
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-documentation-standards",
+              "score": 0.19727891156462582,
+              "tokenCount": 83,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Documentation Standards & Markdown\nDescription: Defines documentation requirements emphasizing Markdown preference and comprehensive example sections. Ensures clear communication of valid and invalid patterns in rule documentation.\nKey Concepts: documentation, markdown,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-output-management",
+              "score": 0.1972789115646258,
+              "tokenCount": 92,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Output Management & File Organization\nDescription: Handles output directory structure, file generation patterns, and temporary file management. Includes gitignore patterns and private cursor rules organization for clean project structure.\nKey Concepts: output, directory"
+            },
+            {
+              "type": "chunk-insight",
+              "identifier": "chunk-cluster-doc-formatting-2",
+              "score": 0.19285714285714284,
+              "tokenCount": 80,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json",
+              "excerptSnippet": "Chunk 2 (cursorrules_chunk_2_of_4.md)\nSummary: Formatting conventions for markdown content and code blocks\nDetails:\n- Add blank lines before headings for readability\n- Use language labels in code fences (typescript, bash, json, etc.)\n- Ensure consistent heading numbering within s"
+            },
+            {
+              "type": "chunk-insight",
+              "identifier": "chunk-cluster-doc-formatting-1",
+              "score": 0.19285714285714284,
+              "tokenCount": 94,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json",
+              "excerptSnippet": "Chunk 1 (cursorrules_chunk_1_of_4.md)\nSummary: Documentation practices emphasize Markdown-first approach with structured examples and YAML frontmatter\nDetails:\n- Use YAML frontmatter with description, globs, alwaysApply keys\n- Include both valid and invalid examples wrapped in <e"
+            },
+            {
+              "type": "chunk-insight",
+              "identifier": "chunk-cluster-llm-integration-4",
+              "score": 0.19285714285714284,
+              "tokenCount": 95,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json",
+              "excerptSnippet": "Chunk 4 (cursorrules_chunk_4_of_4.md)\nSummary: LLM integration patterns with cost controls and rate limiting\nDetails:\n- Calculate token counts using js-tiktoken before API calls\n- Display cost estimates and request confirmation for operations >$0.50\n- Implement configurable delay"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-code-quality",
+              "score": 0.1768707482993197,
+              "tokenCount": 99,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Code Quality & Linting Standards\nDescription: Enforces code quality standards including ESLint configuration, TypeScript practices, and style requirements. Maintains consistent code formatting with specific indentation and semicolon rules.\nKey Concepts: eslint, linting,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-license-compliance",
+              "score": 0.16666666666666663,
+              "tokenCount": 71,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: License & Legal Requirements\nDescription: Manages MIT License compliance and copyright attribution requirements for contributions. Ensures proper legal framework for open-source collaboration and code usage.\nKey Concepts: license, mit, copyright, legal, attribution, com"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-contributing-guidelines",
+              "score": 0.16666666666666663,
+              "tokenCount": 91,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Contributing Guidelines & Git Workflow\nDescription: Establishes contribution standards including Git commit message formats, PR workflows, and development setup procedures. Ensures consistent collaboration practices across contributors.\nKey Concepts: contributing, git, "
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-token-management",
+              "score": 0.13945578231292516,
+              "tokenCount": 92,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Token Management & Cost Calculation\nDescription: Handles token counting, chunk sizing, and cost estimation for LLM operations. Provides user-facing cost calculations and confirmation dialogs to manage API usage expenses.\nKey Concepts: tokens, chunk, size, cost, calculat"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-llm-integration",
+              "score": 0.13605442176870747,
+              "tokenCount": 102,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: LLM Integration & Claude API\nDescription: Manages integration with Anthropic's Claude API including SDK usage, model selection, and API interaction patterns. Handles the core AI functionality that powers rule generation from repository insights.\nKey Concepts: anthropic,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-cursor-rules-format",
+              "score": 0.12925170068027209,
+              "tokenCount": 105,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Cursor Rules Format & MDC Specification\nDescription: Defines the MDC file format specification for Cursor rules including FrontMatter YAML structure, rule types, and file reference syntax. Establishes the output format standards for generated rules.\nKey Concepts: cursor"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-progress-visualization",
+              "score": 0.1258503401360544,
+              "tokenCount": 90,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Progress Visualization & User Feedback\nDescription: Implements visual progress indicators including progress bars, countdown timers, and token count displays. Enhances user experience with real-time processing feedback and ETA calculations.\nKey Concepts: progress, visua"
+            },
+            {
+              "type": "chunk-insight",
+              "identifier": "chunk-cluster-cli-workflow-3",
+              "score": 0.12142857142857143,
+              "tokenCount": 66,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json",
+              "excerptSnippet": "Chunk 3 (cursorrules_chunk_3_of_4.md)\nSummary: CLI command structure and workflow composition patterns\nDetails:\n- Commands operate independently through well-defined artifact formats\n- Run manifest tracks provenance and inter-run relationships\n- Commands support composition throu"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-memory-optimization",
+              "score": 0.10884353741496597,
+              "tokenCount": 88,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Memory Optimization & Iterator Patterns\nDescription: Implements memory-efficient processing through iterator patterns and chunk-by-chunk processing. Optimizes resource usage for handling large repositories and extensive rule generation.\nKey Concepts: memory, optimizatio"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-repomix-integration",
+              "score": 0.08843537414965985,
+              "tokenCount": 93,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Repomix Tool Integration\nDescription: Integrates with Repomix for repository content packaging including dynamic command building, glob pattern management, and output directory handling. Bridges external tool capabilities with internal processing.\nKey Concepts: repomix,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-testing-infrastructure",
+              "score": 0.08843537414965985,
+              "tokenCount": 94,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Testing Infrastructure & Mock Systems\nDescription: Provides comprehensive testing infrastructure including mock API responses, test mode operations, and file system preservation during tests. Ensures reliable testing without external dependencies.\nKey Concepts: testing,"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-repository-processing",
+              "score": 0.07823129251700679,
+              "tokenCount": 93,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Repository Processing & Analysis\nDescription: Manages repository analysis workflows including local and remote repository handling, GitHub integration, and content extraction. Forms the input pipeline for rule generation from codebases.\nKey Concepts: repository, github,"
+            },
+            {
+              "type": "cluster",
+              "identifier": "cluster-cluster-cli-workflow",
+              "score": 0.07142857142857142,
+              "tokenCount": 43,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json",
+              "excerptSnippet": "Cluster cluster-cli-workflow: CLI Architecture & Workflow\nSynopsis: Command-driven architecture with versioned runs and manifest tracking.\nKeywords: cli, commands, workflow, runs, manifests\nHighlights:\n- [object Object]"
+            },
+            {
+              "type": "cluster",
+              "identifier": "cluster-cluster-llm-integration",
+              "score": 0.07142857142857142,
+              "tokenCount": 57,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/aggregation/clusters.json",
+              "excerptSnippet": "Cluster cluster-llm-integration: LLM Integration & Token Management\nSynopsis: Anthropic Claude API integration with cost estimation and rate limiting.\nKeywords: anthropic, claude, tokens, cost, rate-limiting\nHighlights:\n- [object Object]\n- [object Object]"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-rate-limiting",
+              "score": 0.06802721088435373,
+              "tokenCount": 101,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: Rate Limiting & API Throttling\nDescription: Implements sophisticated rate limiting strategies for API interactions including configurable delays, chunk processing, and visual feedback. Ensures compliance with API limits while maintaining optimal processing speed.\nKey Co"
+            },
+            {
+              "type": "categorized-rule",
+              "identifier": "category-cli-architecture",
+              "score": 0.04081632653061224,
+              "tokenCount": 94,
+              "excerptPath": "/Users/tomtenuta/Code/rulefy/rulefy_rules/run-2025-11-11T18-55-51-701Z/categorized/manifest.json",
+              "excerptSnippet": "Category: CLI Architecture & Command Structure\nDescription: Defines the command-line interface architecture including command patterns, subcommands, and argument handling. Establishes the foundation for user interaction with the Rulefy tool through various command workflows.\nKey "
+            }
+          ],
+          "validationStatus": "passed",
+          "validationIssues": [
+            "Warning: Frontmatter \"globs\" should list at least one glob entry."
+          ],
+          "seedGuidanceId": "spec/atuin-desktop",
+          "critiqueOutcome": "pass",
+          "specId": "atuin-desktop",
+          "specSegments": [
+            "doc-0064",
+            "doc-0003",
+            "doc-0004",
+            "doc-0053",
+            "doc-0058",
+            "doc-0122"
+          ],
+          "specGuidanceId": "spec/atuin-desktop"
+        }
+      ]
+    }
+  ]
+}
