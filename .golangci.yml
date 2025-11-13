@@ -1,0 +1,120 @@
+# Rulify Go Linter Configuration
+# golangci-lint v2.6+
+
+version: 2
+
+run:
+  timeout: 5m
+  tests: true
+  build-tags:
+    - integration
+
+linters:
+  enable:
+    # Default linters (enabled by default)
+    - errcheck      # Check for unchecked errors
+    - govet         # Go vet
+    - ineffassign   # Detect ineffectual assignments
+    - staticcheck   # Static analysis
+    - unused        # Unused code
+
+    # Additional recommended linters
+    - bodyclose     # HTTP response body closing
+    - dogsled       # Too many blank identifiers
+    - dupl          # Duplicate code
+    - gochecknoinits # No init functions
+    - goconst       # Repeated strings to constants
+    - gocritic      # Opinionated checks
+    - gocyclo       # Cyclomatic complexity
+    - mnd           # Magic numbers (was gomnd)
+    - goprintffuncname # Printf-style function naming
+    - gosec         # Security issues
+    - misspell      # Misspelled English words
+    - nakedret      # Naked returns
+    - noctx         # HTTP requests without context
+    - nolintlint    # Ill-formed or insufficient nolint directives
+    - revive        # Fast, configurable, extensible, flexible linter
+    - unconvert     # Unnecessary type conversions
+    - unparam       # Unused function parameters
+    - whitespace    # Unnecessary whitespace
+
+linters-settings:
+  errcheck:
+    check-type-assertions: true
+    check-blank: true
+
+  govet:
+    enable-all: true
+
+  gocyclo:
+    min-complexity: 15
+
+  goconst:
+    min-len: 3
+    min-occurrences: 3
+
+  mnd:
+    checks:
+      - argument
+      - case
+      - condition
+      - operation
+      - return
+      - assign
+
+  misspell:
+    locale: US
+
+  revive:
+    rules:
+      - name: blank-imports
+      - name: context-as-argument
+      - name: context-keys-type
+      - name: dot-imports
+      - name: error-return
+      - name: error-strings
+      - name: error-naming
+      - name: exported
+      - name: if-return
+      - name: increment-decrement
+      - name: var-naming
+      - name: var-declaration
+      - name: package-comments
+      - name: range
+      - name: receiver-naming
+      - name: time-naming
+      - name: unexported-return
+      - name: indent-error-flow
+      - name: errorf
+      - name: empty-block
+      - name: superfluous-else
+      - name: unused-parameter
+      - name: unreachable-code
+      - name: redefines-builtin-id
+
+issues:
+  exclude-rules:
+    # Exclude some linters from running on tests files
+    - path: _test\.go
+      linters:
+        - gocyclo
+        - errcheck
+        - dupl
+        - gosec
+        - mnd
+
+    # Exclude magic number checks in config and test files
+    - path: (config|test)
+      linters:
+        - mnd
+
+  max-issues-per-linter: 0
+  max-same-issues: 0
+
+output:
+  formats:
+    colored-line-number:
+      path: stdout
+  print-issued-lines: true
+  print-linter-name: true
+  sort-results: true

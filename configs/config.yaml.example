@@ -1,0 +1,81 @@
+# Rulify Configuration Example
+# Copy to ~/.rulefy/config.yaml or specify with --config flag
+
+# LLM Provider Settings
+llm:
+  # Default provider (anthropic, openai, local)
+  default_provider: anthropic
+
+  # Provider-specific settings
+  anthropic:
+    api_key: ${ANTHROPIC_API_KEY}
+    default_model: claude-opus-4-1-20250805
+    max_tokens: 8000
+    timeout: 60s
+
+  openai:
+    api_key: ${OPENAI_API_KEY}
+    default_model: gpt-4-turbo
+    max_tokens: 4000
+    timeout: 60s
+
+# Chunking Settings
+chunking:
+  default_chunk_size: 100000  # tokens
+  default_chunk_delay: 0      # seconds between chunks
+  overlap: 0                  # token overlap between chunks
+
+# Aggregation Settings
+aggregation:
+  default_threshold: 10       # minimum chunks to trigger
+  max_output_tokens: 5000
+  cluster_similarity: 0.3     # Jaccard similarity threshold
+  preserve_examples: true
+  detect_conflicts: true
+
+# Categorization Settings
+categorization:
+  synthesis_level: 8          # 1-10
+  min_category_size: 5        # minimum insights per category
+  enforce_industry_standards: true
+
+# Output Settings
+output:
+  default_runs_dir: rulefy_rules
+  default_specs_dir: rulefy_specs
+  keep_runs: 0                # 0 = unlimited
+  update_latest_symlink: true
+
+# Installation Settings
+install:
+  default_cursor_dir: .cursor/rules
+  backup_enabled: false
+  prune_stale: false
+
+# Concurrency Settings
+concurrency:
+  max_workers: 4              # concurrent LLM calls
+  max_file_handles: 100       # concurrent file operations
+
+# Telemetry Settings
+telemetry:
+  enabled: true
+  traces:
+    enabled: true
+    exporter: otlp
+    endpoint: localhost:4317
+    sampler: always_on
+  metrics:
+    enabled: true
+    exporter: prometheus
+    port: 9090
+    export_interval: 60s
+  logs:
+    level: info               # debug, info, warn, error
+    format: json              # json, console
+    output: stderr            # stdout, stderr, file path
+
+# Security Settings
+security:
+  enable_secret_detection: true
+  api_key_validation: true
