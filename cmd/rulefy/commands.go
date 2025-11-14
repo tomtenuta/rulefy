@@ -1,7 +1,6 @@
 package main
 
 import (
-	"fmt"
 
 	"github.com/niklub/rulefy/internal/handler"
 	"github.com/spf13/cobra"
@@ -459,45 +458,173 @@ using relevant context from aggregations, categories, and specifications.`,
 	return cmd
 }
 
-// newSpecsCommand creates the specs command with register subcommand
+// newSpecsCommand creates the specs command with subcommands
 func newSpecsCommand(container *Container) *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "specs",
-		Short: "Manage specification registry",
-		Long: `Specification registry management
+		Short: "Manage specification manifests",
+		Long: `Specification manifest management
 
-Register, list, and manage specification documents that provide
-guidance for targeted rule generation.`,
+Create, manage, and validate specification manifests that provide
+guidance for rule generation.`,
 	}
 
-	// Register subcommand
-	registerCmd := &cobra.Command{
-		Use:   "register <doc-path>",
-		Short: "Register a specification document",
-		Args:  cobra.ExactArgs(1),
-		Example: `  # Register API specification
-  rulefy specs register docs/api-spec.md --id api-spec --title "API Specification"
+	// Init subcommand
+	initCmd := &cobra.Command{
+		Use:   "init",
+		Short: "Initialize a specification manifest",
+		Example: `  # Initialize new spec manifest
+  rulefy specs init
 
-  # Register with metadata
-  rulefy specs register spec.json --id db-spec --tags "database,schema"`,
+  # Force overwrite existing manifest
+  rulefy specs init --force`,
 		RunE: func(cmd *cobra.Command, args []string) error {
-			return fmt.Errorf("specs register command not yet implemented")
+			container, err := initializeContainer()
+			if err != nil {
+				return err
+			}
+			defer container.Close()
+
+			opts, err := parseSpecsOptions(cmd, "init")
+			if err != nil {
+				return err
+			}
+
+			h := handler.NewSpecsHandler(container.SpecRepo, container.FileRepo)
+			verbose, _ := cmd.Flags().GetBool("verbose")
+			hctx := handler.NewHandlerContext(cmd.Context(), container.Config, verbose)
+
+			return h.Execute(hctx, opts)
+		},
+	}
+	initCmd.Flags().Bool("force", false, "Overwrite existing manifest")
+
+	// Add subcommand
+	addCmd := &cobra.Command{
+		Use:   "add",
+		Short: "Add a specification segment",
+		Example: `  # Add segment from inline content
+  rulefy specs add --id coding-style --title "Coding Style" --description "Use camelCase"
+
+  # Add segment from file
+  rulefy specs add --id api-design --title "API Design" --file docs/api-spec.md`,
+		RunE: func(cmd *cobra.Command, args []string) error {
+			container, err := initializeContainer()
+			if err != nil {
+				return err
+			}
+			defer container.Close()
+
+			opts, err := parseSpecsOptions(cmd, "add")
+			if err != nil {
+				return err
+			}
+
+			h := handler.NewSpecsHandler(container.SpecRepo, container.FileRepo)
+			verbose, _ := cmd.Flags().GetBool("verbose")
+			hctx := handler.NewHandlerContext(cmd.Context(), container.Config, verbose)
+
+			return h.Execute(hctx, opts)
+		},
+	}
+	addCmd.Flags().String("id", "", "Segment ID (required)")
+	addCmd.Flags().String("title", "", "Segment title (required)")
+	addCmd.Flags().String("description", "", "Segment content")
+	addCmd.Flags().String("file", "", "Read content from file")
+	addCmd.Flags().StringSlice("tags", nil, "Tags for categorization")
+	addCmd.Flags().Bool("force", false, "Overwrite existing segment")
+	addCmd.MarkFlagRequired("id")
+	addCmd.MarkFlagRequired("title")
+
+	// List subcommand
+	listCmd := &cobra.Command{
+		Use:   "list",
+		Short: "List all specification segments",
+		Example: `  # List all segments
+  rulefy specs list
+
+  # Filter by tags
+  rulefy specs list --tags api,database`,
+		RunE: func(cmd *cobra.Command, args []string) error {
+			container, err := initializeContainer()
+			if err != nil {
+				return err
+			}
+			defer container.Close()
+
+			opts, err := parseSpecsOptions(cmd, "list")
+			if err != nil {
+				return err
+			}
+
+			h := handler.NewSpecsHandler(container.SpecRepo, container.FileRepo)
+			verbose, _ := cmd.Flags().GetBool("verbose")
+			hctx := handler.NewHandlerContext(cmd.Context(), container.Config, verbose)
+
+			return h.Execute(hctx, opts)
+		},
+	}
+	listCmd.Flags().StringSlice("tags", nil, "Filter by tags")
+
+	// Show subcommand
+	showCmd := &cobra.Command{
+		Use:   "show",
+		Short: "Show a specific segment",
+		Example: `  # Show segment details
+  rulefy specs show --id coding-style`,
+		RunE: func(cmd *cobra.Command, args []string) error {
+			container, err := initializeContainer()
+			if err != nil {
+				return err
+			}
+			defer container.Close()
+
+			opts, err := parseSpecsOptions(cmd, "show")
+			if err != nil {
+				return err
+			}
+
+			h := handler.NewSpecsHandler(container.SpecRepo, container.FileRepo)
+			verbose, _ := cmd.Flags().GetBool("verbose")
+			hctx := handler.NewHandlerContext(cmd.Context(), container.Config, verbose)
+
+			return h.Execute(hctx, opts)
+		},
+	}
+	showCmd.Flags().String("id", "", "Segment ID (required)")
+	showCmd.MarkFlagRequired("id")
+
+	// Validate subcommand
+	validateCmd := &cobra.Command{
+		Use:   "validate",
+		Short: "Validate specification manifest",
+		Example: `  # Validate manifest
+  rulefy specs validate`,
+		RunE: func(cmd *cobra.Command, args []string) error {
+			container, err := initializeContainer()
+			if err != nil {
+				return err
+			}
+			defer container.Close()
+
+			opts, err := parseSpecsOptions(cmd, "validate")
+			if err != nil {
+				return err
+			}
+
+			h := handler.NewSpecsHandler(container.SpecRepo, container.FileRepo)
+			verbose, _ := cmd.Flags().GetBool("verbose")
+			hctx := handler.NewHandlerContext(cmd.Context(), container.Config, verbose)
+
+			return h.Execute(hctx, opts)
 		},
 	}
 
-	// Register flags
-	registerCmd.Flags().String("id", "", "Specification ID (required)")
-	registerCmd.Flags().String("title", "", "Specification title (required)")
-	registerCmd.Flags().String("description", "", "Specification description")
-	registerCmd.Flags().StringSlice("tags", nil, "Tags for categorization")
-	registerCmd.Flags().String("doc-type", "markdown", "Document type (markdown, json)")
-	registerCmd.Flags().StringSlice("metadata", nil, "Additional metadata (key=value)")
-	registerCmd.Flags().Bool("force", false, "Overwrite existing spec")
-
-	registerCmd.MarkFlagRequired("id")
-	registerCmd.MarkFlagRequired("title")
-
-	cmd.AddCommand(registerCmd)
+	cmd.AddCommand(initCmd)
+	cmd.AddCommand(addCmd)
+	cmd.AddCommand(listCmd)
+	cmd.AddCommand(showCmd)
+	cmd.AddCommand(validateCmd)
 
 	return cmd
 }
@@ -506,35 +633,63 @@ guidance for targeted rule generation.`,
 func newReviewCommand(container *Container) *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "review",
-		Short: "Review and approve runs",
-		Long: `Run inspection and approval workflow
+		Short: "Review rule effectiveness",
+		Long: `Rule effectiveness review using AI critique
 
-List runs, view aggregation summaries, attach notes, and update
-approval status before installation.`,
-		Example: `  # List all runs
+Evaluates generated rules using the critique service to assess
+clarity, specificity, actionability, and overall quality.`,
+		Example: `  # Review latest run
+  rulefy review
+
+  # Review specific run
+  rulefy review --run-id run-2025-11-14T10-30-00-123Z
+
+  # List available runs
   rulefy review --list
 
   # Show run details
   rulefy review --show run-2025-11-14T10-30-00-123Z
 
-  # Attach note
-  rulefy review --note "Approved for production" --run-id latest
-
-  # Approve run
-  rulefy review --status approved --run-id latest`,
+  # Save review report
+  rulefy review --output review-report.json`,
 		RunE: func(cmd *cobra.Command, args []string) error {
-			return fmt.Errorf("review command not yet implemented")
+			container, err := initializeContainer()
+			if err != nil {
+				return err
+			}
+			defer container.Close()
+
+			opts, err := parseReviewOptions(cmd)
+			if err != nil {
+				return err
+			}
+
+			h := handler.NewReviewHandler(
+				container.RunRepo,
+				container.CategoryRepo,
+				container.SpecRepo,
+				container.FileRepo,
+				container.CritiqueService,
+			)
+
+			verbose, _ := cmd.Flags().GetBool("verbose")
+			hctx := handler.NewHandlerContext(cmd.Context(), container.Config, verbose)
+
+			return h.Execute(hctx, opts)
 		},
 	}
 
 	// Actions
 	cmd.Flags().Bool("list", false, "List all runs")
 	cmd.Flags().String("show", "", "Show run details (run-id)")
-	cmd.Flags().String("note", "", "Attach note to run")
-	cmd.Flags().String("status", "", "Update review status (pending, approved)")
+	cmd.Flags().String("note", "", "Review note filter")
+	cmd.Flags().String("status", "", "Review status filter")
 
-	// Run selection (for note/status)
-	cmd.Flags().String("run-id", "", "Run ID (default: latest)")
+	// Run selection
+	cmd.Flags().String("run-id", "", "Run ID to review (default: latest)")
+
+	// Output
+	cmd.Flags().String("output", "", "Save report to file (.json or .md)")
 
 	return cmd
 }
@@ -781,5 +936,67 @@ func parsePromptOptions(cmd *cobra.Command, args []string) (handler.PromptOption
 		Spec:                spec,
 		SpecDir:             specDir,
 		SpecMaxSegments:     specMaxSegments,
+	}, nil
+}
+
+func parseSpecsOptions(cmd *cobra.Command, subcommand string) (handler.SpecsOptions, error) {
+	opts := handler.SpecsOptions{
+		Subcommand: subcommand,
+	}
+
+	// Parse flags based on subcommand
+	switch subcommand {
+	case "init":
+		force, _ := cmd.Flags().GetBool("force")
+		opts.Force = force
+
+	case "add":
+		id, _ := cmd.Flags().GetString("id")
+		title, _ := cmd.Flags().GetString("title")
+		description, _ := cmd.Flags().GetString("description")
+		docPath, _ := cmd.Flags().GetString("file")
+		tags, _ := cmd.Flags().GetStringSlice("tags")
+		force, _ := cmd.Flags().GetBool("force")
+
+		opts.ID = id
+		opts.Title = title
+		opts.Description = description
+		opts.DocPath = docPath
+		opts.Tags = tags
+		opts.Force = force
+
+	case "list":
+		tags, _ := cmd.Flags().GetStringSlice("tags")
+		opts.Tags = tags
+
+	case "show":
+		id, _ := cmd.Flags().GetString("id")
+		opts.ID = id
+
+	case "validate":
+		// No additional flags
+	}
+
+	output, _ := cmd.Flags().GetString("output")
+	opts.Output = output
+
+	return opts, nil
+}
+
+func parseReviewOptions(cmd *cobra.Command) (handler.ReviewOptions, error) {
+	list, _ := cmd.Flags().GetBool("list")
+	show, _ := cmd.Flags().GetString("show")
+	note, _ := cmd.Flags().GetString("note")
+	status, _ := cmd.Flags().GetString("status")
+	runID, _ := cmd.Flags().GetString("run-id")
+	output, _ := cmd.Flags().GetString("output")
+
+	return handler.ReviewOptions{
+		List:   list,
+		Show:   show,
+		Note:   note,
+		Status: status,
+		RunID:  runID,
+		Output: output,
 	}, nil
 }
