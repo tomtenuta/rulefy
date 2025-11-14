@@ -1,0 +1,24 @@
+{
+  "outcome": "pass",
+  "notes": [
+    "Rule is well-structured with clear examples",
+    "Includes both good and bad examples for clarity",
+    "Rationale section explains the 'why' effectively",
+    "Checklist provides actionable implementation steps",
+    "Related rules section aids discoverability"
+  ],
+  "issues": [
+    {
+      "severity": "info",
+      "message": "Consider adding performance implications section",
+      "suggestion": "Add a note about minimal overhead of context propagation"
+    },
+    {
+      "severity": "info",
+      "message": "Could include benchmark example",
+      "suggestion": "Show benchmark comparing with/without context propagation"
+    }
+  ],
+  "score": 92,
+  "reasoning": "The rule is comprehensive and actionable. It provides clear examples, explains the rationale, and includes practical patterns. Minor improvements could include performance considerations and benchmarks, but these are not critical for the rule's effectiveness."
+}

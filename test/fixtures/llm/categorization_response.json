@@ -1,0 +1,31 @@
+{
+  "categories": [
+    {
+      "id": "authentication",
+      "title": "Authentication & Authorization",
+      "description": "Patterns and rules for secure authentication and authorization",
+      "keyConcepts": ["jwt", "oauth", "token", "security", "session"],
+      "insightIds": [1, 3, 7, 12],
+      "relatedCategories": ["security", "api-design"],
+      "recommendedGlobs": ["**/auth/**", "**/security/**"]
+    },
+    {
+      "id": "error-handling",
+      "title": "Error Handling",
+      "description": "Best practices for error handling and logging",
+      "keyConcepts": ["error", "exception", "logging", "retry", "fallback"],
+      "insightIds": [2, 5, 9],
+      "relatedCategories": ["observability", "resilience"],
+      "recommendedGlobs": ["**/*.go"]
+    },
+    {
+      "id": "database-access",
+      "title": "Database Access Patterns",
+      "description": "Efficient and safe database operations",
+      "keyConcepts": ["database", "sql", "transaction", "query", "migration"],
+      "insightIds": [4, 8, 11],
+      "relatedCategories": ["data-layer", "performance"],
+      "recommendedGlobs": ["**/repository/**", "**/db/**"]
+    }
+  ]
+}

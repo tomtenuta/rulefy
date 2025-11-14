@@ -1,0 +1,168 @@
+---
+id: context-propagation
+title: Context Propagation in Goroutines
+description: Always propagate context.Context to spawned goroutines for cancellation and timeout support
+group: concurrency
+keyConcepts:
+  - context
+  - goroutine
+  - cancellation
+  - timeout
+relatedCategories:
+  - error-handling
+  - observability
+recommendedGlobs:
+  - "**/*.go"
+---
+
+# Context Propagation in Goroutines
+
+## Overview
+
+When spawning goroutines, always pass `context.Context` to enable proper cancellation, timeout handling, and trace propagation.
+
+## Rationale
+
+- **Graceful Shutdown**: Allows parent operations to cancel child goroutines
+- **Resource Management**: Prevents goroutine leaks when operations timeout
+- **Observability**: Maintains trace context across concurrent operations
+- **Control Flow**: Enables coordinated cancellation of related work
+
+## Implementation
+
+### Good Example
+
+```go
+func ProcessItems(ctx context.Context, items []Item) error {
+    g, ctx := errgroup.WithContext(ctx)
+
+    for _, item := range items {
+        item := item // Capture loop variable
+        g.Go(func() error {
+            return processItem(ctx, item) // Pass context
+        })
+    }
+
+    return g.Wait()
+}
+
+func processItem(ctx context.Context, item Item) error {
+    // Check context before expensive operation
+    if err := ctx.Err(); err != nil {
+        return fmt.Errorf("context cancelled: %w", err)
+    }
+
+    // Pass context to downstream calls
+    result, err := fetchData(ctx, item.ID)
+    if err != nil {
+        return fmt.Errorf("fetching data: %w", err)
+    }
+
+    return saveResult(ctx, result)
+}
+```
+
+### Bad Example
+
+```go
+// ❌ Don't spawn goroutines without context
+func ProcessItems(ctx context.Context, items []Item) error {
+    for _, item := range items {
+        go func(item Item) {
+            processItem(item) // No context passed!
+            // Cannot be cancelled, no timeout, no tracing
+        }(item)
+    }
+    return nil
+}
+
+// ❌ Don't create new background context
+func processItem(ctx context.Context, item Item) error {
+    // Breaks cancellation chain!
+    newCtx := context.Background()
+    return fetchData(newCtx, item.ID)
+}
+```
+
+## Patterns
+
+### Pattern 1: errgroup for Concurrent Operations
+
+```go
+import "golang.org/x/sync/errgroup"
+
+func ParallelProcess(ctx context.Context, items []Item) error {
+    g, ctx := errgroup.WithContext(ctx)
+
+    for _, item := range items {
+        item := item
+        g.Go(func() error {
+            return process(ctx, item)
+        })
+    }
+
+    return g.Wait()
+}
+```
+
+### Pattern 2: Timeout for Long Operations
+
+```go
+func ProcessWithTimeout(ctx context.Context, item Item) error {
+    ctx, cancel := context.WithTimeout(ctx, 30*time.Second)
+    defer cancel()
+
+    return longRunningOperation(ctx, item)
+}
+```
+
+### Pattern 3: Context Checking in Loops
+
+```go
+func ProcessBatch(ctx context.Context, items []Item) error {
+    for _, item := range items {
+        // Check for cancellation between iterations
+        if err := ctx.Err(); err != nil {
+            return fmt.Errorf("batch processing cancelled: %w", err)
+        }
+
+        if err := process(ctx, item); err != nil {
+            return err
+        }
+    }
+    return nil
+}
+```
+
+## Common Pitfalls
+
+1. **Creating Background Context**: Never use `context.Background()` within a function that receives a context
+2. **Ignoring Context Errors**: Always check `ctx.Err()` before expensive operations
+3. **Not Capturing Loop Variables**: Use `item := item` when spawning goroutines in loops
+4. **Missing Defer Cancel**: Always defer `cancel()` when creating derived contexts
+5. **Goroutine Leaks**: Ensure all spawned goroutines can terminate
+
+## Checklist
+
+- [ ] All goroutines receive `context.Context` parameter
+- [ ] Context is checked with `ctx.Err()` before expensive operations
+- [ ] Loop variables are captured before use in goroutines
+- [ ] `errgroup.WithContext` is used for coordinated goroutine management
+- [ ] Derived contexts have `defer cancel()` for cleanup
+- [ ] Trace context is propagated for observability
+
+## Related Rules
+
+- **error-wrapping**: Wrap context cancellation errors with additional context
+- **goroutine-management**: Use sync primitives for goroutine coordination
+- **timeout-configuration**: Set appropriate timeouts for different operation types
+
+## References
+
+- [Go Context Package](https://pkg.go.dev/context)
+- [errgroup Package](https://pkg.go.dev/golang.org/x/sync/errgroup)
+- [Go Concurrency Patterns](https://go.dev/blog/pipelines)
+
+## Severity
+
+**Error** - This is a critical pattern that prevents resource leaks and enables proper cancellation.

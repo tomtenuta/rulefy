@@ -1,0 +1,84 @@
+---
+id: auth-jwt-validation
+title: JWT Token Validation
+description: Ensure all JWT tokens are properly validated before use
+group: authentication
+keyConcepts:
+  - jwt
+  - token
+  - validation
+  - security
+relatedCategories:
+  - api-design
+  - security
+recommendedGlobs:
+  - "**/auth/**"
+  - "**/middleware/**"
+---
+
+# JWT Token Validation
+
+## Overview
+
+All JWT tokens received from clients must be validated before processing requests. This prevents security vulnerabilities from expired, tampered, or malicious tokens.
+
+## Rationale
+
+- **Security**: Prevents unauthorized access from invalid tokens
+- **Compliance**: Meets security audit requirements
+- **Trust**: Ensures token integrity and authenticity
+
+## Implementation
+
+### Good Example
+
+```go
+func ValidateToken(tokenString string) (*Claims, error) {
+    token, err := jwt.ParseWithClaims(tokenString, &Claims{}, func(token *jwt.Token) (interface{}, error) {
+        // Validate signing method
+        if _, ok := token.Method.(*jwt.SigningMethodRSA); !ok {
+            return nil, fmt.Errorf("unexpected signing method: %v", token.Header["alg"])
+        }
+        return publicKey, nil
+    })
+
+    if err != nil {
+        return nil, fmt.Errorf("token validation failed: %w", err)
+    }
+
+    if !token.Valid {
+        return nil, errors.New("invalid token")
+    }
+
+    claims, ok := token.Claims.(*Claims)
+    if !ok {
+        return nil, errors.New("invalid claims")
+    }
+
+    return claims, nil
+}
+```
+
+### Bad Example
+
+```go
+// ❌ Don't skip validation
+func ValidateToken(tokenString string) (*Claims, error) {
+    token, _ := jwt.Parse(tokenString, nil) // No key validation!
+    claims := token.Claims.(*Claims)        // No error checking!
+    return claims, nil
+}
+```
+
+## Checklist
+
+- [ ] Verify token signature with correct public key
+- [ ] Check token expiration time
+- [ ] Validate signing algorithm (avoid "none")
+- [ ] Extract and validate claims
+- [ ] Log validation failures for security monitoring
+
+## References
+
+- [RFC 7519: JSON Web Token (JWT)](https://tools.ietf.org/html/rfc7519)
+- [OWASP JWT Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_for_Java_Cheat_Sheet.html)
