@@ -377,7 +377,32 @@ using relevant context from aggregations, categories, and specifications.`,
   # Plan only (no generation)
   rulefy prompt "Add input validation" --plan-only`,
 		RunE: func(cmd *cobra.Command, args []string) error {
-			return fmt.Errorf("prompt command not yet implemented")
+			// Parse options from flags
+			opts, err := parsePromptOptions(cmd, args)
+			if err != nil {
+				return err
+			}
+
+			// Create handler
+			h := handler.NewPromptHandler(
+				container.ContextBuilder,
+				container.ProfileMatcher,
+				container.CritiqueService,
+				container.LLMOrchestrator,
+				container.RunRepo,
+				container.AggregationRepo,
+				container.CategoryRepo,
+				container.SpecRepo,
+				container.FileRepo,
+				container.Config.OutputDir,
+			)
+
+			// Create context
+			verbose, _ := cmd.Flags().GetBool("verbose")
+			hctx := handler.NewHandlerContext(cmd.Context(), container.Config, verbose)
+
+			// Execute
+			return h.Execute(hctx, opts)
 		},
 	}
 
@@ -693,5 +718,68 @@ func parseInstallOptions(cmd *cobra.Command) (handler.InstallOptions, error) {
 		PruneStale:     pruneStale,
 		Force:          force,
 		Note:           note,
+	}, nil
+}
+
+func parsePromptOptions(cmd *cobra.Command, args []string) (handler.PromptOptions, error) {
+	// Request is the first positional argument
+	request := args[0]
+
+	// Parse all flags
+	run, _ := cmd.Flags().GetString("run")
+	output, _ := cmd.Flags().GetString("output")
+	provider, _ := cmd.Flags().GetString("provider")
+	maxContextTokens, _ := cmd.Flags().GetInt("max-context-tokens")
+	maxOutputTokens, _ := cmd.Flags().GetInt("max-output-tokens")
+	dryRun, _ := cmd.Flags().GetBool("dry-run")
+	autoConfirm, _ := cmd.Flags().GetBool("auto-confirm")
+	forceNew, _ := cmd.Flags().GetBool("force-new")
+	forceCreate, _ := cmd.Flags().GetBool("force-create")
+	forceUpdate, _ := cmd.Flags().GetBool("force-update")
+	include, _ := cmd.Flags().GetStringSlice("include")
+	exclude, _ := cmd.Flags().GetStringSlice("exclude")
+	noEmbeddings, _ := cmd.Flags().GetBool("no-embeddings")
+	embeddingProvider, _ := cmd.Flags().GetString("embedding-provider")
+	planOnly, _ := cmd.Flags().GetBool("plan-only")
+	withPlan, _ := cmd.Flags().GetBool("with-plan")
+	enableCritique, _ := cmd.Flags().GetBool("enable-critique")
+	noAggregated, _ := cmd.Flags().GetBool("no-aggregated")
+	noCategorized, _ := cmd.Flags().GetBool("no-categorized")
+	noChunkSummaries, _ := cmd.Flags().GetBool("no-chunk-summaries")
+	repo, _ := cmd.Flags().GetString("repo")
+	includeExistingRule, _ := cmd.Flags().GetBool("include-existing-rule")
+	maxSegmentsPerType, _ := cmd.Flags().GetInt("max-segments-per-type")
+	spec, _ := cmd.Flags().GetStringSlice("spec")
+	specDir, _ := cmd.Flags().GetString("spec-dir")
+	specMaxSegments, _ := cmd.Flags().GetInt("spec-max-segments")
+
+	return handler.PromptOptions{
+		Request:             request,
+		Run:                 run,
+		Output:              output,
+		Provider:            provider,
+		MaxContextTokens:    maxContextTokens,
+		MaxOutputTokens:     maxOutputTokens,
+		DryRun:              dryRun,
+		AutoConfirm:         autoConfirm,
+		ForceNew:            forceNew,
+		ForceCreate:         forceCreate,
+		ForceUpdate:         forceUpdate,
+		Include:             include,
+		Exclude:             exclude,
+		NoEmbeddings:        noEmbeddings,
+		EmbeddingProvider:   embeddingProvider,
+		PlanOnly:            planOnly,
+		WithPlan:            withPlan,
+		EnableCritique:      enableCritique,
+		NoAggregated:        noAggregated,
+		NoCategorized:       noCategorized,
+		NoChunkSummaries:    noChunkSummaries,
+		Repo:                repo,
+		IncludeExistingRule: includeExistingRule,
+		MaxSegmentsPerType:  maxSegmentsPerType,
+		Spec:                spec,
+		SpecDir:             specDir,
+		SpecMaxSegments:     specMaxSegments,
 	}, nil
 }

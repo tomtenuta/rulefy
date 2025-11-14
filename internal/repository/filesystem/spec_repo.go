@@ -154,6 +154,38 @@ func (r *SpecRepository) Load(ctx context.Context, specID string, registryDir st
 	return &manifest, segments, nil
 }
 
+// LoadManifestOnly retrieves only the spec manifest without loading segments.
+// This is useful for quickly checking if a spec exists or reading metadata.
+func (r *SpecRepository) LoadManifestOnly(ctx context.Context, manifestPath string) (*domain.SpecManifest, error) {
+	r.logger.Debug("loading manifest only", zap.String("path", manifestPath))
+
+	// Check if manifest file exists
+	exists, err := r.fileRepo.Exists(ctx, manifestPath)
+	if err != nil {
+		return nil, fmt.Errorf("checking manifest file: %w", err)
+	}
+	if !exists {
+		return nil, fmt.Errorf("manifest not found: %s", manifestPath)
+	}
+
+	// Load manifest
+	manifestData, err := r.fileRepo.ReadFile(ctx, manifestPath)
+	if err != nil {
+		return nil, fmt.Errorf("reading manifest: %w", err)
+	}
+
+	var manifest domain.SpecManifest
+	if err := json.Unmarshal(manifestData, &manifest); err != nil {
+		return nil, fmt.Errorf("unmarshaling manifest: %w", err)
+	}
+
+	if err := manifest.Validate(); err != nil {
+		return nil, fmt.Errorf("manifest validation failed: %w", err)
+	}
+
+	return &manifest, nil
+}
+
 // List returns all spec IDs in the registry, sorted alphabetically.
 func (r *SpecRepository) List(ctx context.Context, registryDir string) ([]string, error) {
 	r.logger.Debug("listing specs", zap.String("dir", registryDir))

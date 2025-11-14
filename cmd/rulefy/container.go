@@ -11,6 +11,7 @@ import (
 	"github.com/niklub/rulefy/internal/service/analysis"
 	"github.com/niklub/rulefy/internal/service/ingestion"
 	"github.com/niklub/rulefy/internal/service/llm"
+	"github.com/niklub/rulefy/internal/service/targeting"
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
 	"go.uber.org/zap"
@@ -49,6 +50,11 @@ type Container struct {
 	CostTracker     *llm.CostTracker
 	PromptCache     llm.PromptCache
 	LLMOrchestrator llm.Orchestrator
+
+	// Targeting Services
+	ContextBuilder  targeting.ContextBuilder
+	ProfileMatcher  targeting.ProfileMatcher
+	CritiqueService targeting.CritiqueService
 }
 
 // NewContainer creates a new container with all services initialized.
@@ -161,6 +167,33 @@ func NewContainer(cfg *config.Config) (*Container, error) {
 		return nil, fmt.Errorf("failed to create LLM orchestrator: %w", err)
 	}
 
+	// Initialize targeting services
+	// Note: SpecsDir defaults to "rulefy_specs" if not configured
+	specsDir := "rulefy_specs"
+	contextBuilder, err := targeting.NewContextBuilder(targeting.ContextBuilderConfig{
+		ChunkRepo:    nil, // Not used by context builder
+		CategoryRepo: categoryRepo,
+		SpecRepo:     specRepo,
+		AggRepo:      aggRepo,
+		TokenCounter: tokenCounter,
+		Logger:       zerologLogger,
+		BaseDir:      cfg.OutputDir,
+		RegistryDir:  specsDir,
+	})
+	if err != nil {
+		return nil, fmt.Errorf("failed to create context builder: %w", err)
+	}
+
+	profileMatcher := targeting.NewProfileMatcher(zerologLogger)
+
+	critiqueService, err := targeting.NewCritiqueService(targeting.CritiqueServiceConfig{
+		Orchestrator: orchestrator,
+		Logger:       zerologLogger,
+	})
+	if err != nil {
+		return nil, fmt.Errorf("failed to create critique service: %w", err)
+	}
+
 	// Build container
 	container := &Container{
 		Config: cfg,
@@ -193,6 +226,11 @@ func NewContainer(cfg *config.Config) (*Container, error) {
 		CostTracker:     costTracker,
 		PromptCache:     promptCache,
 		LLMOrchestrator: orchestrator,
+
+		// Targeting Services
+		ContextBuilder:  contextBuilder,
+		ProfileMatcher:  profileMatcher,
+		CritiqueService: critiqueService,
 	}
 
 	zerologLogger.Debug().Msg("Container initialized successfully")
@@ -289,6 +327,17 @@ func (c *Container) ValidateServices() error {
 	}
 	if c.LLMOrchestrator == nil {
 		return fmt.Errorf("LLM orchestrator is nil")
+	}
+
+	// Validate targeting services
+	if c.ContextBuilder == nil {
+		return fmt.Errorf("context builder is nil")
+	}
+	if c.ProfileMatcher == nil {
+		return fmt.Errorf("profile matcher is nil")
+	}
+	if c.CritiqueService == nil {
+		return fmt.Errorf("critique service is nil")
 	}
 
 	return nil
