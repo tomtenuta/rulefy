@@ -304,7 +304,26 @@ to the Cursor rules directory with optional backup and filtering.`,
   # Install only charter
   rulefy install --charter-only`,
 		RunE: func(cmd *cobra.Command, args []string) error {
-			return fmt.Errorf("install command not yet implemented")
+			// Parse options from flags
+			opts, err := parseInstallOptions(cmd)
+			if err != nil {
+				return err
+			}
+
+			// Create handler
+			h := handler.NewInstallHandler(
+				container.CategoryRepo,
+				container.SpecRepo,
+				container.FileRepo,
+				container.RunRepo,
+			)
+
+			// Create context
+			verbose, _ := cmd.Flags().GetBool("verbose")
+			hctx := handler.NewHandlerContext(cmd.Context(), container.Config, verbose)
+
+			// Execute
+			return h.Execute(hctx, opts)
 		},
 	}
 
@@ -644,5 +663,35 @@ func parseCharterOptions(cmd *cobra.Command) (handler.CharterOptions, error) {
 		NoClusters:           noClusters,
 		NoDirectory:          noDirectory,
 		Output:               output,
+	}, nil
+}
+
+func parseInstallOptions(cmd *cobra.Command) (handler.InstallOptions, error) {
+	cursorDir, _ := cmd.Flags().GetString("cursor-dir")
+	runsDir, _ := cmd.Flags().GetString("runs-dir")
+	runID, _ := cmd.Flags().GetString("run-id")
+	include, _ := cmd.Flags().GetStringSlice("include")
+	groups, _ := cmd.Flags().GetStringSlice("groups")
+	charterOnly, _ := cmd.Flags().GetBool("charter-only")
+	categoriesOnly, _ := cmd.Flags().GetBool("categories-only")
+	dryRun, _ := cmd.Flags().GetBool("dry-run")
+	backup, _ := cmd.Flags().GetBool("backup")
+	pruneStale, _ := cmd.Flags().GetBool("prune-stale")
+	force, _ := cmd.Flags().GetBool("force")
+	note, _ := cmd.Flags().GetString("note")
+
+	return handler.InstallOptions{
+		CursorDir:      cursorDir,
+		RunsDir:        runsDir,
+		RunID:          runID,
+		Include:        include,
+		Groups:         groups,
+		CharterOnly:    charterOnly,
+		CategoriesOnly: categoriesOnly,
+		DryRun:         dryRun,
+		Backup:         backup,
+		PruneStale:     pruneStale,
+		Force:          force,
+		Note:           note,
 	}, nil
 }
