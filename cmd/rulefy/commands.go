@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 
+	"github.com/niklub/rulefy/internal/handler"
 	"github.com/spf13/cobra"
 )
 
@@ -28,8 +29,32 @@ Optionally aggregates insights and categorizes them into meaningful groups.`,
   # Include only specific files
   rulefy generate --include "**/*.ts" --include "**/*.tsx"`,
 		RunE: func(cmd *cobra.Command, args []string) error {
-			// Will be implemented with handler
-			return fmt.Errorf("generate command not yet implemented")
+			// Parse options from flags
+			opts, err := parseGenerateOptions(cmd, args)
+			if err != nil {
+				return err
+			}
+
+			// Create handler
+			h := handler.NewGenerateHandler(
+				container.RepomixService,
+				container.TokenCounter,
+				container.ChunkerService,
+				container.KeywordExtractor,
+				container.InsightExtractor,
+				container.ClusteringService,
+				container.AggregatorService,
+				container.RunRepo,
+				container.ChunkRepo,
+				container.CategoryRepo,
+			)
+
+			// Create context
+			verbose, _ := cmd.Flags().GetBool("verbose")
+			hctx := handler.NewHandlerContext(cmd.Context(), container.Config, verbose)
+
+			// Execute
+			return h.Execute(hctx, opts)
 		},
 	}
 
@@ -68,6 +93,9 @@ Optionally aggregates insights and categorizes them into meaningful groups.`,
 	cmd.Flags().String("remote", "", "Remote repository URL to analyze")
 	cmd.Flags().Bool("no-chunks", false, "Skip chunking step")
 
+	// Output
+	cmd.Flags().String("output", "", "Output directory (default: rulefy_rules)")
+
 	return cmd
 }
 
@@ -90,7 +118,23 @@ then synthesizes Cursor rules for each category.`,
   # Custom synthesis with more categories
   rulefy categorize --synthesis-level 12 --max-categories 15`,
 		RunE: func(cmd *cobra.Command, args []string) error {
-			return fmt.Errorf("categorize command not yet implemented")
+			opts, err := parseCategorizeOptions(cmd, args)
+			if err != nil {
+				return err
+			}
+
+			h := handler.NewCategorizeHandler(
+				container.AggregatorService,
+				container.LLMOrchestrator,
+				container.RunRepo,
+				container.ChunkRepo,
+				container.CategoryRepo,
+			)
+
+			verbose, _ := cmd.Flags().GetBool("verbose")
+			hctx := handler.NewHandlerContext(cmd.Context(), container.Config, verbose)
+
+			return h.Execute(hctx, opts)
 		},
 	}
 
@@ -140,7 +184,21 @@ without AI-based categorization or rule synthesis.`,
   # Aggregate with custom threshold
   rulefy aggregate --aggregation-threshold 0.4`,
 		RunE: func(cmd *cobra.Command, args []string) error {
-			return fmt.Errorf("aggregate command not yet implemented")
+			opts, err := parseAggregateOptions(cmd, args)
+			if err != nil {
+				return err
+			}
+
+			h := handler.NewAggregateHandler(
+				container.AggregatorService,
+				container.RunRepo,
+				container.ChunkRepo,
+			)
+
+			verbose, _ := cmd.Flags().GetBool("verbose")
+			hctx := handler.NewHandlerContext(cmd.Context(), container.Config, verbose)
+
+			return h.Execute(hctx, opts)
 		},
 	}
 
@@ -185,7 +243,22 @@ and category manifests. The charter provides overarching guidance.`,
   # Customize charter generation
   rulefy charter --max-summary-chars 5000 --max-cluster-highlights 10`,
 		RunE: func(cmd *cobra.Command, args []string) error {
-			return fmt.Errorf("charter command not yet implemented")
+			opts, err := parseCharterOptions(cmd)
+			if err != nil {
+				return err
+			}
+
+			h := handler.NewCharterHandler(
+				container.LLMOrchestrator,
+				container.RunRepo,
+				container.AggregationRepo,
+				container.CategoryRepo,
+			)
+
+			verbose, _ := cmd.Flags().GetBool("verbose")
+			hctx := handler.NewHandlerContext(cmd.Context(), container.Config, verbose)
+
+			return h.Execute(hctx, opts)
 		},
 	}
 
@@ -420,4 +493,156 @@ approval status before installation.`,
 	cmd.Flags().String("run-id", "", "Run ID (default: latest)")
 
 	return cmd
+}
+
+// Helper functions for parsing command options
+
+func parseGenerateOptions(cmd *cobra.Command, args []string) (handler.GenerateOptions, error) {
+	path, err := getPathArgOrCwd(args)
+	if err != nil {
+		return handler.GenerateOptions{}, err
+	}
+
+	provider, _ := cmd.Flags().GetString("provider")
+	chunkSize, _ := cmd.Flags().GetInt("chunk-size")
+	chunkDelay, _ := cmd.Flags().GetInt("chunk-delay")
+	aggregationThreshold, _ := cmd.Flags().GetFloat64("aggregation-threshold")
+	maxAggregationTokens, _ := cmd.Flags().GetInt("max-aggregation-tokens")
+	clusterSimilarity, _ := cmd.Flags().GetFloat64("cluster-similarity")
+	description, _ := cmd.Flags().GetString("description")
+	ruleType, _ := cmd.Flags().GetString("rule-type")
+	keepRuns, _ := cmd.Flags().GetBool("keep-runs")
+	noLatest, _ := cmd.Flags().GetBool("no-latest")
+	dryRun, _ := cmd.Flags().GetBool("dry-run")
+	summaryOnly, _ := cmd.Flags().GetBool("summary-only")
+	noCharter, _ := cmd.Flags().GetBool("no-charter")
+	noPreserveExamples, _ := cmd.Flags().GetBool("no-preserve-examples")
+	noDetectConflicts, _ := cmd.Flags().GetBool("no-detect-conflicts")
+	include, _ := cmd.Flags().GetStringSlice("include")
+	exclude, _ := cmd.Flags().GetStringSlice("exclude")
+	remote, _ := cmd.Flags().GetString("remote")
+	noChunks, _ := cmd.Flags().GetBool("no-chunks")
+	output, _ := cmd.Flags().GetString("output")
+
+	return handler.GenerateOptions{
+		Path:                 path,
+		Provider:             provider,
+		ChunkSize:            chunkSize,
+		ChunkDelay:           chunkDelay,
+		AggregationThreshold: aggregationThreshold,
+		MaxAggregationTokens: maxAggregationTokens,
+		ClusterSimilarity:    clusterSimilarity,
+		Description:          description,
+		RuleType:             ruleType,
+		KeepRuns:             keepRuns,
+		NoLatest:             noLatest,
+		DryRun:               dryRun,
+		SummaryOnly:          summaryOnly,
+		NoCharter:            noCharter,
+		NoPreserveExamples:   noPreserveExamples,
+		NoDetectConflicts:    noDetectConflicts,
+		Include:              include,
+		Exclude:              exclude,
+		Remote:               remote,
+		NoChunks:             noChunks,
+		Output:               output,
+	}, nil
+}
+
+func parseCategorizeOptions(cmd *cobra.Command, args []string) (handler.CategorizeOptions, error) {
+	path, err := getPathArgOrCwd(args)
+	if err != nil {
+		return handler.CategorizeOptions{}, err
+	}
+
+	runID, _ := cmd.Flags().GetString("run-id")
+	provider, _ := cmd.Flags().GetString("provider")
+	synthesisLevel, _ := cmd.Flags().GetInt("synthesis-level")
+	maxCategories, _ := cmd.Flags().GetInt("max-categories")
+	minCategorySize, _ := cmd.Flags().GetInt("min-category-size")
+	aggregationThreshold, _ := cmd.Flags().GetFloat64("aggregation-threshold")
+	clusterSimilarity, _ := cmd.Flags().GetFloat64("cluster-similarity")
+	maxAggregationTokens, _ := cmd.Flags().GetInt("max-aggregation-tokens")
+	keepRuns, _ := cmd.Flags().GetBool("keep-runs")
+	noLatest, _ := cmd.Flags().GetBool("no-latest")
+	summaryOnly, _ := cmd.Flags().GetBool("summary-only")
+	noCharter, _ := cmd.Flags().GetBool("no-charter")
+	noPreserveExamples, _ := cmd.Flags().GetBool("no-preserve-examples")
+	noDetectConflicts, _ := cmd.Flags().GetBool("no-detect-conflicts")
+	noIndustryStandards, _ := cmd.Flags().GetBool("no-industry-standards")
+	output, _ := cmd.Flags().GetString("output")
+
+	return handler.CategorizeOptions{
+		Path:                 path,
+		RunID:                runID,
+		Provider:             provider,
+		SynthesisLevel:       synthesisLevel,
+		MaxCategories:        maxCategories,
+		MinCategorySize:      minCategorySize,
+		AggregationThreshold: aggregationThreshold,
+		ClusterSimilarity:    clusterSimilarity,
+		MaxAggregationTokens: maxAggregationTokens,
+		KeepRuns:             keepRuns,
+		NoLatest:             noLatest,
+		SummaryOnly:          summaryOnly,
+		NoCharter:            noCharter,
+		NoPreserveExamples:   noPreserveExamples,
+		NoDetectConflicts:    noDetectConflicts,
+		NoIndustryStandards:  noIndustryStandards,
+		Output:               output,
+	}, nil
+}
+
+func parseAggregateOptions(cmd *cobra.Command, args []string) (handler.AggregateOptions, error) {
+	path, err := getPathArgOrCwd(args)
+	if err != nil {
+		return handler.AggregateOptions{}, err
+	}
+
+	runID, _ := cmd.Flags().GetString("run-id")
+	aggregationThreshold, _ := cmd.Flags().GetFloat64("aggregation-threshold")
+	maxAggregationTokens, _ := cmd.Flags().GetInt("max-aggregation-tokens")
+	clusterSimilarity, _ := cmd.Flags().GetFloat64("cluster-similarity")
+	keepRuns, _ := cmd.Flags().GetBool("keep-runs")
+	noLatest, _ := cmd.Flags().GetBool("no-latest")
+	summaryOnly, _ := cmd.Flags().GetBool("summary-only")
+	noPreserveExamples, _ := cmd.Flags().GetBool("no-preserve-examples")
+	noDetectConflicts, _ := cmd.Flags().GetBool("no-detect-conflicts")
+	output, _ := cmd.Flags().GetString("output")
+
+	return handler.AggregateOptions{
+		Path:                 path,
+		RunID:                runID,
+		AggregationThreshold: aggregationThreshold,
+		MaxAggregationTokens: maxAggregationTokens,
+		ClusterSimilarity:    clusterSimilarity,
+		KeepRuns:             keepRuns,
+		NoLatest:             noLatest,
+		SummaryOnly:          summaryOnly,
+		NoPreserveExamples:   noPreserveExamples,
+		NoDetectConflicts:    noDetectConflicts,
+		Output:               output,
+	}, nil
+}
+
+func parseCharterOptions(cmd *cobra.Command) (handler.CharterOptions, error) {
+	runID, _ := cmd.Flags().GetString("run-id")
+	provider, _ := cmd.Flags().GetString("provider")
+	maxSummaryChars, _ := cmd.Flags().GetInt("max-summary-chars")
+	maxClusterHighlights, _ := cmd.Flags().GetInt("max-cluster-highlights")
+	noAggregated, _ := cmd.Flags().GetBool("no-aggregated")
+	noClusters, _ := cmd.Flags().GetBool("no-clusters")
+	noDirectory, _ := cmd.Flags().GetBool("no-directory")
+	output, _ := cmd.Flags().GetString("output")
+
+	return handler.CharterOptions{
+		RunID:                runID,
+		Provider:             provider,
+		MaxSummaryChars:      maxSummaryChars,
+		MaxClusterHighlights: maxClusterHighlights,
+		NoAggregated:         noAggregated,
+		NoClusters:           noClusters,
+		NoDirectory:          noDirectory,
+		Output:               output,
+	}, nil
 }

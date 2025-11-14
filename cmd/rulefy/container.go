@@ -7,6 +7,7 @@ import (
 
 	"github.com/niklub/rulefy/internal/config"
 	"github.com/niklub/rulefy/internal/repository/filesystem"
+	"github.com/niklub/rulefy/internal/service/aggregation"
 	"github.com/niklub/rulefy/internal/service/analysis"
 	"github.com/niklub/rulefy/internal/service/ingestion"
 	"github.com/niklub/rulefy/internal/service/llm"
@@ -35,6 +36,9 @@ type Container struct {
 	KeywordExtractor  analysis.KeywordExtractor
 	InsightExtractor  analysis.InsightExtractor
 	ClusteringService analysis.ClusteringService
+
+	// Aggregation Services
+	AggregatorService aggregation.AggregatorService
 
 	// Ingestion Services
 	RepomixService ingestion.RepomixService
@@ -84,6 +88,17 @@ func NewContainer(cfg *config.Config) (*Container, error) {
 	keywordExtractor := analysis.NewDefaultKeywordExtractor()
 	insightExtractor := analysis.NewDefaultInsightExtractor(keywordExtractor)
 	clusteringService := analysis.NewDefaultClusteringService()
+
+	// Initialize aggregation services
+	conflictDetector := aggregation.NewDualSourceDetector()
+	exampleCollector := aggregation.NewCodeExampleCollector()
+	markdownBuilder := aggregation.NewHybridMarkdownBuilder()
+	aggregatorService := aggregation.NewDefaultAggregator(
+		clusteringService,
+		conflictDetector,
+		exampleCollector,
+		markdownBuilder,
+	)
 
 	// Initialize ingestion services
 	repomixService := ingestion.NewRepomixService()
@@ -166,6 +181,9 @@ func NewContainer(cfg *config.Config) (*Container, error) {
 		InsightExtractor:  insightExtractor,
 		ClusteringService: clusteringService,
 
+		// Aggregation Services
+		AggregatorService: aggregatorService,
+
 		// Ingestion Services
 		RepomixService: repomixService,
 
@@ -244,6 +262,11 @@ func (c *Container) ValidateServices() error {
 	}
 	if c.ClusteringService == nil {
 		return fmt.Errorf("clustering service is nil")
+	}
+
+	// Validate aggregation services
+	if c.AggregatorService == nil {
+		return fmt.Errorf("aggregator service is nil")
 	}
 
 	// Validate ingestion services
