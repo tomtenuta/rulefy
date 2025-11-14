@@ -21,6 +21,15 @@ type Config struct {
 	// Pipeline settings
 	Pipeline PipelineConfig `mapstructure:"pipeline"`
 
+	// Analysis settings
+	Analysis AnalysisConfig `mapstructure:"analysis"`
+
+	// Clustering settings
+	Clustering ClusteringConfig `mapstructure:"clustering"`
+
+	// Aggregation settings
+	Aggregation AggregationConfig `mapstructure:"aggregation"`
+
 	// Telemetry settings
 	Telemetry TelemetryConfig `mapstructure:"telemetry"`
 }
@@ -39,6 +48,30 @@ type PipelineConfig struct {
 	MaxConcurrency     int  `mapstructure:"max_concurrency"`
 	ChunkDelay         int  `mapstructure:"chunk_delay"`
 	AggregationEnabled bool `mapstructure:"aggregation_enabled"`
+}
+
+// AnalysisConfig holds analysis service configuration.
+type AnalysisConfig struct {
+	ChunkSize        int  `mapstructure:"chunk_size"`
+	ChunkOverlap     int  `mapstructure:"chunk_overlap"`
+	MaxKeywords      int  `mapstructure:"max_keywords"`
+	MinKeywordLength int  `mapstructure:"min_keyword_length"`
+	StopWordsEnabled bool `mapstructure:"stop_words_enabled"`
+}
+
+// ClusteringConfig holds clustering service configuration.
+type ClusteringConfig struct {
+	SimilarityThreshold float64 `mapstructure:"similarity_threshold"`
+	MaxClusterSize      int     `mapstructure:"max_cluster_size"`
+}
+
+// AggregationConfig holds aggregation service configuration.
+type AggregationConfig struct {
+	ChunkThreshold    int  `mapstructure:"chunk_threshold"`
+	MaxOutputTokens   int  `mapstructure:"max_output_tokens"`
+	PreserveExamples  bool `mapstructure:"preserve_examples"`
+	ConflictDetection bool `mapstructure:"conflict_detection"`
+	IncludeRawSources bool `mapstructure:"include_raw_sources"`
 }
 
 // TelemetryConfig holds OpenTelemetry configuration.

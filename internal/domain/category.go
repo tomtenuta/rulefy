@@ -100,7 +100,8 @@ func (cm *CategoryManifest) Validate() error {
 }
 
 // MarshalJSON customizes JSON marshaling to format GeneratedAt as ISO 8601.
-func (cm *CategoryManifest) MarshalJSON() ([]byte, error) {
+// Uses value receiver to ensure it's called when marshaling both values and pointers.
+func (cm CategoryManifest) MarshalJSON() ([]byte, error) {
 	// Prepare optional timestamp
 	var generatedAt *string
 	if !cm.GeneratedAt.IsZero() {

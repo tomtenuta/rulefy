@@ -476,8 +476,8 @@ func TestCategoryManifest_JSON_WithTimestamp(t *testing.T) {
 	data, err := json.Marshal(manifest)
 	require.NoError(t, err)
 
-	// Verify ISO 8601 format
-	assert.Contains(t, string(data), "2024-01-15T10:30:00Z")
+	// Verify ISO 8601 format with milliseconds
+	assert.Contains(t, string(data), "2024-01-15T10:30:00.000Z")
 
 	// Unmarshal back
 	var decoded CategoryManifest

@@ -69,7 +69,8 @@ type PromptedRuleSummary struct {
 }
 
 // MarshalJSON customizes JSON marshaling to format GeneratedAt as ISO 8601.
-func (p *PromptedRuleSummary) MarshalJSON() ([]byte, error) {
+// Uses value receiver to ensure it's called when marshaling both values and pointers.
+func (p PromptedRuleSummary) MarshalJSON() ([]byte, error) {
 	// Format timestamp as ISO 8601 with milliseconds (always show .000 even if zero)
 	ts := p.GeneratedAt.UTC()
 	generatedAt := fmt.Sprintf("%04d-%02d-%02dT%02d:%02d:%02d.%03dZ",
@@ -185,7 +186,8 @@ func (r *RunManifestEntry) Validate() error {
 }
 
 // MarshalJSON customizes JSON marshaling to format timestamps as ISO 8601 with milliseconds.
-func (r *RunManifestEntry) MarshalJSON() ([]byte, error) {
+// Uses value receiver to ensure it's called when marshaling both values and pointers.
+func (r RunManifestEntry) MarshalJSON() ([]byte, error) {
 	// Format CreatedAt as ISO 8601 with milliseconds (always show .000 even if zero)
 	ts := r.CreatedAt.UTC()
 	createdAt := fmt.Sprintf("%04d-%02d-%02dT%02d:%02d:%02d.%03dZ",

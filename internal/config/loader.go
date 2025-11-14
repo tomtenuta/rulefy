@@ -115,6 +115,24 @@ func setDefaults(v *viper.Viper) {
 	v.SetDefault("pipeline.chunk_delay", 0)
 	v.SetDefault("pipeline.aggregation_enabled", true)
 
+	// Analysis defaults
+	v.SetDefault("analysis.chunk_size", 100000)
+	v.SetDefault("analysis.chunk_overlap", 0)
+	v.SetDefault("analysis.max_keywords", 15)
+	v.SetDefault("analysis.min_keyword_length", 4)
+	v.SetDefault("analysis.stop_words_enabled", true)
+
+	// Clustering defaults
+	v.SetDefault("clustering.similarity_threshold", 0.3)
+	v.SetDefault("clustering.max_cluster_size", 0)
+
+	// Aggregation defaults
+	v.SetDefault("aggregation.chunk_threshold", 10)
+	v.SetDefault("aggregation.max_output_tokens", 5000)
+	v.SetDefault("aggregation.preserve_examples", true)
+	v.SetDefault("aggregation.conflict_detection", true)
+	v.SetDefault("aggregation.include_raw_sources", true)
+
 	// Telemetry defaults
 	v.SetDefault("telemetry.enabled", false)
 	v.SetDefault("telemetry.otlp_endpoint", "localhost:4317")
