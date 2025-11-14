@@ -74,11 +74,40 @@ func initializeContainer() (*Container, error) {
 func newRootCommand() *cobra.Command {
 	rootCmd := &cobra.Command{
 		Use:   "rulefy",
-		Short: "Transform repositories into Cursor AI rules",
-		Long: `Rulify generates comprehensive Cursor AI rules from code repositories.
-It analyzes your codebase, extracts patterns, and synthesizes targeted rules
-using AI to enhance your development workflow.`,
+		Short: "AI-powered Cursor rules generator for your codebase",
+		Long: `Rulefy analyzes your code repository and generates intelligent Cursor AI rules
+that teach the AI about your project's patterns, conventions, and architecture.
+
+The tool performs deep codebase analysis, extracts insights about coding patterns,
+and synthesizes targeted rules using Claude AI to enhance your development workflow.
+
+Features:
+  • Repository analysis with intelligent chunking
+  • Semantic clustering and aggregation
+  • AI-powered categorization and rule synthesis
+  • Project charter generation
+  • Flexible installation strategies
+  • Targeted rule generation from natural language
+  • Specification-driven workflows
+  • Rule effectiveness review`,
 		Version: fmt.Sprintf("%s (commit: %s, built: %s)", version, commit, buildTime),
+		Example: `  # Generate rules for current directory
+  rulefy generate
+
+  # Generate and categorize for a specific repository
+  rulefy generate ./my-project --description "REST API service"
+
+  # Review and install rules
+  rulefy review
+  rulefy install --cursor-dir .cursor/rules
+
+  # Generate targeted rule from natural language
+  rulefy prompt "Add error handling for database operations"
+
+  # View all available commands
+  rulefy --help`,
+		SilenceUsage:  true,
+		SilenceErrors: true,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			// Default action: show help
 			return cmd.Help()
@@ -106,6 +135,7 @@ using AI to enhance your development workflow.`,
 	// This will be fully initialized on first use by handlers
 	containerPlaceholder := &Container{}
 
+	// Add all commands
 	rootCmd.AddCommand(newGenerateCommand(containerPlaceholder))
 	rootCmd.AddCommand(newCategorizeCommand(containerPlaceholder))
 	rootCmd.AddCommand(newAggregateCommand(containerPlaceholder))
@@ -114,9 +144,77 @@ using AI to enhance your development workflow.`,
 	rootCmd.AddCommand(newPromptCommand(containerPlaceholder))
 	rootCmd.AddCommand(newSpecsCommand(containerPlaceholder))
 	rootCmd.AddCommand(newReviewCommand(containerPlaceholder))
+	rootCmd.AddCommand(newVersionCommand())
+	rootCmd.AddCommand(newCompletionCommand())
 
 	// Suppress color to avoid unused import warning
 	_ = color.New(color.FgBlue)
 
 	return rootCmd
+}
+
+// newVersionCommand creates a detailed version command
+func newVersionCommand() *cobra.Command {
+	return &cobra.Command{
+		Use:   "version",
+		Short: "Print version information",
+		Long:  "Display detailed version, build, and runtime information for Rulefy",
+		Run: func(cmd *cobra.Command, args []string) {
+			fmt.Printf("Rulefy %s\n", version)
+			fmt.Printf("Commit: %s\n", commit)
+			fmt.Printf("Built:  %s\n", buildTime)
+			fmt.Printf("Go:     %s\n", "1.21+")
+		},
+	}
+}
+
+// newCompletionCommand creates shell completion command
+func newCompletionCommand() *cobra.Command {
+	return &cobra.Command{
+		Use:   "completion [bash|zsh|fish|powershell]",
+		Short: "Generate shell completion scripts",
+		Long: `Generate shell completion scripts for Rulefy commands.
+
+The completion script allows tab-completion of commands, flags, and arguments.
+
+To load completions:
+
+Bash:
+  $ source <(rulefy completion bash)
+  # To load completions for each session, execute once:
+  # Linux:
+  $ rulefy completion bash > /etc/bash_completion.d/rulefy
+  # macOS:
+  $ rulefy completion bash > /usr/local/etc/bash_completion.d/rulefy
+
+Zsh:
+  $ source <(rulefy completion zsh)
+  # To load completions for each session, execute once:
+  $ rulefy completion zsh > "${fpath[1]}/_rulefy"
+
+Fish:
+  $ rulefy completion fish | source
+  # To load completions for each session, execute once:
+  $ rulefy completion fish > ~/.config/fish/completions/rulefy.fish
+
+PowerShell:
+  PS> rulefy completion powershell | Out-String | Invoke-Expression
+  # To load completions for every session, add to your PowerShell profile:
+  PS> rulefy completion powershell >> $PROFILE`,
+		DisableFlagsInUseLine: true,
+		ValidArgs:             []string{"bash", "zsh", "fish", "powershell"},
+		Args:                  cobra.ExactValidArgs(1),
+		Run: func(cmd *cobra.Command, args []string) {
+			switch args[0] {
+			case "bash":
+				cmd.Root().GenBashCompletion(os.Stdout)
+			case "zsh":
+				cmd.Root().GenZshCompletion(os.Stdout)
+			case "fish":
+				cmd.Root().GenFishCompletion(os.Stdout, true)
+			case "powershell":
+				cmd.Root().GenPowerShellCompletionWithDesc(os.Stdout)
+			}
+		},
+	}
 }

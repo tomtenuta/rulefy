@@ -1,7 +1,6 @@
 package main
 
 import (
-
 	"github.com/niklub/rulefy/internal/handler"
 	"github.com/spf13/cobra"
 )
