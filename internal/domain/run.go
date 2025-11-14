@@ -2,7 +2,6 @@ package domain
 
 import (
 	"encoding/json"
-	"errors"
 	"fmt"
 	"strings"
 	"time"
@@ -32,27 +31,27 @@ func (r *RunPaths) Validate() error {
 	}
 
 	if r.BaseRunDir == "" {
-		return NewValidationError("BaseRunDir", r.BaseRunDir, errors.New("base run directory cannot be empty"))
+		return NewValidationError("BaseRunDir", r.BaseRunDir, fmt.Errorf("base run directory cannot be empty: %w", ErrValidation))
 	}
 
 	if r.AggregationDir == "" {
-		return NewValidationError("AggregationDir", r.AggregationDir, errors.New("aggregation directory cannot be empty"))
+		return NewValidationError("AggregationDir", r.AggregationDir, fmt.Errorf("aggregation directory cannot be empty: %w", ErrValidation))
 	}
 
 	if r.CategorizedDir == "" {
-		return NewValidationError("CategorizedDir", r.CategorizedDir, errors.New("categorized directory cannot be empty"))
+		return NewValidationError("CategorizedDir", r.CategorizedDir, fmt.Errorf("categorized directory cannot be empty: %w", ErrValidation))
 	}
 
 	if r.ManifestsDir == "" {
-		return NewValidationError("ManifestsDir", r.ManifestsDir, errors.New("manifests directory cannot be empty"))
+		return NewValidationError("ManifestsDir", r.ManifestsDir, fmt.Errorf("manifests directory cannot be empty: %w", ErrValidation))
 	}
 
 	if r.CharterDir == "" {
-		return NewValidationError("CharterDir", r.CharterDir, errors.New("charter directory cannot be empty"))
+		return NewValidationError("CharterDir", r.CharterDir, fmt.Errorf("charter directory cannot be empty: %w", ErrValidation))
 	}
 
 	if r.PromptedDir == "" {
-		return NewValidationError("PromptedDir", r.PromptedDir, errors.New("prompted directory cannot be empty"))
+		return NewValidationError("PromptedDir", r.PromptedDir, fmt.Errorf("prompted directory cannot be empty: %w", ErrValidation))
 	}
 
 	return nil
@@ -71,19 +70,28 @@ type PromptedRuleSummary struct {
 
 // MarshalJSON customizes JSON marshaling to format GeneratedAt as ISO 8601.
 func (p *PromptedRuleSummary) MarshalJSON() ([]byte, error) {
-	type Alias PromptedRuleSummary
+	// Format timestamp as ISO 8601 with milliseconds (always show .000 even if zero)
+	ts := p.GeneratedAt.UTC()
+	generatedAt := fmt.Sprintf("%04d-%02d-%02dT%02d:%02d:%02d.%03dZ",
+		ts.Year(), int(ts.Month()), ts.Day(),
+		ts.Hour(), ts.Minute(), ts.Second(),
+		ts.Nanosecond()/1_000_000)
 
-	temp := &struct {
+	return json.Marshal(&struct {
+		RuleID      string `json:"ruleId"`
 		GeneratedAt string `json:"generatedAt"`
-		*Alias
+		CategoryID  string `json:"categoryId,omitempty"`
+		TargetPath  string `json:"targetPath"`
+		Provider    string `json:"provider"`
+		TokensUsed  int    `json:"tokensUsed,omitempty"`
 	}{
-		Alias: (*Alias)(p),
-	}
-
-	// Format timestamp as ISO 8601 with milliseconds
-	temp.GeneratedAt = p.GeneratedAt.UTC().Format("2006-01-02T15:04:05.000Z07:00")
-
-	return json.Marshal(temp)
+		RuleID:      p.RuleID,
+		GeneratedAt: generatedAt,
+		CategoryID:  p.CategoryID,
+		TargetPath:  p.TargetPath,
+		Provider:    p.Provider,
+		TokensUsed:  p.TokensUsed,
+	})
 }
 
 // UnmarshalJSON customizes JSON unmarshaling to parse ISO 8601 timestamps.
@@ -148,15 +156,15 @@ func (r *RunManifestEntry) Validate() error {
 	}
 
 	if r.CreatedAt.IsZero() {
-		return NewValidationError("CreatedAt", r.CreatedAt, errors.New("created at timestamp cannot be zero"))
+		return NewValidationError("CreatedAt", r.CreatedAt, fmt.Errorf("created at timestamp cannot be zero: %w", ErrValidation))
 	}
 
 	if r.ChunkCount < 0 {
-		return NewValidationError("ChunkCount", r.ChunkCount, errors.New("chunk count cannot be negative"))
+		return NewValidationError("ChunkCount", r.ChunkCount, fmt.Errorf("chunk count cannot be negative: %w", ErrValidation))
 	}
 
 	if r.CategoriesCount < 0 {
-		return NewValidationError("CategoriesCount", r.CategoriesCount, errors.New("categories count cannot be negative"))
+		return NewValidationError("CategoriesCount", r.CategoriesCount, fmt.Errorf("categories count cannot be negative: %w", ErrValidation))
 	}
 
 	if r.OutputDir == "" {
@@ -170,7 +178,7 @@ func (r *RunManifestEntry) Validate() error {
 
 	// Options is required but can be empty
 	if r.Options == nil {
-		return NewValidationError("Options", r.Options, errors.New("options map cannot be nil"))
+		return NewValidationError("Options", r.Options, fmt.Errorf("options map cannot be nil: %w", ErrValidation))
 	}
 
 	return nil
@@ -178,30 +186,73 @@ func (r *RunManifestEntry) Validate() error {
 
 // MarshalJSON customizes JSON marshaling to format timestamps as ISO 8601 with milliseconds.
 func (r *RunManifestEntry) MarshalJSON() ([]byte, error) {
-	type Alias RunManifestEntry
+	// Format CreatedAt as ISO 8601 with milliseconds (always show .000 even if zero)
+	ts := r.CreatedAt.UTC()
+	createdAt := fmt.Sprintf("%04d-%02d-%02dT%02d:%02d:%02d.%03dZ",
+		ts.Year(), int(ts.Month()), ts.Day(),
+		ts.Hour(), ts.Minute(), ts.Second(),
+		ts.Nanosecond()/1_000_000)
 
-	temp := &struct {
-		CreatedAt        string `json:"createdAt"`
-		CharterUpdatedAt string `json:"charterUpdatedAt,omitempty"`
-		LastInstalledAt  string `json:"lastInstalledAt,omitempty"`
-		*Alias
-	}{
-		Alias: (*Alias)(r),
-	}
-
-	// Format CreatedAt as ISO 8601 with milliseconds and Z suffix
-	temp.CreatedAt = r.CreatedAt.UTC().Format("2006-01-02T15:04:05.000Z07:00")
-
-	// Format optional timestamps if not zero
+	// Prepare optional timestamps
+	var charterUpdatedAt *string
 	if !r.CharterUpdatedAt.IsZero() {
-		temp.CharterUpdatedAt = r.CharterUpdatedAt.UTC().Format("2006-01-02T15:04:05.000Z07:00")
+		ts := r.CharterUpdatedAt.UTC()
+		formatted := fmt.Sprintf("%04d-%02d-%02dT%02d:%02d:%02d.%03dZ",
+			ts.Year(), int(ts.Month()), ts.Day(),
+			ts.Hour(), ts.Minute(), ts.Second(),
+			ts.Nanosecond()/1_000_000)
+		charterUpdatedAt = &formatted
 	}
 
+	var lastInstalledAt *string
 	if !r.LastInstalledAt.IsZero() {
-		temp.LastInstalledAt = r.LastInstalledAt.UTC().Format("2006-01-02T15:04:05.000Z07:00")
+		ts := r.LastInstalledAt.UTC()
+		formatted := fmt.Sprintf("%04d-%02d-%02dT%02d:%02d:%02d.%03dZ",
+			ts.Year(), int(ts.Month()), ts.Day(),
+			ts.Hour(), ts.Minute(), ts.Second(),
+			ts.Nanosecond()/1_000_000)
+		lastInstalledAt = &formatted
 	}
 
-	return json.Marshal(temp)
+	return json.Marshal(&struct {
+		RunID              string                 `json:"runId"`
+		CreatedAt          string                 `json:"createdAt"`
+		ChunkCount         int                    `json:"chunkCount"`
+		CategoriesCount    int                    `json:"categoriesCount"`
+		RawSourceCount     int                    `json:"rawSourceCount,omitempty"`
+		CriticalCount      int                    `json:"criticalCount,omitempty"`
+		ConflictCount      int                    `json:"conflictCount,omitempty"`
+		ReviewStatus       string                 `json:"reviewStatus,omitempty"`
+		Notes              []string               `json:"notes,omitempty"`
+		OutputDir          string                 `json:"outputDir"`
+		AggregationEnabled bool                   `json:"aggregationEnabled"`
+		Options            map[string]interface{} `json:"options"`
+		CharterGenerated   bool                   `json:"charterGenerated,omitempty"`
+		CharterPath        string                 `json:"charterPath,omitempty"`
+		CharterProvider    string                 `json:"charterProvider,omitempty"`
+		CharterUpdatedAt   *string                `json:"charterUpdatedAt,omitempty"`
+		LastInstalledAt    *string                `json:"lastInstalledAt,omitempty"`
+		PromptedRules      []PromptedRuleSummary  `json:"promptedRules,omitempty"`
+	}{
+		RunID:              r.RunID,
+		CreatedAt:          createdAt,
+		ChunkCount:         r.ChunkCount,
+		CategoriesCount:    r.CategoriesCount,
+		RawSourceCount:     r.RawSourceCount,
+		CriticalCount:      r.CriticalCount,
+		ConflictCount:      r.ConflictCount,
+		ReviewStatus:       r.ReviewStatus,
+		Notes:              r.Notes,
+		OutputDir:          r.OutputDir,
+		AggregationEnabled: r.AggregationEnabled,
+		Options:            r.Options,
+		CharterGenerated:   r.CharterGenerated,
+		CharterPath:        r.CharterPath,
+		CharterProvider:    r.CharterProvider,
+		CharterUpdatedAt:   charterUpdatedAt,
+		LastInstalledAt:    lastInstalledAt,
+		PromptedRules:      r.PromptedRules,
+	})
 }
 
 // UnmarshalJSON customizes JSON unmarshaling to parse ISO 8601 timestamps.
@@ -259,7 +310,7 @@ type RunManifest struct {
 // Validate ensures the RunManifest has valid structure and entries.
 func (rm *RunManifest) Validate() error {
 	if len(rm.Runs) == 0 {
-		return NewValidationError("Runs", rm.Runs, errors.New("manifest must contain at least one run"))
+		return NewValidationError("Runs", rm.Runs, fmt.Errorf("manifest must contain at least one run: %w", ErrValidation))
 	}
 
 	// Validate each run entry
@@ -271,7 +322,7 @@ func (rm *RunManifest) Validate() error {
 
 		// Check for duplicate run IDs
 		if seen[run.RunID] {
-			return NewValidationError(fmt.Sprintf("Runs[%d]", i), run.RunID, fmt.Errorf("duplicate run ID: %s", run.RunID))
+			return NewValidationError(fmt.Sprintf("Runs[%d]", i), run.RunID, fmt.Errorf("duplicate run ID %s: %w", run.RunID, ErrValidation))
 		}
 		seen[run.RunID] = true
 	}

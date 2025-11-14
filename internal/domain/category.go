@@ -2,7 +2,6 @@ package domain
 
 import (
 	"encoding/json"
-	"errors"
 	"fmt"
 	"strings"
 	"time"
@@ -37,7 +36,7 @@ func (c *CategoryDefinition) Validate() error {
 	}
 
 	if c.Description == "" {
-		return NewValidationError("Description", c.Description, errors.New("description cannot be empty"))
+		return NewValidationError("Description", c.Description, fmt.Errorf("description cannot be empty: %w", ErrValidation))
 	}
 
 	if c.Group == "" {
@@ -47,24 +46,24 @@ func (c *CategoryDefinition) Validate() error {
 	// KeyConcepts is optional but if provided, items shouldn't be empty
 	for i, concept := range c.KeyConcepts {
 		if strings.TrimSpace(concept) == "" {
-			return NewValidationError(fmt.Sprintf("KeyConcepts[%d]", i), concept, errors.New("key concept cannot be empty"))
+			return NewValidationError(fmt.Sprintf("KeyConcepts[%d]", i), concept, fmt.Errorf("key concept cannot be empty: %w", ErrValidation))
 		}
 	}
 
 	// InsightIDs is optional but if provided, must have non-negative values
 	for i, id := range c.InsightIDs {
 		if id < 0 {
-			return NewValidationError(fmt.Sprintf("InsightIDs[%d]", i), id, errors.New("insight ID cannot be negative"))
+			return NewValidationError(fmt.Sprintf("InsightIDs[%d]", i), id, fmt.Errorf("insight ID cannot be negative: %w", ErrValidation))
 		}
 	}
 
 	// RelatedCategories is optional but items should be valid IDs if provided
 	for i, relID := range c.RelatedCategories {
 		if strings.TrimSpace(relID) == "" {
-			return NewValidationError(fmt.Sprintf("RelatedCategories[%d]", i), relID, errors.New("related category cannot be empty"))
+			return NewValidationError(fmt.Sprintf("RelatedCategories[%d]", i), relID, fmt.Errorf("related category cannot be empty: %w", ErrValidation))
 		}
 		if !isValidCategoryID(relID) {
-			return NewValidationError(fmt.Sprintf("RelatedCategories[%d]", i), relID, errors.New("invalid category ID format"))
+			return NewValidationError(fmt.Sprintf("RelatedCategories[%d]", i), relID, fmt.Errorf("invalid category ID format: %w", ErrValidation))
 		}
 	}
 
@@ -81,7 +80,7 @@ type CategoryManifest struct {
 // Validate ensures the CategoryManifest has valid structure and entries.
 func (cm *CategoryManifest) Validate() error {
 	if len(cm.Categories) == 0 {
-		return NewValidationError("Categories", cm.Categories, errors.New("manifest must contain at least one category"))
+		return NewValidationError("Categories", cm.Categories, fmt.Errorf("manifest must contain at least one category: %w", ErrValidation))
 	}
 
 	// Check for duplicate IDs
@@ -92,7 +91,7 @@ func (cm *CategoryManifest) Validate() error {
 		}
 
 		if seen[cat.ID] {
-			return NewValidationError(fmt.Sprintf("Categories[%d]", i), cat.ID, fmt.Errorf("duplicate category ID: %s", cat.ID))
+			return NewValidationError(fmt.Sprintf("Categories[%d]", i), cat.ID, fmt.Errorf("duplicate category ID %s: %w", cat.ID, ErrValidation))
 		}
 		seen[cat.ID] = true
 	}
@@ -102,22 +101,24 @@ func (cm *CategoryManifest) Validate() error {
 
 // MarshalJSON customizes JSON marshaling to format GeneratedAt as ISO 8601.
 func (cm *CategoryManifest) MarshalJSON() ([]byte, error) {
-	type Alias CategoryManifest
-
-	// Create a temporary struct with string timestamp
-	temp := &struct {
-		GeneratedAt string `json:"generatedAt,omitempty"`
-		*Alias
-	}{
-		Alias: (*Alias)(cm),
-	}
-
-	// Format timestamp as ISO 8601 if not zero
+	// Prepare optional timestamp
+	var generatedAt *string
 	if !cm.GeneratedAt.IsZero() {
-		temp.GeneratedAt = cm.GeneratedAt.Format(time.RFC3339)
+		ts := cm.GeneratedAt.UTC()
+		formatted := fmt.Sprintf("%04d-%02d-%02dT%02d:%02d:%02d.%03dZ",
+			ts.Year(), int(ts.Month()), ts.Day(),
+			ts.Hour(), ts.Minute(), ts.Second(),
+			ts.Nanosecond()/1_000_000)
+		generatedAt = &formatted
 	}
 
-	return json.Marshal(temp)
+	return json.Marshal(&struct {
+		GeneratedAt *string                 `json:"generatedAt,omitempty"`
+		Categories  []CategoryManifestEntry `json:"categories"`
+	}{
+		GeneratedAt: generatedAt,
+		Categories:  cm.Categories,
+	})
 }
 
 // UnmarshalJSON customizes JSON unmarshaling to parse ISO 8601 timestamps.
@@ -175,7 +176,7 @@ func (cme *CategoryManifestEntry) Validate() error {
 	}
 
 	if cme.Description == "" {
-		return NewValidationError("Description", cme.Description, errors.New("description cannot be empty"))
+		return NewValidationError("Description", cme.Description, fmt.Errorf("description cannot be empty: %w", ErrValidation))
 	}
 
 	if cme.Group == "" {
@@ -183,13 +184,13 @@ func (cme *CategoryManifestEntry) Validate() error {
 	}
 
 	if cme.RulePath == "" {
-		return NewValidationError("RulePath", cme.RulePath, errors.New("rule path cannot be empty"))
+		return NewValidationError("RulePath", cme.RulePath, fmt.Errorf("rule path cannot be empty: %w", ErrValidation))
 	}
 
 	// Validate related categories
 	for i, relID := range cme.RelatedCategories {
 		if !isValidCategoryID(relID) {
-			return NewValidationError(fmt.Sprintf("RelatedCategories[%d]", i), relID, errors.New("invalid category ID format"))
+			return NewValidationError(fmt.Sprintf("RelatedCategories[%d]", i), relID, fmt.Errorf("invalid category ID format: %w", ErrValidation))
 		}
 	}
 
@@ -224,11 +225,11 @@ func (cr *CategorizedRule) Validate() error {
 	}
 
 	if strings.TrimSpace(cr.RuleContent) == "" {
-		return NewValidationError("RuleContent", cr.RuleContent, errors.New("rule content cannot be empty"))
+		return NewValidationError("RuleContent", cr.RuleContent, fmt.Errorf("rule content cannot be empty: %w", ErrValidation))
 	}
 
 	if cr.RulePath == "" {
-		return NewValidationError("RulePath", cr.RulePath, errors.New("rule path cannot be empty"))
+		return NewValidationError("RulePath", cr.RulePath, fmt.Errorf("rule path cannot be empty: %w", ErrValidation))
 	}
 
 	return nil

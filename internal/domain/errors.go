@@ -8,42 +8,42 @@ import (
 // Domain-level errors represent business rule violations or invalid states.
 // These errors should be checked and handled appropriately by calling code.
 var (
-	// Generic validation error
-	ErrValidation              = errors.New("validation failed")
+	// Generic validation error - base error for all validation failures
+	ErrValidation = errors.New("validation failed")
 
-	// Chunk-related errors
-	ErrInvalidChunkID          = errors.New("invalid chunk ID: must be non-negative")
-	ErrMissingSourceFile       = errors.New("missing source file: cannot be empty")
-	ErrMissingSummary          = errors.New("missing summary: cannot be empty")
-	ErrInvalidImportanceScore  = errors.New("invalid importance score: must be between 0 and 1")
+	// Chunk-related errors - all wrap ErrValidation
+	ErrInvalidChunkID         = fmt.Errorf("invalid chunk ID: must be non-negative: %w", ErrValidation)
+	ErrMissingSourceFile      = fmt.Errorf("missing source file: cannot be empty: %w", ErrValidation)
+	ErrMissingSummary         = fmt.Errorf("missing summary: cannot be empty: %w", ErrValidation)
+	ErrInvalidImportanceScore = fmt.Errorf("invalid importance score: must be between 0 and 1: %w", ErrValidation)
 
-	// Category-related errors
-	ErrInvalidCategoryID       = errors.New("invalid category ID: cannot be empty")
-	ErrMissingCategoryTitle    = errors.New("missing category title: cannot be empty")
-	ErrMissingCategoryGroup    = errors.New("missing category group: cannot be empty")
-	ErrEmptyInsightIDs         = errors.New("empty insight IDs: category must have at least one insight")
-	ErrInvalidGlobPattern      = errors.New("invalid glob pattern")
+	// Category-related errors - all wrap ErrValidation
+	ErrInvalidCategoryID    = fmt.Errorf("invalid category ID: cannot be empty: %w", ErrValidation)
+	ErrMissingCategoryTitle = fmt.Errorf("missing category title: cannot be empty: %w", ErrValidation)
+	ErrMissingCategoryGroup = fmt.Errorf("missing category group: cannot be empty: %w", ErrValidation)
+	ErrEmptyInsightIDs      = fmt.Errorf("empty insight IDs: category must have at least one insight: %w", ErrValidation)
+	ErrInvalidGlobPattern   = fmt.Errorf("invalid glob pattern: %w", ErrValidation)
 
-	// Run-related errors
-	ErrInvalidRunID            = errors.New("invalid run ID: cannot be empty")
-	ErrRunNotFound             = errors.New("run not found")
-	ErrInvalidRunStatus        = errors.New("invalid run status")
-	ErrMissingOutputDir        = errors.New("missing output directory: cannot be empty")
+	// Run-related errors - all wrap ErrValidation
+	ErrInvalidRunID     = fmt.Errorf("invalid run ID: cannot be empty: %w", ErrValidation)
+	ErrRunNotFound      = errors.New("run not found")                                                  // Not a validation error
+	ErrInvalidRunStatus = fmt.Errorf("invalid run status: %w", ErrValidation)
+	ErrMissingOutputDir = fmt.Errorf("missing output directory: cannot be empty: %w", ErrValidation)
 
-	// Spec-related errors
-	ErrInvalidSpecID           = errors.New("invalid spec ID: cannot be empty")
-	ErrMissingSpecTitle        = errors.New("missing spec title: cannot be empty")
-	ErrEmptySpecSegments       = errors.New("empty spec segments: spec must have at least one segment")
+	// Spec-related errors - all wrap ErrValidation
+	ErrInvalidSpecID     = fmt.Errorf("invalid spec ID: cannot be empty: %w", ErrValidation)
+	ErrMissingSpecTitle  = fmt.Errorf("missing spec title: cannot be empty: %w", ErrValidation)
+	ErrEmptySpecSegments = fmt.Errorf("empty spec segments: spec must have at least one segment: %w", ErrValidation)
 
-	// Aggregation-related errors
-	ErrEmptyClusters           = errors.New("empty clusters: aggregation must have at least one cluster")
-	ErrInvalidClusterID        = errors.New("invalid cluster ID: must be non-negative")
-	ErrMissingClusterLabel     = errors.New("missing cluster label: cannot be empty")
+	// Aggregation-related errors - all wrap ErrValidation
+	ErrEmptyClusters       = fmt.Errorf("empty clusters: aggregation must have at least one cluster: %w", ErrValidation)
+	ErrInvalidClusterID    = fmt.Errorf("invalid cluster ID: must be non-negative: %w", ErrValidation)
+	ErrMissingClusterLabel = fmt.Errorf("missing cluster label: cannot be empty: %w", ErrValidation)
 
-	// Prompt-related errors
-	ErrInvalidContextType      = errors.New("invalid context type")
-	ErrMissingPromptRequest    = errors.New("missing prompt request: cannot be empty")
-	ErrEmptyContextSources     = errors.New("empty context sources: must have at least one source")
+	// Prompt-related errors - all wrap ErrValidation
+	ErrInvalidContextType   = fmt.Errorf("invalid context type: %w", ErrValidation)
+	ErrMissingPromptRequest = fmt.Errorf("missing prompt request: cannot be empty: %w", ErrValidation)
+	ErrEmptyContextSources  = fmt.Errorf("empty context sources: must have at least one source: %w", ErrValidation)
 )
 
 // ValidationError represents a failed validation with context about which field failed.

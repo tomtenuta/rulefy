@@ -343,8 +343,8 @@ func TestCategoryManifestEntry_FromDefinition(t *testing.T) {
 	assert.Equal(t, def.RecommendedGlobs, entry.RecommendedGlobs)
 	assert.Equal(t, "/path/to/error-handling.rules.mdc", entry.RulePath)
 
-	// Verify InsightIDs are not copied
-	assert.Nil(t, entry.RelatedCategories[:0])
+	// CategoryManifestEntry doesn't have InsightIDs field, which is correct
+	// (InsightIDs are only in CategoryDefinition, not in the manifest)
 }
 
 func TestCategoryManifest_Validate(t *testing.T) {
