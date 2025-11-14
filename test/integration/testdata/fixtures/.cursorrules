@@ -1,0 +1,18 @@
+# Existing Cursor Rules
+
+These are sample existing rules for testing merge functionality.
+
+## Code Organization
+- Keep functions small and focused
+- Use meaningful variable names
+- Group related functionality together
+
+## Error Handling
+- Always check for errors
+- Return errors to callers
+- Log errors with context
+
+## Testing
+- Write tests for all public APIs
+- Use table-driven tests
+- Mock external dependencies

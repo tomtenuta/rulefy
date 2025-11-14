@@ -1,0 +1,99 @@
+name: Integration Tests
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  integration:
+    name: Integration Tests
+    runs-on: ubuntu-latest
+    
+    strategy:
+      matrix:
+        go-version: ['1.21', '1.22']
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: ${{ matrix.go-version }}
+          cache: true
+      
+      - name: Download dependencies
+        run: go mod download
+      
+      - name: Verify dependencies
+        run: go mod verify
+      
+      - name: Run integration tests
+        run: |
+          go test -v -tags=integration -timeout=30m \
+            -coverprofile=integration-coverage.out \
+            -covermode=atomic \
+            ./test/integration/...
+        env:
+          # Use test API key (not real)
+          ANTHROPIC_API_KEY: test-api-key-integration-ci
+          OPENAI_API_KEY: test-openai-key-integration-ci
+      
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v4
+        with:
+          files: ./integration-coverage.out
+          flags: integration
+          name: integration-tests
+          fail_ci_if_error: false
+      
+      - name: Upload test artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-output-${{ matrix.go-version }}
+          path: |
+            test/integration/testdata/output/
+            *.log
+          retention-days: 7
+      
+      - name: Generate test report
+        if: always()
+        run: |
+          go install github.com/jstemmer/go-junit-report/v2@latest
+          go test -v -tags=integration ./test/integration/... 2>&1 | \
+            go-junit-report -set-exit-code > integration-report.xml
+        continue-on-error: true
+      
+      - name: Publish test report
+        if: always()
+        uses: mikepenz/action-junit-report@v4
+        with:
+          report_paths: 'integration-report.xml'
+          check_name: Integration Test Report - Go ${{ matrix.go-version }}
+          fail_on_failure: true
+
+  integration-short:
+    name: Integration Tests (Short)
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.21'
+          cache: true
+      
+      - name: Run short integration tests
+        run: |
+          go test -v -tags=integration -short -timeout=10m \
+            ./test/integration/...
+        env:
+          ANTHROPIC_API_KEY: test-api-key-integration-ci
+          OPENAI_API_KEY: test-openai-key-integration-ci

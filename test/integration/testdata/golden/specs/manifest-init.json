@@ -1,0 +1,11 @@
+{
+  "spec_id": "default",
+  "title": "Default Specification",
+  "description": "Default specification for rule generation",
+  "version": "1.0.0",
+  "author": "",
+  "tags": [],
+  "created_at": "TIMESTAMP",
+  "updated_at": "TIMESTAMP",
+  "segment_ids": []
+}

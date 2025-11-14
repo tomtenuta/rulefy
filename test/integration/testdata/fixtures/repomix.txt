@@ -1,0 +1,148 @@
+# Repository Summary
+
+This is a sample repomix output for integration testing.
+
+## File Structure
+
+```
+project/
+├── main.go
+├── pkg/
+│   ├── api/
+│   │   ├── handler.go
+│   │   └── response.go
+│   └── service/
+│       └── processor.go
+└── README.md
+```
+
+## Code Contents
+
+### main.go
+
+```go
+package main
+
+import (
+	"fmt"
+	"log"
+	
+	"github.com/example/project/pkg/api"
+)
+
+func main() {
+	fmt.Println("Starting application...")
+	
+	handler := api.NewHandler()
+	if err := handler.Start(); err != nil {
+		log.Fatalf("Failed to start: %v", err)
+	}
+}
+```
+
+### pkg/api/handler.go
+
+```go
+package api
+
+import (
+	"context"
+	"errors"
+	"net/http"
+)
+
+// Handler manages HTTP requests
+type Handler struct {
+	db Database
+	server *http.Server
+}
+
+// Database interface for data persistence
+type Database interface {
+	Get(ctx context.Context, id string) (interface{}, error)
+	Save(ctx context.Context, data interface{}) error
+}
+
+// NewHandler creates a new HTTP handler
+func NewHandler() *Handler {
+	return &Handler{
+		db: nil, // Injected via constructor in production
+	}
+}
+
+// Start begins listening for HTTP requests
+func (h *Handler) Start() error {
+	if h.db == nil {
+		return errors.New("database not configured")
+	}
+	
+	h.server = &http.Server{
+		Addr: ":8080",
+	}
+	
+	return h.server.ListenAndServe()
+}
+
+// HandleRequest processes an incoming request
+func (h *Handler) HandleRequest(w http.ResponseWriter, r *http.Request) {
+	ctx := r.Context()
+	
+	// Extract ID from request
+	id := r.URL.Query().Get("id")
+	if id == "" {
+		http.Error(w, "missing id parameter", http.StatusBadRequest)
+		return
+	}
+	
+	// Fetch from database
+	data, err := h.db.Get(ctx, id)
+	if err != nil {
+		http.Error(w, "failed to fetch data", http.StatusInternalServerError)
+		return
+	}
+	
+	// Return response
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusOK)
+	// Marshal and write data (simplified)
+	_ = data
+}
+```
+
+### pkg/api/response.go
+
+```go
+package api
+
+// Response represents an API response
+type Response struct {
+	Status  string      `json:"status"`
+	Data    interface{} `json:"data"`
+	Message string      `json:"message,omitempty"`
+	Error   string      `json:"error,omitempty"`
+}
+
+// NewSuccessResponse creates a successful response
+func NewSuccessResponse(data interface{}) *Response {
+	return &Response{
+		Status: "success",
+		Data:   data,
+	}
+}
+
+// NewErrorResponse creates an error response
+func NewErrorResponse(message string) *Response {
+	return &Response{
+		Status:  "error",
+		Error:   message,
+	}
+}
+```
+
+## Analysis
+
+Key patterns identified:
+- Clean separation of concerns with handler and database layers
+- Interface-based design for testability
+- Standard error handling patterns
+- HTTP server setup with context propagation
