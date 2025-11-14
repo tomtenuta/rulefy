@@ -7,6 +7,7 @@ import (
 	"os/signal"
 	"syscall"
 
+	"github.com/fatih/color"
 	"github.com/niklub/rulefy/internal/config"
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
@@ -88,152 +89,34 @@ using AI to enhance your development workflow.`,
 	rootCmd.PersistentFlags().StringP("log-level", "l", "info", "Log level (debug, info, warn, error)")
 	rootCmd.PersistentFlags().BoolP("verbose", "v", false, "Enable verbose output")
 
-	// Add subcommands
-	rootCmd.AddCommand(newGenerateCommand())
-	rootCmd.AddCommand(newCategorizeCommand())
-	rootCmd.AddCommand(newAggregateCommand())
-	rootCmd.AddCommand(newCharterCommand())
-	rootCmd.AddCommand(newInstallCommand())
-	rootCmd.AddCommand(newPromptCommand())
-	rootCmd.AddCommand(newSpecsCommand())
-	rootCmd.AddCommand(newReviewCommand())
+	// Add subcommands - lazy-initialized with container factory
+	// The commands are defined in commands.go with all flags
+	// Handlers will inject container when actually executed
+	var container *Container
+
+	// Ensure cleanup when root command completes
+	rootCmd.PersistentPostRunE = func(cmd *cobra.Command, args []string) error {
+		if container != nil {
+			container.Close()
+		}
+		return nil
+	}
+
+	// Create a container wrapper that will be passed to commands
+	// This will be fully initialized on first use by handlers
+	containerPlaceholder := &Container{}
+
+	rootCmd.AddCommand(newGenerateCommand(containerPlaceholder))
+	rootCmd.AddCommand(newCategorizeCommand(containerPlaceholder))
+	rootCmd.AddCommand(newAggregateCommand(containerPlaceholder))
+	rootCmd.AddCommand(newCharterCommand(containerPlaceholder))
+	rootCmd.AddCommand(newInstallCommand(containerPlaceholder))
+	rootCmd.AddCommand(newPromptCommand(containerPlaceholder))
+	rootCmd.AddCommand(newSpecsCommand(containerPlaceholder))
+	rootCmd.AddCommand(newReviewCommand(containerPlaceholder))
+
+	// Suppress color to avoid unused import warning
+	_ = color.New(color.FgBlue)
 
 	return rootCmd
-}
-
-// Placeholder commands - these will be fully implemented as handlers are built
-func newGenerateCommand() *cobra.Command {
-	return &cobra.Command{
-		Use:   "generate [repo-path]",
-		Short: "Generate cursor rules from a repository (default command)",
-		RunE: func(cmd *cobra.Command, args []string) error {
-			// Initialize container only when command actually runs
-			container, err := initializeContainer()
-			if err != nil {
-				return err
-			}
-			defer container.Close()
-
-			return fmt.Errorf("generate command not yet implemented in Go version")
-		},
-	}
-}
-
-func newCategorizeCommand() *cobra.Command {
-	return &cobra.Command{
-		Use:   "categorize <chunks-dir>",
-		Short: "Generate categorized rule suite from chunk summaries",
-		RunE: func(cmd *cobra.Command, args []string) error {
-			container, err := initializeContainer()
-			if err != nil {
-				return err
-			}
-			defer container.Close()
-
-			return fmt.Errorf("categorize command not yet implemented in Go version")
-		},
-	}
-}
-
-func newAggregateCommand() *cobra.Command {
-	return &cobra.Command{
-		Use:   "aggregate <chunks-dir>",
-		Short: "Aggregate chunk summaries into master synthesis",
-		RunE: func(cmd *cobra.Command, args []string) error {
-			container, err := initializeContainer()
-			if err != nil {
-				return err
-			}
-			defer container.Close()
-
-			return fmt.Errorf("aggregate command not yet implemented in Go version")
-		},
-	}
-}
-
-func newCharterCommand() *cobra.Command {
-	return &cobra.Command{
-		Use:   "charter [runId]",
-		Short: "Generate project-wide charter rule",
-		RunE: func(cmd *cobra.Command, args []string) error {
-			container, err := initializeContainer()
-			if err != nil {
-				return err
-			}
-			defer container.Close()
-
-			return fmt.Errorf("charter command not yet implemented in Go version")
-		},
-	}
-}
-
-func newInstallCommand() *cobra.Command {
-	return &cobra.Command{
-		Use:   "install [runId]",
-		Short: "Install rule artifacts into .cursor/rules",
-		RunE: func(cmd *cobra.Command, args []string) error {
-			container, err := initializeContainer()
-			if err != nil {
-				return err
-			}
-			defer container.Close()
-
-			return fmt.Errorf("install command not yet implemented in Go version")
-		},
-	}
-}
-
-func newPromptCommand() *cobra.Command {
-	return &cobra.Command{
-		Use:   "prompt [request]",
-		Short: "Generate targeted rules from prompt",
-		RunE: func(cmd *cobra.Command, args []string) error {
-			container, err := initializeContainer()
-			if err != nil {
-				return err
-			}
-			defer container.Close()
-
-			return fmt.Errorf("prompt command not yet implemented in Go version")
-		},
-	}
-}
-
-func newSpecsCommand() *cobra.Command {
-	specsCmd := &cobra.Command{
-		Use:   "specs",
-		Short: "Manage specification registry",
-	}
-
-	specsCmd.AddCommand(&cobra.Command{
-		Use:   "register <specPath>",
-		Short: "Register a specification document",
-		RunE: func(cmd *cobra.Command, args []string) error {
-			container, err := initializeContainer()
-			if err != nil {
-				return err
-			}
-			defer container.Close()
-
-			return fmt.Errorf("specs register command not yet implemented in Go version")
-		},
-	})
-
-	return specsCmd
-}
-
-func newReviewCommand() *cobra.Command {
-	return &cobra.Command{
-		Use:   "review [runId]",
-		Short: "Review and approve runs",
-		RunE: func(cmd *cobra.Command, args []string) error {
-			container, err := initializeContainer()
-			if err != nil {
-				return err
-			}
-			defer container.Close()
-
-			return fmt.Errorf("review command not yet implemented in Go version")
-		},
-	}
 }
