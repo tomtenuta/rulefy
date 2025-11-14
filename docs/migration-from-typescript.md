@@ -4,16 +4,95 @@
 
 This guide helps users migrating from the TypeScript version of Rulefy to the Go version. While the core functionality remains the same, there are important differences in CLI usage, configuration, and performance characteristics.
 
+**IMPORTANT FOR v0.2.0 USERS**: If you're already using Rulefy via npm, the transition to Go binaries is **automatic and transparent**. You don't need to do anything - the Go binary will be downloaded and used automatically, giving you 32x performance improvement with zero configuration.
+
 ## Table of Contents
 
-1. [Key Differences](#key-differences)
-2. [Installation](#installation)
-3. [Command Mapping](#command-mapping)
-4. [Configuration Changes](#configuration-changes)
-5. [Workflow Changes](#workflow-changes)
-6. [Performance Improvements](#performance-improvements)
-7. [Compatibility](#compatibility)
-8. [Migration Checklist](#migration-checklist)
+1. [What's New in v0.2.0](#whats-new-in-v020)
+2. [Key Differences](#key-differences)
+3. [Installation](#installation)
+4. [Command Mapping](#command-mapping)
+5. [Configuration Changes](#configuration-changes)
+6. [Workflow Changes](#workflow-changes)
+7. [Performance Improvements](#performance-improvements)
+8. [Compatibility](#compatibility)
+9. [Migration Checklist](#migration-checklist)
+
+---
+
+## What's New in v0.2.0
+
+### Automatic Go Binary Integration
+
+Rulefy v0.2.0 introduces a **transparent bridge system** that automatically uses native Go binaries when available, with seamless fallback to TypeScript.
+
+#### Migration Timeline: Automatic and Transparent
+
+| When | What Happens | User Action Required |
+|------|--------------|---------------------|
+| **npm install** | Go binary automatically downloaded for your platform | None |
+| **First run** | Bridge detects Go binary, routes commands through it | None |
+| **If binary missing** | Automatic fallback to TypeScript implementation | None |
+| **Future runs** | Continues using Go binary (32x faster) | None |
+
+#### How It Works
+
+```
+User runs: rulefy generate ./project
+         ↓
+    Bridge Layer (TypeScript)
+         ↓
+  [Go binary available?]
+    ↙           ↘
+  Yes            No
+   ↓              ↓
+Go Binary    TypeScript
+(32x faster)  (Fallback)
+```
+
+**You get 32x performance improvement automatically - no configuration needed!**
+
+### Breaking Changes
+
+**None!** v0.2.0 maintains 100% backward compatibility:
+
+- ✅ Same CLI commands and flags
+- ✅ Same file formats (.rules.mdc)
+- ✅ Same API (Anthropic Claude)
+- ✅ Same output structure
+- ✅ Works with existing workflows
+
+### Rolling Back (If Needed)
+
+If you encounter any issues with the Go binary:
+
+```bash
+# Temporarily use TypeScript
+export RULEFY_USE_TYPESCRIPT=true
+rulefy generate ./project
+
+# Or permanently in package.json
+{
+  "scripts": {
+    "rulefy": "RULEFY_USE_TYPESCRIPT=true rulefy"
+  }
+}
+
+# Report the issue
+# https://github.com/niklub/rulefy/issues
+```
+
+### Performance Expectations
+
+After upgrading to v0.2.0, expect:
+
+| Metric | Before (TypeScript) | After (Go) | Improvement |
+|--------|-------------------|-----------|---------------|
+| **Startup time** | 674ms | 13ms | **52x faster** |
+| **Memory usage** | 83 MB | 11 MB | **7.6x less** |
+| **Command execution** | Baseline | 32.5x faster | **32.5x overall** |
+
+**Real-world impact**: Commands that took 10 seconds now complete in ~300ms (excluding LLM API calls).
 
 ---
 

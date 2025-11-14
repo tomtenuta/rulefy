@@ -11,7 +11,24 @@ import { reviewCommand } from './review.js';
 import { rulesGenerate } from './rulesGenerate.js';
 import { handleSpecsCommand } from './specs/registerCommand.js';
 import type { PromptCommandOptions } from './types.js';
+import { createCliBridge } from './bridge/cli-bridge.js';
 
+/**
+ * Main TypeScript CLI entry point.
+ *
+ * This function is called by:
+ * 1. bin/rulefy.cjs -> CliBridge -> FallbackHandler (when Go binary unavailable)
+ * 2. Direct import for programmatic usage
+ *
+ * The CliBridge in bin/rulefy.cjs handles routing to Go binary first,
+ * then falls back to this function if:
+ * - Go binary not available
+ * - RULEFY_USE_TYPESCRIPT=true
+ * - RULEFY_USE_GO=false
+ * - Go binary execution fails
+ *
+ * See: src/bridge/fallback-handler.ts lines 162-174 for fallback logic
+ */
 export const run = async (): Promise<void> => {
   try {
     const rawArgs = process.argv.slice(2);

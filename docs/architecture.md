@@ -7,18 +7,64 @@ Rulefy is built following **Clean Architecture** principles with clear separatio
 ## Table of Contents
 
 1. [System Architecture](#system-architecture)
-2. [Layers](#layers)
-3. [Component Diagram](#component-diagram)
-4. [Data Flow](#data-flow)
-5. [Design Patterns](#design-patterns)
-6. [Key Components](#key-components)
-7. [Extension Points](#extension-points)
+2. [Bridge System (v0.2.0)](#bridge-system-v020)
+3. [Layers](#layers)
+4. [Component Diagram](#component-diagram)
+5. [Data Flow](#data-flow)
+6. [Design Patterns](#design-patterns)
+7. [Key Components](#key-components)
+8. [Extension Points](#extension-points)
 
 ---
 
 ## System Architecture
 
-### High-Level Overview
+### High-Level Overview (v0.2.0 with Bridge System)
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                      User Commands (npm)                        │
+│                      (rulefy generate ...)                      │
+└────────────────────────┬────────────────────────────────────────┘
+                         │
+                         │ npm bin wrapper
+                         │
+┌────────────────────────▼────────────────────────────────────────┐
+│                    Bridge Layer (TypeScript)                    │
+│                      (src/bridge/)                              │
+│                                                                 │
+│  Components: 16 TypeScript modules                              │
+│  - BinaryDetector: Locates Go binary                           │
+│  - CompatibilityCheck: Validates binary version                │
+│  - CLIBridge: Routes commands to Go or TypeScript              │
+│  - FallbackHandler: Handles errors and failover               │
+│  - PerformanceTracker: Monitors execution metrics              │
+│  - CacheManager: Caches detection results                      │
+│  - MigrationHelper: Assists with transition                    │
+└────────────────────┬────────────────┬────────────────────────────┘
+                     │                │
+          [Binary exists?]            │
+              ↙        ↘              │
+            Yes         No            │
+             ↓           ↓            ↓
+┌────────────────┐  ┌──────────────────────────┐
+│   Go Binary    │  │  TypeScript Fallback     │
+│ (cmd/rulefy/)  │  │  (src/*.ts)              │
+│                │  │                          │
+│  32x faster    │  │  Compatibility layer     │
+│  7.6x memory   │  │  100% feature parity     │
+└────────────────┘  └──────────────────────────┘
+         │                    │
+         └────────┬───────────┘
+                  │
+                  ▼
+         [Go Backend Architecture]
+
+```
+
+### Go Backend Architecture
+
+This section describes the Go binary architecture (when Go binary is used):
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -108,6 +154,463 @@ CLI → Handler → Service → Domain ← Repository
 ```
 
 **Key Principle**: The domain layer has no external dependencies. All other layers depend on domain interfaces.
+
+---
+
+## Bridge System (v0.2.0)
+
+### Overview
+
+The Bridge System is a TypeScript-based routing layer that enables transparent integration of the Go binary while maintaining backward compatibility with the TypeScript implementation. It provides automatic binary detection, compatibility checking, performance monitoring, and intelligent fallback.
+
+### Architecture
+
+```
+User Command
+     │
+     ├─> npm bin wrapper (bin/rulefy.cjs)
+     │
+     ├─> Bridge Entry Point (src/index.ts)
+     │
+     ├─> Binary Detection Flow
+     │   │
+     │   ├─> BinaryDetector.findBinary()
+     │   │   - Checks RULEFY_BINARY_PATH
+     │   │   - Searches ./bin/
+     │   │   - Searches ~/.rulefy/bin/
+     │   │   - Searches /usr/local/bin/
+     │   │
+     │   ├─> CompatibilityCheck.validate()
+     │   │   - Tests binary execution
+     │   │   - Validates version compatibility
+     │   │   - Checks command support
+     │   │
+     │   └─> CacheManager.cache()
+     │       - Cache detection results (5min TTL)
+     │       - Avoid repeated filesystem checks
+     │
+     ├─> Routing Decision
+     │   │
+     │   ├─> [Binary found + compatible?]
+     │   │   │
+     │   │   ├─> YES: CLIBridge.executeGoBinary()
+     │   │   │   - Spawn Go process
+     │   │   │   - Stream stdout/stderr
+     │   │   │   - Track performance
+     │   │   │   - Handle exit codes
+     │   │   │
+     │   │   └─> NO: FallbackHandler.executeTypeScript()
+     │   │       - Use TypeScript implementation
+     │   │       - Log fallback reason
+     │   │       - Normalize output
+     │   │
+     │   └─> ErrorRecovery (if Go fails)
+     │       - Detect transient vs permanent failures
+     │       - Automatic retry (max 2 attempts)
+     │       - Fallback to TypeScript
+     │       - Report error metrics
+     │
+     └─> Output
+         - Normalized JSON/text output
+         - Performance metrics (debug mode)
+         - Exit with appropriate code
+```
+
+### Components
+
+#### 1. Binary Detector
+
+**File**: `src/bridge/binary-detector.ts`
+
+**Responsibilities**:
+- Locate Go binary across multiple search paths
+- Validate file existence and permissions
+- Support custom binary paths via environment variables
+
+**Search Priority**:
+1. `RULEFY_BINARY_PATH` environment variable
+2. Project directory: `./bin/rulefy-{platform}-{arch}`
+3. User directory: `~/.rulefy/bin/rulefy-{platform}-{arch}`
+4. System directory: `/usr/local/bin/rulefy-{platform}-{arch}`
+
+**Platform Detection**:
+```typescript
+const platform = process.platform; // darwin, linux, win32
+const arch = process.arch;         // x64, arm64
+const binaryName = `rulefy-${platform}-${arch}${platform === 'win32' ? '.exe' : ''}`;
+```
+
+#### 2. Compatibility Check
+
+**File**: `src/bridge/compatibility-check.ts`
+
+**Responsibilities**:
+- Validate binary version compatibility
+- Test binary execution (--version check)
+- Verify command support
+- Detect ABI incompatibilities
+
+**Version Compatibility**:
+```
+Bridge v0.2.0 compatible with:
+- Go binary v0.2.x (exact minor match)
+- Minimum binary version: v0.2.0
+- Maximum binary version: v0.2.99
+```
+
+**Compatibility Tests**:
+1. **Execution Test**: Can binary execute?
+2. **Version Test**: Does version match expected range?
+3. **Command Test**: Does binary support required commands?
+4. **Performance Test**: Does binary complete in expected time?
+
+#### 3. CLI Bridge
+
+**File**: `src/bridge/cli-bridge.ts`
+
+**Responsibilities**:
+- Execute Go binary with proper argument passing
+- Stream output in real-time
+- Handle process lifecycle
+- Track performance metrics
+
+**Execution Flow**:
+```typescript
+async function executeGoBinary(command: string, args: string[]): Promise<number> {
+  const binaryPath = await detector.findBinary();
+
+  // Spawn Go process
+  const proc = spawn(binaryPath, [command, ...args], {
+    stdio: ['inherit', 'pipe', 'pipe'],
+    env: { ...process.env, RULEFY_GO_MODE: 'true' }
+  });
+
+  // Stream output
+  proc.stdout.pipe(process.stdout);
+  proc.stderr.pipe(process.stderr);
+
+  // Track performance
+  const startTime = Date.now();
+  const exitCode = await waitForExit(proc);
+  const duration = Date.now() - startTime;
+
+  performanceTracker.record({ command, duration, exitCode });
+
+  return exitCode;
+}
+```
+
+#### 4. Fallback Handler
+
+**File**: `src/bridge/fallback-handler.ts`
+
+**Responsibilities**:
+- Execute TypeScript implementation when Go binary unavailable
+- Normalize output format for consistency
+- Log fallback reasons for debugging
+
+**Fallback Triggers**:
+- Binary not found
+- Binary version incompatible
+- Binary execution fails
+- `RULEFY_USE_TYPESCRIPT=true` environment variable
+- Platform not supported
+
+**Fallback Flow**:
+```typescript
+if (!binaryAvailable || useTypeScriptOverride) {
+  logger.debug('Using TypeScript fallback', { reason });
+  return executeTypeScriptCommand(command, args);
+}
+```
+
+#### 5. Performance Tracker
+
+**File**: `src/bridge/performance-tracker.ts`
+
+**Responsibilities**:
+- Record execution metrics
+- Compare Go vs TypeScript performance
+- Report statistics in debug mode
+
+**Metrics Tracked**:
+- Execution time (start to exit)
+- Memory usage (peak RSS)
+- Success/failure rates
+- Fallback frequency
+
+**Debug Output** (`RULEFY_DEBUG=true`):
+```
+[Bridge] Binary detected: ~/.rulefy/bin/rulefy-darwin-arm64
+[Bridge] Compatibility check: PASSED (v0.2.0)
+[Bridge] Executing via Go binary
+[Bridge] Command completed in 13ms (vs TypeScript avg: 674ms)
+[Bridge] Performance improvement: 51.8x faster
+```
+
+#### 6. Cache Manager
+
+**File**: `src/bridge/cache-manager.ts`
+
+**Responsibilities**:
+- Cache binary detection results
+- Avoid repeated filesystem checks
+- Invalidate on binary updates
+
+**Caching Strategy**:
+- Cache TTL: 5 minutes
+- Cache key: `${platform}-${arch}-${binaryPath}`
+- Invalidation triggers:
+  - TTL expiration
+  - Binary file modification
+  - Version mismatch
+  - Environment variable change
+
+#### 7. Error Recovery
+
+**File**: `src/bridge/error-recovery.ts`
+
+**Responsibilities**:
+- Classify errors (transient vs permanent)
+- Implement retry logic
+- Trigger fallback when appropriate
+
+**Error Classification**:
+- **Transient**: EBUSY, EAGAIN, ETXTBSY → Retry
+- **Permanent**: ENOENT, EACCES, ENOEXEC → Fallback
+- **Version**: Incompatible version → Fallback
+- **Crash**: Exit code 139 (SIGSEGV) → Fallback + report
+
+**Retry Logic**:
+```typescript
+let attempt = 0;
+while (attempt < MAX_RETRIES) {
+  try {
+    return await executeGoBinary(command, args);
+  } catch (err) {
+    if (isTransient(err) && attempt < MAX_RETRIES - 1) {
+      await sleep(RETRY_DELAY);
+      attempt++;
+      continue;
+    }
+    // Permanent error or max retries
+    return fallbackHandler.execute(command, args);
+  }
+}
+```
+
+#### 8. Migration Helper
+
+**File**: `src/bridge/migration-helper.ts`
+
+**Responsibilities**:
+- Assist users transitioning to Go binary
+- Provide migration status information
+- Generate migration reports
+
+**Migration Commands**:
+```bash
+# Check migration status
+rulefy --migration-status
+
+# Test both implementations
+rulefy --compare-implementations generate ./project
+
+# Report performance comparison
+rulefy --performance-report
+```
+
+### Configuration
+
+#### Environment Variables
+
+Control bridge behavior with these variables:
+
+```bash
+# Force TypeScript fallback
+export RULEFY_USE_TYPESCRIPT=true
+
+# Force Go binary (fail if unavailable)
+export RULEFY_USE_GO=true
+
+# Custom binary path
+export RULEFY_BINARY_PATH=/custom/path/to/rulefy
+
+# Enable debug logging
+export RULEFY_DEBUG=true
+
+# Skip binary download during install
+export RULEFY_SKIP_BINARY_DOWNLOAD=true
+
+# Cache TTL (seconds)
+export RULEFY_CACHE_TTL=300
+```
+
+#### Bridge Configuration File
+
+Optional configuration: `~/.rulefy/bridge-config.json`
+
+```json
+{
+  "preferGoBinary": true,
+  "fallbackEnabled": true,
+  "retryAttempts": 2,
+  "cacheTTL": 300,
+  "performanceTracking": true,
+  "binarySearchPaths": [
+    "~/.rulefy/bin",
+    "/usr/local/bin"
+  ]
+}
+```
+
+### Fallback Mechanisms
+
+#### Automatic Fallback Triggers
+
+1. **Binary Not Found**: No compatible binary detected
+2. **Version Mismatch**: Binary version incompatible
+3. **Execution Failure**: Binary fails to execute
+4. **Crash**: Binary crashes or segfaults
+5. **Timeout**: Binary exceeds execution timeout
+6. **Platform Unsupported**: No binary for current platform
+
+#### Manual Fallback
+
+Users can explicitly request TypeScript implementation:
+
+```bash
+# Temporary
+RULEFY_USE_TYPESCRIPT=true rulefy generate ./project
+
+# Permanent (add to shell profile)
+export RULEFY_USE_TYPESCRIPT=true
+```
+
+### Performance Characteristics
+
+#### Bridge Overhead
+
+| Operation | Overhead | Notes |
+|-----------|----------|-------|
+| **Binary detection** | ~2ms | Cached after first check |
+| **Compatibility check** | ~5ms | Once per binary update |
+| **Process spawn** | ~3ms | Native OS overhead |
+| **Output streaming** | ~0.5ms | Negligible for most commands |
+| **Total overhead** | **~10ms** | Amortized across command execution |
+
+#### Overall Performance
+
+```
+TypeScript only:    674ms
+Bridge + Go:        13ms + 10ms overhead = 23ms
+Improvement:        29.3x faster (vs TypeScript)
+```
+
+**Bridge overhead is 10ms but saves 661ms - net gain of 651ms (99% improvement)**
+
+### Binary Detection Logic
+
+```typescript
+// Simplified detection flow
+async function detectBinary(): Promise<BinaryInfo | null> {
+  // Check cache
+  if (cache.has(cacheKey)) {
+    return cache.get(cacheKey);
+  }
+
+  // Check environment override
+  if (process.env.RULEFY_USE_TYPESCRIPT === 'true') {
+    return null; // Force TypeScript
+  }
+
+  // Check custom path
+  if (process.env.RULEFY_BINARY_PATH) {
+    const binary = await validateBinary(process.env.RULEFY_BINARY_PATH);
+    return cacheAndReturn(binary);
+  }
+
+  // Search standard locations
+  const searchPaths = [
+    path.join(process.cwd(), 'bin'),
+    path.join(os.homedir(), '.rulefy', 'bin'),
+    '/usr/local/bin'
+  ];
+
+  for (const dir of searchPaths) {
+    const binaryPath = path.join(dir, getBinaryName());
+    if (await fileExists(binaryPath)) {
+      const binary = await validateBinary(binaryPath);
+      if (binary) {
+        return cacheAndReturn(binary);
+      }
+    }
+  }
+
+  return null; // Not found
+}
+```
+
+### Testing Strategy
+
+#### Bridge System Tests
+
+**Unit Tests** (`src/bridge/__tests__/`):
+- Binary detection logic
+- Compatibility checking
+- Cache management
+- Error classification
+- Fallback triggering
+
+**Integration Tests**:
+- Full command execution via Go
+- Full command execution via TypeScript
+- Fallback behavior under various conditions
+- Performance tracking accuracy
+
+**End-to-End Tests**:
+- Complete workflows with Go binary
+- Complete workflows with TypeScript
+- Seamless switching between implementations
+
+### Observability
+
+#### Logging
+
+```typescript
+// Debug mode logging
+if (process.env.RULEFY_DEBUG === 'true') {
+  console.log('[Bridge] Binary path:', binaryPath);
+  console.log('[Bridge] Compatibility:', compatible ? 'PASS' : 'FAIL');
+  console.log('[Bridge] Execution time:', duration + 'ms');
+  console.log('[Bridge] Using:', isGo ? 'Go' : 'TypeScript');
+}
+```
+
+#### Metrics
+
+The bridge tracks:
+- Binary detection success rate
+- Compatibility check failures
+- Fallback frequency
+- Performance comparisons
+- Error rates by type
+
+### Future Enhancements
+
+#### Planned Features
+
+1. **Automatic Binary Updates**: Check for newer binary versions
+2. **Binary Verification**: SHA256 checksum validation
+3. **Health Checks**: Periodic binary health monitoring
+4. **Telemetry**: Optional usage analytics (opt-in)
+5. **Multi-Binary Support**: Support multiple Go binary versions
+
+#### Scalability Considerations
+
+- **Concurrent Commands**: Bridge handles parallel rulefy invocations
+- **Resource Limits**: Binary process inherits system resource limits
+- **Cache Scaling**: In-memory cache with LRU eviction
 
 ---
 

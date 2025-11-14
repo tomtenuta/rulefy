@@ -1,0 +1,13 @@
+{
+  "runId": "run-20250114-123456",
+  "createdAt": "2025-01-14T12:34:56.789Z",
+  "chunkCount": 5,
+  "categoriesCount": 3,
+  "outputDir": "/Users/username/projects/test-repo/rulefy_rules/run-20250114-123456",
+  "aggregationEnabled": true,
+  "options": {
+    "provider": "claude-opus-4-1-20250805",
+    "synthesisLevel": 8
+  },
+  "reviewStatus": "pending"
+}

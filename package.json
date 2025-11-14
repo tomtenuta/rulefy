@@ -1,6 +1,6 @@
 {
   "name": "rulefy",
-  "version": "0.1.4",
+  "version": "0.2.0",
   "description": "Transform GitHub repositories into cursor rules instructions in markdown",
   "main": "./lib/index.js",
   "types": "./lib/index.d.ts",
@@ -11,12 +11,16 @@
   "files": [
     "lib/**/*",
     "bin/**/*",
+    "scripts/**/*",
     "src/prompts/**/*"
   ],
   "scripts": {
     "build": "rimraf lib && tsc -p tsconfig.json --sourceMap --declaration",
     "lint": "eslint src --ext .ts",
-    "test": "echo 'No tests yet' && exit 0",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "postinstall": "node scripts/postinstall.js",
     "prepublishOnly": "npm run lint && npm run build"
   },
   "keywords": [

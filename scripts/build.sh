@@ -3,6 +3,9 @@
 
 set -e
 
+# Use the correct Go toolchain
+GO=${GO:-/opt/homebrew/bin/go}
+
 VERSION=${VERSION:-$(git describe --tags --always --dirty 2>/dev/null || echo "dev")}
 COMMIT=$(git rev-parse --short HEAD 2>/dev/null || echo "unknown")
 BUILD_TIME=$(date -u '+%Y-%m-%d_%H:%M:%S')
@@ -32,7 +35,7 @@ for platform in "${platforms[@]}"; do
 
   echo "Building $output..."
 
-  GOOS=$os GOARCH=$arch go build \
+  GOOS=$os GOARCH=$arch GOROOT= $GO build \
     -ldflags="$LDFLAGS" \
     -o "$output" \
     ./cmd/rulefy

@@ -1,0 +1,13 @@
+{
+  "runId": "<RUN_ID>",
+  "createdAt": "<TIMESTAMP>",
+  "chunkCount": 5,
+  "categoriesCount": 3,
+  "outputDir": "<ABS_PATH>",
+  "aggregationEnabled": true,
+  "options": {
+    "provider": "claude-opus-4-1-20250805",
+    "synthesisLevel": 8
+  },
+  "reviewStatus": "pending"
+}

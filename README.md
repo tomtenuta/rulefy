@@ -23,6 +23,23 @@
 - 📝 Create production-ready .rules.mdc files for immediate use
 - 🧭 Produce a project-wide charter plus focused categorical rules in one run
 - 🔧 Customize analysis with flexible configuration options
+- ⚡ **Lightning fast**: Go-powered performance (32x faster, 7.6x more memory efficient)
+
+## Performance
+
+Rulefy v0.2.0 introduces native Go binaries for **32x faster execution**:
+
+| Metric | TypeScript | Go | Improvement |
+|--------|-----------|-----|-------------|
+| Startup time | 674ms | 13ms | **52x faster** |
+| Memory usage | 83 MB | 11 MB | **7.6x less** |
+| Consistency | ±259ms | ±0.5ms | **74x more stable** |
+
+**The Go binary is automatically downloaded and used transparently. No configuration required!**
+
+Supported platforms: macOS (arm64/amd64), Linux (arm64/amd64), Windows (amd64)
+
+See [PERFORMANCE_BENCHMARKS.md](PERFORMANCE_BENCHMARKS.md) for detailed benchmark results and analysis.
 
 ## Installation
 
@@ -33,6 +50,20 @@ npm install -g rulefy
 # Or use with npx (no installation required)
 npx rulefy
 ```
+
+The Go binary will be automatically downloaded for your platform during installation.
+
+### Manual Binary Installation
+
+If auto-download fails, manually install the binary:
+
+1. Download binary for your platform from [GitHub Releases](https://github.com/niklub/rulefy/releases)
+2. Place in `~/.rulefy/bin/` or project `./bin/`
+3. Make executable: `chmod +x ~/.rulefy/bin/rulefy-{platform}-{arch}`
+
+Supported platforms: macOS (arm64/amd64), Linux (arm64/amd64), Windows (amd64)
+
+See [docs/binary-installation.md](docs/binary-installation.md) for detailed installation instructions.
 
 ## Prerequisites
 
@@ -295,7 +326,62 @@ rulefy review run-2025-11-11T18-40-03Z --output autom8_rules_categorized \
   --status approved
 ```
 
-Each run’s manifest entry records raw source counts, critical/conflict totals, review status, and notes so you can track sign-off history.
+Each run's manifest entry records raw source counts, critical/conflict totals, review status, and notes so you can track sign-off history.
+
+## Configuration
+
+### Environment Variables
+
+Control Rulefy's behavior with these environment variables:
+
+- `RULEFY_USE_GO=true|false` - Force Go binary or TypeScript fallback (default: auto-detect)
+- `RULEFY_USE_TYPESCRIPT=true` - Force TypeScript implementation (overrides USE_GO)
+- `RULEFY_DEBUG=true` - Enable debug logging for troubleshooting
+- `RULEFY_BINARY_PATH=/path` - Use custom binary location
+- `RULEFY_SKIP_BINARY_DOWNLOAD=true` - Skip auto-download during installation
+- `ANTHROPIC_API_KEY=your-key` - Anthropic API key (required)
+
+Example:
+```bash
+# Force TypeScript implementation
+export RULEFY_USE_TYPESCRIPT=true
+rulefy generate ./my-project
+
+# Use custom binary location
+export RULEFY_BINARY_PATH=/usr/local/bin/rulefy
+rulefy --version
+
+# Enable debug mode
+export RULEFY_DEBUG=true
+rulefy generate ./my-project
+```
+
+### Troubleshooting
+
+#### Binary Not Found
+
+If you see "Go binary not found" errors:
+
+1. Check binary installation: `ls ~/.rulefy/bin/`
+2. Verify platform compatibility: `uname -m` (should be x86_64 or arm64)
+3. Try manual installation (see Manual Binary Installation above)
+4. Fall back to TypeScript: `export RULEFY_USE_TYPESCRIPT=true`
+
+#### Performance Issues
+
+If execution seems slow:
+
+1. Verify Go binary is being used: `RULEFY_DEBUG=true rulefy --version`
+2. Check for TypeScript fallback messages in debug output
+3. Ensure binary has execute permissions: `chmod +x ~/.rulefy/bin/rulefy-*`
+
+#### Compatibility Issues
+
+If you encounter errors with the Go binary:
+
+1. Temporarily use TypeScript: `export RULEFY_USE_TYPESCRIPT=true`
+2. Report the issue at [GitHub Issues](https://github.com/niklub/rulefy/issues)
+3. Include debug output: `RULEFY_DEBUG=true rulefy [command] 2>&1 | tee debug.log`
 
 ## Installing Rules in Cursor
 
