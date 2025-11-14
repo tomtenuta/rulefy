@@ -30,6 +30,9 @@ type Config struct {
 	// Aggregation settings
 	Aggregation AggregationConfig `mapstructure:"aggregation"`
 
+	// LLM settings
+	LLM LLMConfig `mapstructure:"llm"`
+
 	// Telemetry settings
 	Telemetry TelemetryConfig `mapstructure:"telemetry"`
 }
@@ -72,6 +75,40 @@ type AggregationConfig struct {
 	PreserveExamples  bool `mapstructure:"preserve_examples"`
 	ConflictDetection bool `mapstructure:"conflict_detection"`
 	IncludeRawSources bool `mapstructure:"include_raw_sources"`
+}
+
+// LLMConfig holds LLM client and orchestration configuration.
+type LLMConfig struct {
+	DefaultModel   string          `mapstructure:"default_model"`
+	MaxTokens      int             `mapstructure:"max_tokens"`
+	Temperature    float64         `mapstructure:"temperature"`
+	ContextWindow  int             `mapstructure:"context_window"`
+	CostCeiling    float64         `mapstructure:"cost_ceiling"`
+	Cache          CacheConfig     `mapstructure:"cache"`
+	RateLimit      RateLimitConfig `mapstructure:"rate_limit"`
+	Retry          RetryConfig     `mapstructure:"retry"`
+}
+
+// CacheConfig holds prompt cache configuration.
+type CacheConfig struct {
+	Enabled    bool          `mapstructure:"enabled"`
+	MaxSize    int           `mapstructure:"max_size"`
+	DefaultTTL time.Duration `mapstructure:"default_ttl"`
+}
+
+// RateLimitConfig holds rate limiting configuration.
+type RateLimitConfig struct {
+	Enabled           bool `mapstructure:"enabled"`
+	RequestsPerMinute int  `mapstructure:"requests_per_minute"`
+	TokensPerMinute   int  `mapstructure:"tokens_per_minute"`
+}
+
+// RetryConfig holds retry and backoff configuration.
+type RetryConfig struct {
+	MaxRetries     int           `mapstructure:"max_retries"`
+	InitialBackoff time.Duration `mapstructure:"initial_backoff"`
+	MaxBackoff     time.Duration `mapstructure:"max_backoff"`
+	Multiplier     float64       `mapstructure:"multiplier"`
 }
 
 // TelemetryConfig holds OpenTelemetry configuration.

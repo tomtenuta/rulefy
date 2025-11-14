@@ -44,6 +44,15 @@ var (
 	ErrInvalidContextType   = fmt.Errorf("invalid context type: %w", ErrValidation)
 	ErrMissingPromptRequest = fmt.Errorf("missing prompt request: cannot be empty: %w", ErrValidation)
 	ErrEmptyContextSources  = fmt.Errorf("empty context sources: must have at least one source: %w", ErrValidation)
+
+	// LLM-related errors - operational failures that don't wrap ErrValidation
+	ErrRateLimitExceeded   = errors.New("rate limit exceeded")
+	ErrCostCeilingExceeded = errors.New("cost ceiling exceeded")
+	ErrCircuitBreakerOpen  = errors.New("circuit breaker open")
+	ErrInvalidPrompt       = fmt.Errorf("invalid prompt: %w", ErrValidation)
+	ErrLLMTimeout          = errors.New("LLM request timeout")
+	ErrLLMAPIError         = errors.New("LLM API error")
+	ErrInvalidModel        = fmt.Errorf("invalid model: %w", ErrValidation)
 )
 
 // ValidationError represents a failed validation with context about which field failed.

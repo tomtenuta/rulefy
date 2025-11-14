@@ -133,6 +133,23 @@ func setDefaults(v *viper.Viper) {
 	v.SetDefault("aggregation.conflict_detection", true)
 	v.SetDefault("aggregation.include_raw_sources", true)
 
+	// LLM defaults
+	v.SetDefault("llm.default_model", "claude-opus-4-20250514")
+	v.SetDefault("llm.max_tokens", 8000)
+	v.SetDefault("llm.temperature", 0.6)
+	v.SetDefault("llm.context_window", 200000)
+	v.SetDefault("llm.cost_ceiling", 10.0)
+	v.SetDefault("llm.cache.enabled", true)
+	v.SetDefault("llm.cache.max_size", 100)
+	v.SetDefault("llm.cache.default_ttl", 1*time.Hour)
+	v.SetDefault("llm.rate_limit.enabled", true)
+	v.SetDefault("llm.rate_limit.requests_per_minute", 50)
+	v.SetDefault("llm.rate_limit.tokens_per_minute", 40000)
+	v.SetDefault("llm.retry.max_retries", 3)
+	v.SetDefault("llm.retry.initial_backoff", 1*time.Second)
+	v.SetDefault("llm.retry.max_backoff", 60*time.Second)
+	v.SetDefault("llm.retry.multiplier", 2.0)
+
 	// Telemetry defaults
 	v.SetDefault("telemetry.enabled", false)
 	v.SetDefault("telemetry.otlp_endpoint", "localhost:4317")
