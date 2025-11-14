@@ -555,7 +555,10 @@ path that doesn't break existing workflows.
 
 ---
 
-## Phase 2: Ingestion & Snapshot Cache (Weeks 4-6)
+## Phase 2: Ingestion & Snapshot Cache (Weeks 4-6) - IN PROGRESS
+
+**Status:** Week 1 COMPLETE (November 13-14, 2025)
+**Next:** Week 2 - Cache Layer + Repomix Integration
 
 ### Objectives
 
@@ -591,10 +594,28 @@ path that doesn't break existing workflows.
 
 ### Phase 2 Completion Criteria
 
+**Week 1 (Filesystem Repositories):**
+- [x] All 6 repository interfaces implemented (84.3% test coverage)
+- [x] ChunkRepository: JSON persistence with validation
+- [x] RunRepository: Manifest management + symlinks
+- [x] CategoryRepository: YAML frontmatter + manifests
+- [x] SpecRepository: Spec registration + segments
+- [x] AggregationRepository: Dual output format (markdown + JSON)
+- [x] FileRepository: Low-level file operations
+- [x] 78 comprehensive tests passing with race detection
+- [x] Build successful, golangci-lint clean
+
+**Week 2 (Cache + Repomix):**
+- [ ] In-memory cache layer with TTL support
+- [ ] Cache-through repository wrappers
 - [ ] Repomix integration working with all flags
-- [ ] All repository interfaces implemented
-- [ ] Caching layer operational
-- [ ] Observability patterns established
+- [ ] Shell command execution and output parsing
+- [ ] Integration tests for complete flows
+
+**Week 3 (Observability):**
+- [ ] OpenTelemetry setup and tracing
+- [ ] Structured logging with zap
+- [ ] Trace correlation patterns established
 - [ ] Integration tests pass
 - [ ] Performance benchmarks established
 
