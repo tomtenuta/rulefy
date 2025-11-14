@@ -12,7 +12,8 @@
     "lib/**/*",
     "bin/**/*",
     "scripts/**/*",
-    "src/prompts/**/*"
+    "src/prompts/**/*",
+    "src/bridge/**/*"
   ],
   "scripts": {
     "build": "rimraf lib && tsc -p tsconfig.json --sourceMap --declaration",
